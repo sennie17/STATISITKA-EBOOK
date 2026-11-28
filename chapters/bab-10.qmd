@@ -11,6 +11,7 @@ knitr::opts_chunk$set(
   out.width  = "100%",
   dpi        = 150
 )
+# memuat paket knitr (dipakai untuk fungsi kable)
 library(knitr)
 ```
 
@@ -34,18 +35,29 @@ Melanjutkan latihan Pertemuan 9: mesin kopi bubuk seharusnya mengisi rata-rata *
 Jika mesin benar ($\mu = 250$), maka menurut CLT $\bar{x} \sim N(250, 6/\sqrt{36} = 1)$. Kita lihat seberapa “jauh” 247,6 dari distribusi tersebut:
 
 ```{r}
+# mu0 = nilai mean menurut H0 (250 g), sigma = SD populasi, n = ukuran sampel, xbar =
+# rata-rata sampel yang diamati
 mu0 <- 250; sigma <- 6; n <- 36; xbar <- 247.6
+# SE (standard error) = sigma / akar n
 se <- sigma / sqrt(n)
 
+# mengunci angka acak
 set.seed(10)
+# simulasi: bayangkan H0 benar (mu = 250), ambil 100.000 sampel berukuran n lewat rnorm(),
+# hitung rata-ratanya
 xbar_jika_H0 <- replicate(100000, mean(rnorm(n, mu0, sigma)))
+# histogram rata-rata sampel JIKA H0 benar
 hist(xbar_jika_H0, breaks = 60, col = "#c6dbef", border = "white", freq = FALSE,
      main = "Distribusi x-bar JIKA mesin bekerja benar (mu = 250)",
      xlab = "Rata-rata 36 kemasan (gram)")
+# garis merah: xbar yang diamati (penuh) dan cerminannya di sisi lain, 2 x mu0 - xbar
+# (putus-putus)
 abline(v = c(xbar, 2 * mu0 - xbar), col = "firebrick", lwd = 2, lty = c(1, 2))
 ```
 
 ```{r}
+# abs() = nilai mutlak. Hitung proporsi simulasi yang selisihnya dari mu0 sama besar atau
+# lebih besar dari selisih yang diamati. Ini p-value versi simulasi
 mean(abs(xbar_jika_H0 - mu0) >= abs(xbar - mu0))   # seberapa sering selisih sebesar ini terjadi
 ```
 
@@ -98,6 +110,7 @@ Statistik uji mengukur **seberapa jauh** estimasi sampel dari nilai $H_0$, dalam
 $$\text{statistik uji} = \frac{\text{estimasi} - \text{nilai di } H_0}{SE} \qquad\qquad z = \frac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}$$
 
 ```{r}
+# statistik uji z = (xbar - mu0) / SE
 z_hitung <- (xbar - mu0) / se
 z_hitung
 ```
@@ -109,29 +122,44 @@ Rata-rata sampel berada 2.4 *standard error* di bawah nilai yang diklaim.
 **Nilai kritis** adalah batas yang memisahkan daerah “tidak mengejutkan” dan daerah penolakan, ditentukan oleh $\alpha$ dan arah uji.
 
 ```{r}
+# alpha = taraf signifikansi (peluang kesalahan Tipe I yang kita terima)
 alpha <- 0.05
+# qnorm(): nilai z kritis. Dua arah memakai alpha/2 di tiap ekor; kanan dan kiri memakai
+# alpha di satu ekor
 c(Dua_arah = qnorm(1 - alpha / 2), Kanan = qnorm(1 - alpha), Kiri = qnorm(alpha))
 ```
 
 ```{r}
 #| fig-height: 4
+# fungsi gambar_daerah(): gambar kurva normal baku dan arsir daerah penolakan H0 sesuai
+# arah uji
 gambar_daerah <- function(arah, judul, alpha = 0.05) {
+  # x = 400 titik dari -4 sampai 4 untuk menggambar kurva
   x <- seq(-4, 4, length.out = 400)
+  # plot(): gambar kurva normal baku; dnorm() = tinggi kurva di tiap titik x
   plot(x, dnorm(x), type = "l", lwd = 2, main = judul, xlab = "z", ylab = "", yaxt = "n")
+  # arsir(a, b): fungsi kecil untuk mewarnai daerah di bawah kurva dari a sampai b (polygon
+  # = bentuk tertutup berwarna)
   arsir <- function(a, b) polygon(c(a, seq(a, b, length.out = 100), b),
                                   c(0, dnorm(seq(a, b, length.out = 100)), 0),
                                   col = rgb(0.8, 0.2, 0.2, 0.5), border = NA)
+  # dua arah: arsir kedua ekor (-4 sampai -k dan k sampai 4), k = nilai kritis
   if (arah == "dua")   { k <- qnorm(1 - alpha / 2); arsir(-4, -k); arsir(k, 4) }
+  # kanan: arsir ekor kanan saja
   if (arah == "kanan") { k <- qnorm(1 - alpha); arsir(k, 4) }
+  # kiri: arsir ekor kiri saja
   if (arah == "kiri")  { k <- qnorm(alpha); arsir(-4, k) }
 }
+# 1 baris x 3 kolom grafik
 par(mfrow = c(1, 3))
+# panggil fungsi untuk tiga jenis uji
 gambar_daerah("dua",   "Dua arah (1,96)")
 gambar_daerah("kanan", "Kanan (1,645)")
 gambar_daerah("kiri",  "Kiri (-1,645)")
 ```
 
 ```{r}
+# kembalikan area gambar ke 1 grafik
 par(mfrow = c(1, 1))
 ```
 
@@ -148,19 +176,28 @@ Daerah merah adalah **daerah penolakan**, luasnya $\alpha = 0{,}05$. Pada uji du
 | Kiri | $P(Z \leq z)$ |
 
 ```{r}
+# p-value dua arah = 2 x luas ekor di luar |z|. pnorm() = luas di kiri, 1 - pnorm() = luas
+# di kanan
 p_dua <- 2 * (1 - pnorm(abs(z_hitung)))
 p_dua
 ```
 
 ```{r}
+# titik-titik untuk menggambar kurva
 x <- seq(-4, 4, length.out = 400)
+# gambar kurva normal baku; judulnya memuat p-value
 plot(x, dnorm(x), type = "l", lwd = 2, xlab = "z", ylab = "", yaxt = "n",
      main = paste0("P-value dua arah = luas kedua ekor = ", round(p_dua, 4)))
+# loop dua kali: ekor kiri lalu ekor kanan, masing-masing diarsir biru
 for (bts in list(c(-4, -abs(z_hitung)), c(abs(z_hitung), 4))) {
+  # xs = titik-titik sepanjang ekor
   xs <- seq(bts[1], bts[2], length.out = 100)
+  # polygon(): warnai area di bawah kurva
   polygon(c(bts[1], xs, bts[2]), c(0, dnorm(xs), 0), col = rgb(0.2, 0.4, 0.8, 0.5), border = NA)
 }
+# garis putus-putus = nilai kritis -1,96 dan 1,96
 abline(v = c(-1.96, 1.96), lty = 2, col = "firebrick")
+# text(): tulis nilai z hasil hitung di grafik (dibulatkan 2 desimal)
 text(z_hitung, 0.12, labels = paste0("z = ", round(z_hitung, 2)), pos = 2)
 ```
 
@@ -197,11 +234,18 @@ Kedua pendekatan **selalu** memberi keputusan yang sama. Pendekatan *p-value* le
 Kita bungkus perhitungan uji z satu sampel dalam sebuah fungsi agar dapat dipakai ulang.
 
 ```{r}
+# fungsi uji_z(): uji z satu sampel. Input: rata-rata sampel, mu0, sigma, n, arah uji,
+# alpha. Output: tabel berisi z, z kritis, p-value, dan keputusan
 uji_z <- function(xbar, mu0, sigma, n, arah = c("dua", "kanan", "kiri"), alpha = 0.05) {
+  # match.arg(): memastikan arah hanya "dua", "kanan", atau "kiri"
   arah <- match.arg(arah)
+  # statistik uji z
   z <- (xbar - mu0) / (sigma / sqrt(n))
+  # switch(): pilih rumus p-value sesuai arah uji
   p <- switch(arah, dua = 2 * (1 - pnorm(abs(z))), kanan = 1 - pnorm(z), kiri = pnorm(z))
+  # nilai z kritis sesuai arah uji
   kritis <- switch(arah, dua = qnorm(1 - alpha / 2), kanan = qnorm(1 - alpha), kiri = qnorm(alpha))
+  # ifelse(): Tolak H0 jika p-value <= alpha. signif() = bulatkan ke 4 angka penting
   data.frame(z = round(z, 4), z_kritis = round(kritis, 4), p_value = signif(p, 4),
              keputusan = ifelse(p <= alpha, "Tolak H0", "Gagal menolak H0"))
 }
@@ -214,6 +258,7 @@ uji_z <- function(xbar, mu0, sigma, n, arah = c("dua", "kanan", "kiri"), alpha =
 3. $\sigma$ diketahui (6 g), $n = 36$, uji z: $z = (247{,}6 - 250)/1 = -2{,}4$.
 
 ```{r}
+# contoh pemakaian: uji dua arah untuk mesin pengisi
 uji_z(xbar = 247.6, mu0 = 250, sigma = 6, n = 36, arah = "dua")
 ```
 
@@ -228,6 +273,7 @@ Sebuah layanan logistik mengklaim rata-rata waktu pengirimannya **paling lama** 
 2. $\alpha = 0{,}05$.
 
 ```{r}
+# contoh uji satu arah (kanan)
 uji_z(xbar = 50.1, mu0 = 48, sigma = 10, n = 50, arah = "kanan")
 ```
 
@@ -245,11 +291,13 @@ Uji dua arah dengan taraf $\alpha$ **setara** dengan memeriksa apakah $\mu_0$ be
 - $\mu_0$ **di dalam** CI 95% $\Longleftrightarrow$ gagal menolak $H_0$.
 
 ```{r}
+# CI 95% = xbar -/+ z x SE; c(-1, 1) menghasilkan batas bawah dan atas sekaligus
 ci <- 247.6 + c(-1, 1) * qnorm(0.975) * 6 / sqrt(36)
 round(ci, 3)
 ```
 
 ```{r}
+# cek apakah 250 berada di dalam CI (& artinya dan)
 250 >= ci[1] & 250 <= ci[2]   # FALSE -> 250 di luar selang -> konsisten dengan "tolak H0"
 ```
 
@@ -278,18 +326,26 @@ Selang kepercayaan lebih informatif: selain keputusan, ia menunjukkan **rentang 
 Jika mesin **benar-benar** tepat ($\mu = 250$) dan kita menguji 10.000 sampel berbeda, berapa kali kita keliru menolak $H_0$?
 
 ```{r}
+# mengunci angka acak
 set.seed(101)
+# simulasi 10.000 kali dengan H0 BENAR: tiap kali ambil sampel n = 36 lalu hitung p-value
 p_values_H0 <- replicate(10000, {
+  # sampel dari populasi dengan mean 250 (H0 benar)
   x <- rnorm(36, mean = 250, sd = 6)
+  # statistik z (6 / 6 = sigma / akar 36)
   z <- (mean(x) - 250) / (6 / 6)
+  # p-value dua arah
   2 * (1 - pnorm(abs(z)))
 })
+# proporsi p-value <= 0,05. Seharusnya sekitar 5%, yaitu kesalahan Tipe I
 mean(p_values_H0 <= 0.05)   # proporsi kesalahan Tipe I
 ```
 
 ```{r}
+# histogram p-value; jika H0 benar bentuknya rata (seragam)
 hist(p_values_H0, breaks = 20, col = "#c6dbef", border = "white",
      main = "Distribusi p-value ketika H0 BENAR: seragam", xlab = "p-value", ylab = "Frekuensi")
+# garis merah di alpha = 0,05
 abline(v = 0.05, col = "firebrick", lwd = 2)
 ```
 
@@ -300,17 +356,27 @@ Ketika $H_0$ benar, *p-value* tersebar **merata** antara 0 dan 1; sekitar 5% di 
 Sekarang anggap mesin **benar-benar** mengisi rata-rata 248 gram ($H_0$ salah). Seberapa sering uji kita mendeteksinya?
 
 ```{r}
+# power_sim(): power lewat simulasi = proporsi uji yang menolak H0 ketika mean sebenarnya
+# mu_benar
 power_sim <- function(mu_benar, n, alpha = 0.05, B = 5000) {
+  # ulangi B kali
   mean(replicate(B, {
+    # ambil sampel dari populasi dengan mean sebenarnya, lalu hitung z terhadap H0 (mu = 250)
     z <- (mean(rnorm(n, mu_benar, 6)) - 250) / (6 / sqrt(n))
+    # TRUE jika H0 ditolak
     2 * (1 - pnorm(abs(z))) <= alpha
   }))
 }
+# power_teori(): hitung power dengan rumus, tanpa simulasi
 power_teori <- function(mu_benar, n, alpha = 0.05) {
+  # k = z kritis; d = jarak mean sebenarnya dari 250 dalam satuan SE
   k <- qnorm(1 - alpha / 2); d <- (mu_benar - 250) / (6 / sqrt(n))
+  # power = peluang z jatuh di ekor kiri atau ekor kanan daerah penolakan
   pnorm(-k - d) + 1 - pnorm(k - d)
 }
+# mengunci angka acak
 set.seed(102)
+# bandingkan power simulasi dan teori. Beta = peluang kesalahan Tipe II = 1 - power
 c(Power_simulasi = power_sim(248, 36), Power_teori = round(power_teori(248, 36), 4),
   Beta_teori = round(1 - power_teori(248, 36), 4))
 ```
@@ -320,13 +386,19 @@ Dengan $n = 36$, uji hanya mendeteksi selisih 2 gram sekitar 52% dari waktu; sek
 ### Kurva Power: Faktor yang Memengaruhi
 
 ```{r}
+# deretan mean sebenarnya dari 245 sampai 255
 mu_seq <- seq(245, 255, by = 0.05)
+# kurva power untuk n = 36 dan alpha = 0,05
 plot(mu_seq, power_teori(mu_seq, 36), type = "l", lwd = 2, col = "#4C72B0", ylim = c(0, 1),
      xlab = "Rata-rata pengisian sebenarnya (gram)", ylab = "Power = P(tolak H0)",
      main = "Kurva Power Uji Dua Arah (H0: mu = 250)")
+# lines(): tambah kurva untuk n = 100 (sampel lebih besar, power naik)
 lines(mu_seq, power_teori(mu_seq, 100), lwd = 2, col = "#DD8452")
+# tambah kurva untuk alpha = 0,01 (lebih ketat, power turun)
 lines(mu_seq, power_teori(mu_seq, 36, alpha = 0.01), lwd = 2, lty = 2, col = "#4C72B0")
+# garis bantu di 0,05 dan 0,8 (target power yang umum dipakai)
 abline(h = c(0.05, 0.8), lty = 3, col = "grey50")
+# keterangan garis
 legend("top", bty = "n", lwd = 2, lty = c(1, 1, 2), col = c("#4C72B0", "#DD8452", "#4C72B0"), cex = 0.8,
        legend = c("n = 36, alpha = 0,05", "n = 100, alpha = 0,05", "n = 36, alpha = 0,01"))
 ```
@@ -343,7 +415,9 @@ Tepat di $\mu = 250$ (saat $H_0$ benar), kurva menyentuh $0{,}05 = \alpha$. **Tr
 Konvensi yang umum dipakai: rancang studi agar *power* minimal **0,80** untuk efek terkecil yang dianggap penting.
 
 ```{r}
+# n_power(): ukuran sampel minimum agar selisih delta terdeteksi dengan power tertentu
 n_power <- function(delta, sigma, alpha = 0.05, power = 0.80) {
+  # ceiling() = bulatkan ke atas
   ceiling(((qnorm(1 - alpha / 2) + qnorm(power)) * sigma / delta)^2)
 }
 n_power(delta = 2, sigma = 6)   # sampel agar selisih 2 gram terdeteksi dengan power 80%
@@ -358,6 +432,8 @@ n_power(delta = 2, sigma = 6)   # sampel agar selisih 2 gram terdeteksi dengan p
 Dengan sampel sangat besar, selisih yang **sangat kecil** pun menjadi “signifikan secara statistik”.
 
 ```{r}
+# rbind() menyusun dua hasil uji_z menjadi satu tabel. Bandingkan n kecil dan n sangat
+# besar untuk selisih yang sama
 kable(rbind(
   "n = 36"      = uji_z(xbar = 249.8, mu0 = 250, sigma = 6, n = 36),
   "n = 100.000" = uji_z(xbar = 249.8, mu0 = 250, sigma = 6, n = 100000)
@@ -382,27 +458,36 @@ Selisih 0,2 gram per kemasan (0,08%) kemungkinan **tidak penting secara praktis*
 Jika kita menguji **banyak** hipotesis sekaligus – atau mencoba banyak cara analisis sampai ada yang “signifikan” – peluang setidaknya satu kesalahan Tipe I melonjak.
 
 ```{r}
+# k = banyak uji yang dilakukan
 k <- c(1, 5, 10, 20, 50)
+# peluang minimal satu temuan palsu dari k uji = 1 - (1 - alpha)^k
 data.frame(Banyak_uji = k, P_minimal_satu_false_positive = round(1 - (1 - 0.05)^k, 3))
 ```
 
 ```{r}
+# mengunci angka acak
 set.seed(103)
 # 20 "fitur" acak tanpa hubungan apa pun dengan target, masing-masing diuji
+# p-value dari 20 uji; tiap uji memakai data acak (rnorm) tanpa efek apa pun, jadi semua
+# 'temuan' pasti palsu
 p20 <- replicate(20, { x <- rnorm(30, 0, 1); 2 * (1 - pnorm(abs(mean(x) / (1 / sqrt(30))))) })
 ```
 
 ```{r}
+# berapa uji yang p-value-nya <= 0,05 (TRUE dihitung 1)
 sum(p20 <= 0.05)
 ```
 
 Dengan 20 uji independen, peluang setidaknya satu hasil “signifikan” padahal semua $H_0$ benar adalah sekitar 64%. Solusi sederhana adalah **koreksi Bonferroni**: pakai $\alpha/k$ untuk setiap uji (misalnya $0{,}05/20 = 0{,}0025$), atau tetapkan satu hipotesis utama sebelum melihat data.
 
 ```{r}
+# sama, tetapi memakai batas Bonferroni = alpha / jumlah uji
 sum(p20 <= 0.05 / 20)
 ```
 
 ```{r}
+# p.adjust(): sesuaikan p-value dengan koreksi Bonferroni (dikali 20, maksimum 1).
+# sort()[1:3] = tiga p-value terkecil
 p.adjust(sort(p20)[1:3], method = "bonferroni", n = 20)
 ```
 
@@ -413,8 +498,11 @@ p.adjust(sort(p20)[1:3], method = "bonferroni", n = 20)
 **Konteks:** Sebuah perusahaan membuang air olahan ke sungai dengan baku mutu TSS (misalnya) **50 mg/L** untuk rata-rata bulanan. Regulator mengambil 30 sampel acak dalam sebulan. Dari pemantauan panjang, simpangan baku pengukuran diketahui $\sigma = 12$ mg/L.
 
 ```{r}
+# mengunci angka acak
 set.seed(2026)
+# simulasi 30 data TSS (rnorm: rata-rata 54, SD 12), dibulatkan 1 desimal
 tss <- round(rnorm(30, mean = 54, sd = 12), 1)
+# ringkasan: n, mean, SD, median
 round(c(n = length(tss), Mean = mean(tss), SD = sd(tss), Median = median(tss)), 2)
 ```
 
@@ -430,6 +518,8 @@ Ada dua cara merumuskan hipotesis, dan pilihannya **bukan sekadar teknis**:
 ### Langkah 2–4: Menjalankan Kedua Rumusan
 
 ```{r}
+# dua rumusan hipotesis untuk data yang sama: A (arah kanan) dan B (arah kiri).
+# Keputusannya bisa berbeda
 kable(rbind(
   "A: H1 mu > 50 (melanggar)" = uji_z(mean(tss), 50, sigma = 12, n = 30, arah = "kanan"),
   "B: H1 mu < 50 (patuh)"     = uji_z(mean(tss), 50, sigma = 12, n = 30, arah = "kiri")
@@ -445,8 +535,10 @@ kable(rbind(
 
 ```{r}
 # Power rumusan A untuk mendeteksi pelanggaran nyata sebesar 5 mg/L (mu = 55)
+# power_kanan(): power uji satu arah (kanan) untuk mean sebenarnya mu_benar
 power_kanan <- function(mu_benar, mu0, sigma, n, alpha = 0.05)
   1 - pnorm(qnorm(1 - alpha) - (mu_benar - mu0) / (sigma / sqrt(n)))
+# bandingkan power pada n = 30 dan n = 60
 round(c(Power_n30 = power_kanan(55, 50, 12, 30), Power_n60 = power_kanan(55, 50, 12, 60)), 3)
 ```
 
@@ -477,8 +569,11 @@ Rumusan $H_0$ menentukan **siapa yang diuntungkan oleh keraguan**. Pilihan itu h
 **Konteks:** Produsen mengklaim baterai ponselnya bertahan **rata-rata 20 jam** pemakaian normal. Lembaga konsumen menguji 40 unit. Dari spesifikasi pengujian standar, $\sigma = 2{,}5$ jam.
 
 ```{r}
+# mengunci angka acak
 set.seed(3)
+# simulasi umur 40 mahasiswa (rata-rata 19,3, SD 2,5)
 umur <- round(rnorm(40, mean = 19.3, sd = 2.5), 1)
+# ringkasan: n, mean, SD
 round(c(n = length(umur), Mean = mean(umur), SD = sd(umur)), 3)
 ```
 
@@ -491,6 +586,7 @@ Lembaga konsumen curiga umur baterai **kurang dari** yang diklaim.
 #### Tugas 2: Hitung statistik uji, nilai kritis, dan *p-value* ($\alpha = 0{,}05$)
 
 ```{r}
+# uji kiri (H1: mu < 20), hasilnya disimpan di hasil_lat
 hasil_lat <- uji_z(mean(umur), mu0 = 20, sigma = 2.5, n = 40, arah = "kiri")
 hasil_lat
 ```
@@ -502,6 +598,7 @@ hasil_lat
 #### Tugas 4: Bagaimana keputusannya jika $\alpha = 0{,}01$?
 
 ```{r}
+# uji yang sama dengan alpha 0,01 (lebih ketat)
 uji_z(mean(umur), mu0 = 20, sigma = 2.5, n = 40, arah = "kiri", alpha = 0.01)
 ```
 
@@ -516,12 +613,16 @@ uji_z(mean(umur), mu0 = 20, sigma = 2.5, n = 40, arah = "kiri", alpha = 0.01)
 Hitung *power* uji ini untuk mendeteksi umur sebenarnya 19 jam, lalu tentukan $n$ agar *power*-nya 90%.
 
 ```{r}
+# power_kiri(): power uji satu arah (kiri)
 power_kiri <- function(mu_benar, mu0, sigma, n, alpha = 0.05)
   pnorm(qnorm(alpha) - (mu_benar - mu0) / (sigma / sqrt(n)))
+# power jika mean sebenarnya 19
 round(power_kiri(19, 20, 2.5, 40), 3)
 ```
 
 ```{r}
+# n minimum uji satu arah: ((z alpha + z power) x sigma / delta)^2, dengan alpha 0,05
+# (qnorm(0.95)) dan power 90% (qnorm(0.90)), delta = 1
 ceiling(((qnorm(0.95) + qnorm(0.90)) * 2.5 / 1)^2)   # n satu arah, power 90%
 ```
 
@@ -546,7 +647,9 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 
 ```{r}
 # Kunci jawaban:
+# p-value dua arah untuk z = 1,80
 2 * (1 - pnorm(1.80))   # 0.0719 -> gagal tolak (0.05), tolak (0.10)
+# p-value satu arah (kanan)
 1 - pnorm(1.80)         # 0.0359 -> tolak pada 0.05 (jika arah kanan ditetapkan SEBELUM melihat data)
 ```
 
@@ -564,7 +667,9 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 
 ```{r}
 # Kunci jawaban:
+# peluang minimal satu temuan palsu dari 15 uji
 1 - 0.95^15   # sekitar 0.537 -> lebih dari separuh kemungkinan ada "temuan" palsu
+# batas Bonferroni
 0.05 / 15     # batas Bonferroni = 0.0033; p = 0.03 > 0.0033 -> TIDAK signifikan setelah koreksi
 ```
 

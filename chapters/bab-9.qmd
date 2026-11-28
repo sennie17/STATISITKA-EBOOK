@@ -12,6 +12,7 @@ knitr::opts_chunk$set(
   out.width  = "100%",
   dpi        = 150
 )
+# memuat paket knitr (dipakai untuk fungsi kable)
 library(knitr)
 ```
 
@@ -30,28 +31,45 @@ Distribusi sampling adalah konsep **teoretis**: dalam praktik kita hanya memilik
 Kita memakai populasi 20.000 mahasiswa dengan variabel waktu layar harian (jam) yang **menjulur kanan** – bentuk yang sengaja dipilih jauh dari lonceng.
 
 ```{r}
+# set.seed(): mengunci angka acak supaya hasilnya selalu sama setiap dijalankan
 set.seed(909)
+# N = jumlah anggota populasi (20.000 mahasiswa)
 N <- 20000
+# rgamma(): membuat N data acak berdistribusi gamma (menjulur kanan); round(..., 2) =
+# bulatkan 2 desimal
 populasi <- round(rgamma(N, shape = 2, rate = 0.4), 2)   # jam per hari
+# mu = rata-rata populasi (parameter)
 mu    <- mean(populasi)
+# sigma = simpangan baku populasi; dibagi N (bukan n-1) karena ini seluruh populasi
 sigma <- sqrt(mean((populasi - mu)^2))                   # SD populasi (pembagi N)
 
+# c(...) menggabungkan beberapa nilai menjadi satu ringkasan
 c(N = N, mu = round(mu, 3), sigma = round(sigma, 3))
 ```
 
 ```{r}
 #| fig-height: 4.5
+# mengunci angka acak
 set.seed(1)
+# sample(populasi, 40): mengambil SATU sampel acak berukuran 40
 satu_sampel <- sample(populasi, 40)
+# replicate(10000, ...): ulangi 10.000 kali (ambil sampel 40, hitung rata-ratanya).
+# Hasilnya = distribusi sampling
 banyak_rata <- replicate(10000, mean(sample(populasi, 40)))
 
+# par(mfrow = c(1, 3)): bagi area gambar menjadi 1 baris x 3 kolom
 par(mfrow = c(1, 3))
+# hist(): histogram. breaks = jumlah batang, col = warna isi, border = warna garis, xlim =
+# batas sumbu x
 hist(populasi, breaks = 40, col = "#9ecae1", border = "white", main = "Populasi (N = 20.000)",
      xlab = "Jam per hari", xlim = c(0, 20))
+# histogram satu sampel (n = 40)
 hist(satu_sampel, breaks = 12, col = "#fdae6b", border = "white", main = "Satu sampel (n = 40)",
      xlab = "Jam per hari", xlim = c(0, 20))
+# histogram 10.000 rata-rata sampel (distribusi sampling)
 hist(banyak_rata, breaks = 40, col = "#a1d99b", border = "white",
      main = "Sampling distribution x-bar", xlab = "Rata-rata sampel (n = 40)")
+# kembalikan area gambar ke 1 grafik
 par(mfrow = c(1, 1))
 ```
 
@@ -70,6 +88,8 @@ Untuk sampel acak berukuran $n$ dari populasi dengan mean $\mu$ dan simpangan ba
 | **Bentuk** | Normal jika populasi normal; mendekati normal untuk $n$ cukup besar (CLT) | Memungkinkan perhitungan peluang |
 
 ```{r}
+# data.frame() membuat tabel, kable() menampilkannya rapi. Bandingkan teori (mu dan
+# sigma/akar n) dengan simulasi (mean dan sd dari banyak_rata)
 kable(data.frame(
   Besaran = c("Mean distribusi sampling", "SD distribusi sampling (SE)"),
   Teori   = round(c(mu, sigma / sqrt(40)), 4),
@@ -89,17 +109,26 @@ Hasil simulasi hampir persis sama dengan teori.
 
 ```{r}
 #| fig-height: 4.5
+# mengunci angka acak
 set.seed(2)
+# tiga ukuran sampel yang dibandingkan
 n_list <- c(5, 20, 80)
+# 1 baris x 3 kolom grafik
 par(mfrow = c(1, 3))
+# for: ulangi blok di bawah untuk setiap ukuran sampel (nn)
 for (nn in n_list) {
+  # ambil 5.000 sampel berukuran nn, hitung rata-ratanya
   rata <- replicate(5000, mean(sample(populasi, nn)))
+  # freq = FALSE: sumbu y berupa kepadatan, supaya bisa ditumpuk kurva normal
   hist(rata, breaks = 40, col = "#a1d99b", border = "white", xlim = c(1, 10), freq = FALSE,
        main = paste0("n = ", nn, "  (SE = ", round(sigma / sqrt(nn), 2), ")"),
        xlab = "Rata-rata sampel")
+  # curve(dnorm(...)): kurva normal teori dengan mean mu dan SD sigma/akar n
   curve(dnorm(x, mu, sigma / sqrt(nn)), add = TRUE, col = "firebrick", lwd = 2)
+  # garis putus-putus vertikal di posisi mu
   abline(v = mu, lty = 2)
 }
+# kembalikan ke 1 grafik
 par(mfrow = c(1, 1))
 ```
 
@@ -123,26 +152,36 @@ CLT adalah alasan mengapa distribusi normal muncul di mana-mana dalam statistika
 
 ```{r}
 #| fig-height: 10
+# mengunci angka acak
 set.seed(3)
+# list berisi 3 populasi berbentuk beda: runif = seragam, rexp = menjulur kanan, dua rnorm
+# digabung = dua puncak (bimodal)
 pop_bentuk <- list(
   "Seragam"        = runif(20000, 0, 10),
   "Menjulur kanan" = rexp(20000, rate = 0.5),
   "Bimodal"        = c(rnorm(10000, 2, 0.8), rnorm(10000, 8, 0.8))
 )
+# ukuran sampel yang dicoba
 ukuran <- c(2, 5, 30)
 
+# area gambar 4 baris x 3 kolom; mar = ukuran margin
 par(mfrow = c(4, 3), mar = c(3, 3, 2.5, 1))
+# baris 1: histogram ketiga populasi
 for (nama in names(pop_bentuk)) {
   hist(pop_bentuk[[nama]], breaks = 40, col = "#9ecae1", border = "white",
        main = paste("Populasi:", nama), xlab = "", ylab = "")
 }
+# baris 2-4: untuk tiap ukuran sampel, gambar distribusi rata-rata sampel dari tiap
+# populasi
 for (nn in ukuran) {
   for (nama in names(pop_bentuk)) {
+    # ambil 3.000 sampel berukuran nn, hitung rata-ratanya
     rata <- replicate(3000, mean(sample(pop_bentuk[[nama]], nn)))
     hist(rata, breaks = 35, col = "#a1d99b", border = "white",
          main = paste0(nama, ", n = ", nn), xlab = "", ylab = "")
   }
 }
+# kembalikan pengaturan gambar ke semula
 par(mfrow = c(1, 1), mar = c(5, 4, 4, 2) + 0.1)
 ```
 
@@ -158,8 +197,13 @@ Baris pertama adalah populasi; baris berikutnya adalah distribusi sampling $\bar
 | Sangat menceng atau banyak outlier | Bisa jauh lebih dari 30 |
 
 ```{r}
+# skew(): ukuran kemencengan (0 = simetris, positif = menjulur kanan). d = selisih tiap
+# nilai dari rata-rata
 skew <- function(x) { d <- x - mean(x); mean(d^3) / mean(d^2)^1.5 }
+# mengunci angka acak
 set.seed(4)
+# untuk tiap n: ambil 5.000 sampel, hitung rata-ratanya, lalu ukur kemencengannya.
+# sapply() menjalankan fungsi untuk setiap n
 data.frame(n = c(2, 5, 10, 30, 100),
            Kemencengan_xbar = sapply(c(2, 5, 10, 30, 100), function(nn)
              round(skew(replicate(5000, mean(sample(populasi, nn)))), 3)))
@@ -174,9 +218,13 @@ Contoh: Jika diambil sampel acak 40 mahasiswa, berapa peluang rata-rata waktu la
 $$z = \frac{\bar{x} - \mu}{\sigma / \sqrt{n}} \qquad\qquad P(\bar{x} > 5{,}5) = P(Z > z)$$
 
 ```{r}
+# SE (standard error) = sigma / akar n, dengan n = 40
 se40  <- sigma / sqrt(40)
+# z = (nilai - mu) / SE: berapa SE jarak 5,5 dari mu
 z_55  <- (5.5 - mu) / se40
 
+# 1 - pnorm(z) = peluang rata-rata sampel > 5,5 menurut CLT; mean(banyak_rata > 5.5) =
+# proporsi hasil simulasi yang > 5,5
 c(SE = round(se40, 4), z = round(z_55, 3),
   Peluang_CLT      = round(1 - pnorm(z_55), 4),
   Peluang_simulasi = round(mean(banyak_rata > 5.5), 4))
@@ -185,6 +233,8 @@ c(SE = round(se40, 4), z = round(z_55, 3),
 Perbandingan: peluang **seorang** mahasiswa (bukan rata-rata 40 orang) memiliki waktu layar di atas 5,5 jam jauh lebih besar:
 
 ```{r}
+# proporsi INDIVIDU yang waktu layarnya > 5,5 jam (TRUE dihitung 1, jadi mean() =
+# proporsi)
 mean(populasi > 5.5)
 ```
 
@@ -205,13 +255,20 @@ Untuk variabel kategorik biner (Ya/Tidak), statistik yang dipakai adalah propors
 ```{r}
 #| fig-height: 4.5
 p_benar <- 0.08    # misalnya 8% mahasiswa pernah terlambat membayar UKT
+# mengunci angka acak
 set.seed(5)
+# 1 baris x 3 kolom grafik
 par(mfrow = c(1, 3))
+# ulangi untuk tiga ukuran sampel
 for (nn in c(20, 60, 300)) {
+  # rbinom(): simulasi jumlah 'ya' dari nn orang, dibagi nn = proporsi sampel (p-hat).
+  # Diulang 5.000 kali
   p_hat <- rbinom(5000, size = nn, prob = p_benar) / nn
+  # histogram proporsi sampel
   hist(p_hat, breaks = seq(-0.005, 0.4, by = 0.01), col = "#fdae6b", border = "white",
        freq = FALSE, xlim = c(0, 0.3),
        main = paste0("n = ", nn, ": np = ", nn * p_benar), xlab = "Proporsi sampel")
+  # kurva normal pendekatan: mean p, SD akar(p(1-p)/n)
   curve(dnorm(x, p_benar, sqrt(p_benar * (1 - p_benar) / nn)), add = TRUE,
         col = "firebrick", lwd = 2)
 }
@@ -236,9 +293,14 @@ Dengan $n = 20$ ($np = 1{,}6$), distribusi $\hat{p}$ sangat menceng dan "berbata
 Karena $\sigma$ biasanya tidak diketahui, SE ditaksir dengan $s/\sqrt{n}$ (untuk mean) atau $\sqrt{\hat{p}(1-\hat{p})/n}$ (untuk proporsi).
 
 ```{r}
+# mengunci angka acak
 set.seed(6)
+# empat ukuran sampel yang dibandingkan
 n_besar <- c(10, 40, 160, 640)
+# untuk tiap n: ambil 2.000 sampel, hitung SD dan SE taksiran, lalu rata-ratakan. t()
+# memutar tabel, kable() menampilkannya
 kable(t(sapply(n_besar, function(nn) {
+  # tiap sampel: simpan SD-nya dan SE taksirannya (SD / akar n)
   hasil <- replicate(2000, { s <- sample(populasi, nn); c(sd(s), sd(s) / sqrt(nn)) })
   c(n = nn, Rata_SD_sampel = round(mean(hasil[1, ]), 3),
     Rata_SE_taksiran = round(mean(hasil[2, ]), 3))
@@ -251,11 +313,15 @@ kable(t(sapply(n_besar, function(nn) {
 Karena $SE \propto 1/\sqrt{n}$, untuk **membagi dua SE** dibutuhkan sampel **empat kali lipat**. Presisi semakin mahal: menambah $n$ dari 100 ke 400 memberi keuntungan yang sama dengan dari 400 ke 1.600.
 
 ```{r}
+# n dari 10 sampai 1000
 n_seq <- 10:1000
+# plot(type = "l"): gambar garis SE = sigma / akar n untuk setiap n
 plot(n_seq, sigma / sqrt(n_seq), type = "l", lwd = 2, col = "#4C72B0",
      xlab = "Ukuran sampel (n)", ylab = "Standard error",
      main = "SE Menurun Cepat di Awal, Lalu Melandai")
+# points(): tandai titik n = 100 dan n = 400
 points(c(100, 400), sigma / sqrt(c(100, 400)), pch = 16, col = "firebrick", cex = 1.3)
+# text(): tulis label n dan SE dekat titik (pos = 3 artinya di atas titik)
 text(c(100, 400), sigma / sqrt(c(100, 400)), pos = 3,
      labels = paste0("n = ", c(100, 400), "\nSE = ", round(sigma / sqrt(c(100, 400)), 2)))
 ```
@@ -294,6 +360,7 @@ $$\bar{x} \pm z_{\alpha/2} \frac{\sigma}{\sqrt{n}}$$
 | 99% | 0,01 | 2,576 |
 
 ```{r}
+# qnorm(p): nilai z untuk peluang kumulatif p (z kritis untuk CI 90%, 95%, 99%)
 round(qnorm(c(0.95, 0.975, 0.995)), 3)
 ```
 
@@ -304,15 +371,21 @@ Dalam praktik $\sigma$ hampir tidak pernah diketahui dan diganti $s$. Penggantia
 $$\bar{x} \pm t_{\alpha/2,\ n-1} \frac{s}{\sqrt{n}}$$
 
 ```{r}
+# kurva normal baku (z) dari -4 sampai 4
 curve(dnorm(x), -4, 4, lwd = 2, ylab = "Kepadatan", xlab = "Nilai",
       main = "Distribusi t Berekor Lebih Tebal dari Normal")
+# dt(): kurva distribusi t; df = derajat kebebasan. df kecil = ekor lebih tebal
 curve(dt(x, df = 3),  add = TRUE, lwd = 2, lty = 2, col = "firebrick")
+# kurva t dengan df = 10 (sudah mendekati normal)
 curve(dt(x, df = 10), add = TRUE, lwd = 2, lty = 3, col = "darkorange")
+# legend(): keterangan garis di pojok kanan atas
 legend("topright", bty = "n", lwd = 2, lty = c(1, 2, 3), col = c("black", "firebrick", "darkorange"),
        legend = c("Normal baku (z)", "t, df = 3", "t, df = 10"))
 ```
 
 ```{r}
+# qt(0.975, df): nilai t kritis untuk CI 95% pada tiap df. Inf = tak hingga (hasilnya sama
+# dengan nilai z)
 data.frame(df = c(4, 9, 29, 99, Inf),
            t_kritis_95 = round(qt(0.975, df = c(4, 9, 29, 99, Inf)), 3))
 ```
@@ -324,17 +397,23 @@ Untuk sampel kecil, nilai kritis t lebih besar daripada 1,96 (selang lebih lebar
 Satu sampel 40 mahasiswa (`satu_sampel`) dipakai untuk menaksir rata-rata waktu layar seluruh mahasiswa.
 
 ```{r}
+# n1 = ukuran sampel, xbar = rata-rata sampel, s = simpangan baku sampel
 n1 <- length(satu_sampel); xbar <- mean(satu_sampel); s <- sd(satu_sampel)
+# nilai t kritis 95% dengan df = n - 1
 t_krit <- qt(0.975, df = n1 - 1)
+# SE taksiran = s / akar n
 se_hat <- s / sqrt(n1)
+# MoE (margin of error) = t kritis x SE
 moe    <- t_krit * se_hat
 
+# CI 95% = x-bar -/+ MoE (Bawah dan Atas)
 c(n = n1, x_bar = round(xbar, 3), s = round(s, 3), SE = round(se_hat, 3),
   t_kritis = round(t_krit, 3), MoE = round(moe, 3),
   Bawah = round(xbar - moe, 3), Atas = round(xbar + moe, 3))
 ```
 
 ```{r}
+# t.test(): cara cepat bawaan R; $conf.int mengambil batas bawah dan atas CI
 t.test(satu_sampel, conf.level = 0.95)$conf.int   # fungsi bawaan R, hasil sama
 ```
 
@@ -346,10 +425,14 @@ $$\hat{p} \pm z_{\alpha/2} \sqrt{\frac{\hat{p}(1-\hat{p})}{n}} \qquad \text{syar
 
 ```{r}
 x_ya <- 138; n_resp <- 400    # 138 dari 400 responden memakai QRIS setiap hari
+# p-hat = proporsi sampel
 p_hat <- x_ya / n_resp
+# SE proporsi = akar(p(1-p)/n)
 se_p  <- sqrt(p_hat * (1 - p_hat) / n_resp)
+# MoE = z kritis x SE (proporsi memakai z, bukan t)
 moe_p <- qnorm(0.975) * se_p
 
+# ringkasan: p-hat, SE, MoE, dan batas CI
 c(p_hat = p_hat, SE = round(se_p, 4), MoE = round(moe_p, 4),
   Bawah = round(p_hat - moe_p, 4), Atas = round(p_hat + moe_p, 4))
 
@@ -364,19 +447,29 @@ Kepercayaan 95% adalah sifat **prosedurnya**, bukan satu selang tertentu: jika p
 
 ```{r}
 #| fig-height: 6.5
+# mengunci angka acak
 set.seed(7)
+# B = banyak sampel yang disimulasikan
 B <- 100
+# ulangi 100 kali: ambil sampel 40, hitung CI 95%-nya. t() menyusun hasil menjadi tabel
 selang <- t(replicate(B, {
+  # satu sampel acak berukuran 40
   s_i <- sample(populasi, 40)
+  # m = rata-rata sampel, e = MoE (t kritis x SE)
   m <- mean(s_i); e <- qt(0.975, 39) * sd(s_i) / sqrt(40)
+  # simpan batas bawah dan batas atas CI
   c(bawah = m - e, atas = m + e)
 }))
+# TRUE jika CI memuat mu yang sebenarnya
 memuat <- selang[, "bawah"] <= mu & selang[, "atas"] >= mu
 
+# plot(NULL, ...): siapkan bidang gambar kosong
 plot(NULL, xlim = range(selang), ylim = c(1, B), xlab = "Waktu layar (jam)", ylab = "Sampel ke-",
      main = paste0("100 Selang Kepercayaan 95%: ", sum(memuat), " memuat mu"))
+# segments(): gambar tiap CI sebagai garis horizontal; merah = CI yang meleset dari mu
 segments(selang[, "bawah"], 1:B, selang[, "atas"], 1:B,
          col = ifelse(memuat, "grey50", "firebrick"), lwd = ifelse(memuat, 1, 2.5))
+# garis vertikal biru = mu yang sebenarnya
 abline(v = mu, col = "#4C72B0", lwd = 2)
 ```
 
@@ -399,10 +492,15 @@ Garis merah adalah selang yang **gagal** memuat $\mu$. Kita tidak pernah tahu ap
 | Variabilitas data ($s$) | SE naik | Melebar |
 
 ```{r}
+# fungsi lebar CI = 2 x t kritis x s / akar n
 lebar <- function(n, s, conf) 2 * qt(1 - (1 - conf) / 2, n - 1) * s / sqrt(n)
+# outer(): hitung lebar CI untuk semua kombinasi n dan tingkat kepercayaan; Vectorize()
+# agar fungsinya bisa dipakai di semua kombinasi
 tabel_lebar <- round(outer(c(20, 80, 320), c(0.90, 0.95, 0.99),
                            Vectorize(function(n, cf) lebar(n, s = 3, conf = cf))), 3)
+# beri nama baris dan kolom tabel
 dimnames(tabel_lebar) <- list(c("n = 20", "n = 80", "n = 320"), c("90%", "95%", "99%"))
+# tampilkan tabel
 kable(tabel_lebar, caption = "Lebar CI (s = 3) menurut ukuran sampel dan tingkat kepercayaan")
 ```
 
@@ -418,13 +516,19 @@ Sebelum survei, peneliti biasanya menetapkan *margin of error* ($E$) yang diingi
 | Proporsi | $n = \dfrac{z_{\alpha/2}^2\; p(1-p)}{E^2}$ | Jika $p$ tidak diketahui, pakai $p = 0{,}5$ (paling konservatif) |
 
 ```{r}
+# fungsi n minimum untuk menaksir rata-rata: n = (z x sigma / E)^2. ceiling() = bulatkan
+# ke atas
 n_mean <- function(sigma, E, conf = 0.95) ceiling((qnorm(1 - (1 - conf) / 2) * sigma / E)^2)
+# fungsi n minimum untuk proporsi: n = z^2 x p(1-p) / E^2 (p = 0,5 memberi n terbesar,
+# paling aman)
 n_prop <- function(E, p = 0.5, conf = 0.95) ceiling(qnorm(1 - (1 - conf) / 2)^2 * p * (1 - p) / E^2)
 
+# contoh pemakaian fungsi
 n_mean(sigma = 3.5, E = 0.5)   # menaksir rata-rata waktu layar +- 0,5 jam
 ```
 
 ```{r}
+# n minimum untuk empat nilai MoE; sapply() memanggil n_prop untuk tiap nilai
 kable(data.frame(MoE = c("5%", "3%", "2%", "1%"),
                  n_minimum = sapply(c(0.05, 0.03, 0.02, 0.01), n_prop)),
       caption = "Ukuran sampel survei proporsi (p = 0,5; kepercayaan 95%)")
@@ -445,36 +549,50 @@ Survei nasional dengan *margin of error* sekitar ± 3% memerlukan sekitar 1.000�
 **Konteks:** Dinas Koperasi ingin menaksir (1) proporsi UMKM kuliner yang menerima QRIS dan (2) rata-rata nilai transaksi QRIS harian per UMKM pengguna. Survei acak sederhana terhadap 250 UMKM dari daftar resmi menghasilkan data berikut.
 
 ```{r}
+# mengunci angka acak
 set.seed(2026)
+# jumlah UMKM dalam sampel
 n_umkm <- 250
+# rbinom(n, 1, 0.62): tiap UMKM bernilai 1 (menerima QRIS) atau 0 (tidak), peluang 62%
 terima_qris <- rbinom(n_umkm, 1, 0.62)
+# rlnorm(): nilai transaksi harian acak (menjulur kanan), hanya untuk UMKM pengguna; -3 =
+# bulatkan ke ribuan
 nilai_trx   <- round(rlnorm(sum(terima_qris), meanlog = log(450000), sdlog = 0.6), -3)   # Rp/hari
 
+# jumlah pengguna QRIS (sum() menjumlahkan angka 1)
 c(Jumlah_pengguna = sum(terima_qris))
+# summary(): ringkasan min, kuartil, median, mean, max
 summary(nilai_trx)
 ```
 
 ### Langkah 1: Estimasi Proporsi
 
 ```{r}
+# mean() pada data 0/1 = proporsi pengguna
 p_hat_u <- mean(terima_qris)
+# SE proporsi
 se_u    <- sqrt(p_hat_u * (1 - p_hat_u) / n_umkm)
+# CI 95% = p-hat -/+ z x SE; c(-1, 1) menghasilkan batas bawah dan atas sekaligus
 ci_u    <- p_hat_u + c(-1, 1) * qnorm(0.975) * se_u
 
 c(n_p = n_umkm * p_hat_u, n_1mp = n_umkm * (1 - p_hat_u))   # cek syarat
+# tampilkan hasil dibulatkan 4 desimal
 round(c(p_hat = p_hat_u, SE = se_u, Bawah = ci_u[1], Atas = ci_u[2]), 4)
 ```
 
 ### Langkah 2: Estimasi Rata-rata Nilai Transaksi
 
 ```{r}
+# histogram nilai transaksi (dibagi 1000 agar satuannya ribu rupiah)
 hist(nilai_trx / 1000, breaks = 25, col = "#4C72B0", border = "white",
      main = "Nilai Transaksi QRIS Harian (UMKM pengguna)", xlab = "Ribu Rp per hari",
      ylab = "Jumlah UMKM")
 ```
 
 ```{r}
+# CI 95% rata-rata nilai transaksi (pakai t.test)
 ci_trx <- t.test(nilai_trx)$conf.int
+# ringkasan: n, mean, median, SE, dan batas CI
 round(c(n = length(nilai_trx), Mean = mean(nilai_trx), Median = median(nilai_trx),
         SE = sd(nilai_trx) / sqrt(length(nilai_trx)), Bawah = ci_trx[1], Atas = ci_trx[2]))
 ```
@@ -484,15 +602,21 @@ round(c(n = length(nilai_trx), Mean = mean(nilai_trx), Median = median(nilai_trx
 Datanya **menjulur kanan**. Kita periksa dengan *bootstrap*: mengambil ulang sampel (dengan pengembalian) dari data kita sendiri untuk meniru distribusi sampling $\bar{x}$.
 
 ```{r}
+# mengunci angka acak
 set.seed(11)
+# bootstrap: ambil ulang data DENGAN pengembalian (replace = TRUE) 5.000 kali, hitung
+# rata-ratanya tiap kali
 boot_mean <- replicate(5000, mean(sample(nilai_trx, replace = TRUE)))
+# histogram distribusi rata-rata bootstrap
 hist(boot_mean / 1000, breaks = 40, col = "#a1d99b", border = "white", freq = FALSE,
      main = "Distribusi Bootstrap Rata-rata Nilai Transaksi", xlab = "Ribu Rp per hari")
+# kurva normal pembanding (mean dan SE dari sampel asli)
 curve(dnorm(x, mean(nilai_trx) / 1000, sd(nilai_trx) / sqrt(length(nilai_trx)) / 1000),
       add = TRUE, col = "firebrick", lwd = 2)
 ```
 
 ```{r}
+# quantile(): ambil persentil 2,5% dan 97,5% dari rata-rata bootstrap = CI bootstrap 95%
 round(quantile(boot_mean, c(0.025, 0.975)))   # selang bootstrap persentil 95%
 ```
 
@@ -503,6 +627,8 @@ Distribusi *bootstrap* $\bar{x}$ hampir berbentuk lonceng dan selang *bootstrap*
 Dinas ingin survei tahun depan menghasilkan *margin of error* proporsi ± 3% dan rata-rata transaksi ± Rp 30.000 (kepercayaan 95%).
 
 ```{r}
+# n minimum: untuk proporsi dengan MoE 3%, dan untuk rata-rata transaksi dengan MoE
+# Rp30.000
 c(n_untuk_proporsi = n_prop(E = 0.03, p = p_hat_u),
   n_pengguna_untuk_mean = n_mean(sigma = sd(nilai_trx), E = 30000))
 ```
@@ -534,15 +660,20 @@ Kita sudah memiliki taksiran $\hat{p} \approx$ `r round(p_hat_u, 2)` dari survei
 **Konteks:** Mesin pengisi kopi bubuk dirancang mengisi kemasan dengan rata-rata 250 gram. Dari data historis, simpangan baku pengisian $\sigma = 6$ gram. Petugas QC mengambil sampel acak 36 kemasan.
 
 ```{r}
+# mengunci angka acak
 set.seed(99)
+# simulasi 36 bungkus: rata-rata 248,5 g, SD 6 g (rnorm = data acak normal)
 berat <- round(rnorm(36, mean = 248.5, sd = 6), 1)
+# ringkasan data
 summary(berat)
 ```
 
 #### Tugas 1: Hitung SE dan jelaskan maknanya
 
 ```{r}
+# sigma_k = SD populasi yang diketahui, n_k = banyak sampel
 sigma_k <- 6; n_k <- length(berat)
+# SE = sigma / akar n
 sigma_k / sqrt(n_k)
 ```
 
@@ -551,6 +682,8 @@ sigma_k / sqrt(n_k)
 #### Tugas 2: Jika mesin bekerja benar ($\mu = 250$), berapa peluang rata-rata 36 kemasan kurang dari 248 gram?
 
 ```{r}
+# peluang rata-rata sampel < 248 g (pnorm = peluang kumulatif normal dengan mean 250 dan
+# SD = SE)
 pnorm(248, mean = 250, sd = sigma_k / sqrt(n_k))
 ```
 
@@ -559,14 +692,18 @@ pnorm(248, mean = 250, sd = sigma_k / sqrt(n_k))
 #### Tugas 3: Hitung CI 95% untuk rata-rata berat ($\sigma$ diketahui)
 
 ```{r}
+# CI 95% memakai z karena sigma diketahui
 ci_z <- mean(berat) + c(-1, 1) * qnorm(0.975) * sigma_k / sqrt(n_k)
+# tampilkan rata-rata dan batas CI
 round(c(x_bar = mean(berat), Bawah = ci_z[1], Atas = ci_z[2]), 2)
 ```
 
 #### Tugas 4: Hitung CI 95% jika $\sigma$ dianggap tidak diketahui (t)
 
 ```{r}
+# CI memakai t (sigma tidak diketahui, pakai s dari sampel)
 round(t.test(berat)$conf.int, 2)
+# bandingkan s, t kritis, dan z kritis (t sedikit lebih besar dari z)
 round(c(s = sd(berat), t_kritis = qt(0.975, 35), z_kritis = qnorm(0.975)), 3)
 ```
 
@@ -579,6 +716,7 @@ round(c(s = sd(berat), t_kritis = qt(0.975, 35), z_kritis = qnorm(0.975)), 3)
 Berapa kemasan yang harus diambil agar *margin of error* CI 95% hanya ± 1 gram? Dan ± 0,5 gram?
 
 ```{r}
+# n minimum agar MoE = 1 gram dan 0,5 gram (sigma = 6)
 c(MoE_1 = n_mean(sigma = 6, E = 1), MoE_0.5 = n_mean(sigma = 6, E = 0.5))
 ```
 
@@ -593,6 +731,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 ```{r}
 # Kunci jawaban:
 # Mean = 8; SE = 6 / sqrt(64) = 0.75; bentuk mendekati normal (CLT, n = 64)
+# peluang rata-rata sampel > 9 (1 dikurangi peluang kumulatif)
 1 - pnorm(9, mean = 8, sd = 0.75)   # z = 1.33 -> sekitar 0.0912
 ```
 
@@ -600,6 +739,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 
 ```{r}
 # Kunci jawaban:
+# p = proporsi sampel, n = ukuran sampel
 p <- 0.54; n <- 1200
 moe <- qnorm(0.975) * sqrt(p * (1 - p) / n)   # 0.0282 -> +- 2.8 poin persentase
 p + c(-1, 1) * moe                            # 0.512 sampai 0.568
@@ -608,10 +748,13 @@ p + c(-1, 1) * moe                            # 0.512 sampai 0.568
 **Soal C.** Sepuluh pengukuran pH air limbah: 6,8; 7,1; 6,9; 7,4; 7,0; 6,7; 7,2; 7,3; 6,9; 7,1. Hitung CI 95% untuk rata-rata pH secara manual dengan distribusi t lalu periksa dengan `t.test()`.
 
 ```{r}
+# data pH dari 10 sampel
 ph <- c(6.8, 7.1, 6.9, 7.4, 7.0, 6.7, 7.2, 7.3, 6.9, 7.1)
 # Kunci jawaban:
 # x-bar = 7.04; s = 0.2171; SE = 0.0687; t(0.975, 9) = 2.262; MoE = 0.155
+# CI 95% manual: rata-rata -/+ t kritis x SE
 mean(ph) + c(-1, 1) * qt(0.975, 9) * sd(ph) / sqrt(10)   # 6.885 sampai 7.195
+# hasil sama dengan t.test()
 t.test(ph)$conf.int
 ```
 

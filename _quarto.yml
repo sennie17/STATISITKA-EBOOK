@@ -4,6 +4,7 @@ project:
   resources:
     - .nojekyll
     - images/author/Jesen.png
+    - images/logo-itsb.png
 
 book:
   title: "PRAKTIKUM PENGANTAR STATISTIKA"
@@ -23,6 +24,7 @@ book:
     - chapters/bab-9.qmd
     - chapters/bab-10.qmd
     - chapters/bab-11.qmd
+    - chapters/bab-12.qmd
     - references/referensi.qmd
 
 bibliography:
@@ -45,6 +47,7 @@ format:
     include-in-header:
       text: |
         <meta name="author" content="Jesen">
+    include-after-body: assets/tampilan-bab.html
   pdf:
     documentclass: book
     pdf-engine: xelatex
@@ -64,3 +67,4 @@ execute:
 lang: id
 language:
   search-text-placeholder: "Cari di buku…"
+

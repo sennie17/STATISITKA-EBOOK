@@ -178,6 +178,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./chapters/bab-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Bab 12: Uji F dan One-Way ANOVA</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./references/referensi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Referensi</span></a>
   </div>
@@ -228,7 +234,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Diterbitkan</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">4 Desember 2026</p>
+      <p class="date">10 Desember 2026</p>
     </div>
   </div>
   
@@ -306,6 +312,212 @@ Penulis</p>
 </section>
 
 </main> <!-- /main -->
+<!-- ====== Tampilan v2: kartu mata kuliah di sidebar + kepala bab (penulis, profil, banner) ====== -->
+
+<script>
+
+(function () {
+
+  /* ---------- UBAH DATA DI SINI SAJA ---------- */
+
+  var DATA = {
+
+    nama: "Jesen",
+
+    prodi: "Sains Data",
+
+    kampus: "Institut Teknologi Sains Bandung",
+
+    bio: "Mahasiswa S1 Program Studi Sains Data di Institut Teknologi Sains Bandung (ITSB) yang sedang aktif mempelajari statistika, R, Python, analisis data, dan machine learning.",
+
+    mataKuliah: "Introduction to Statistics",
+
+    kode: "SDT-11012",
+
+    foto: "images/author/Jesen.png",
+
+    logo: "images/logo-itsb.png",          /* taruh file logo di sini; kalau belum ada, otomatis disembunyikan */
+
+    linkedin: "https://www.linkedin.com/in/jesenn",
+
+    email: "jesentriago08@gmail.com",
+
+    rpubs: "",                              /* isi link RPubs kalau ada, kosong = tombol disembunyikan */
+
+    github: "https://github.com/sennie17"
+
+  };
+
+  /* -------------------------------------------- */
+
+
+
+  var metaOffset = document.querySelector('meta[name="quarto:offset"]');
+
+  var root = metaOffset ? metaOffset.getAttribute("content") : "./";
+
+
+
+  var ikon = {
+
+    linkedin: '<span class="ik-teks">in</span>',
+
+    email: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+
+    rpubs: '<span class="ik-teks">R</span>',
+
+    github: '<i class="bi bi-github" aria-hidden="true"></i>'
+
+  };
+
+  var label = { linkedin: "LinkedIn", email: "Email", rpubs: "RPubs", github: "GitHub" };
+
+
+
+  function href(k) { return k === "email" ? "mailto:" + DATA.email : DATA[k]; }
+
+  function daftarLink() { return ["linkedin", "email", "rpubs", "github"].filter(function (k) { return DATA[k]; }); }
+
+
+
+  function el(tag, cls, html) {
+
+    var e = document.createElement(tag);
+
+    if (cls) e.className = cls;
+
+    if (html != null) e.innerHTML = html;
+
+    return e;
+
+  }
+
+
+
+  /* ---------- Sidebar: logo + kartu mata kuliah ---------- */
+
+  var header = document.querySelector("#quarto-sidebar .sidebar-header");
+
+  var judul = document.querySelector("#quarto-sidebar .sidebar-title > a");
+
+  if (header && judul) {
+
+    var logo = el("img", "sb-logo");
+
+    logo.alt = "Logo " + DATA.kampus;
+
+    logo.src = root + DATA.logo;
+
+    logo.onerror = function () { logo.remove(); };
+
+    header.insertBefore(logo, header.firstChild);
+
+
+
+    /* tombol PDF bawaan Quarto dipindah ke kartu ini */
+
+    var pdf = document.querySelector('#quarto-sidebar .sidebar-tools-main a[href$=".pdf"]');
+
+
+
+    var kartu = el("div", "sb-matkul");
+
+    kartu.innerHTML =
+
+      '<div class="sb-matkul-label">MATA KULIAH</div>' +
+
+      '<div class="sb-matkul-nama">' + DATA.mataKuliah + "</div>" +
+
+      '<div class="sb-matkul-kode">' + DATA.kode + "</div>" +
+
+      '<div class="sb-sosial">' +
+
+      daftarLink().map(function (k) {
+
+        return '<a href="' + href(k) + '" aria-label="' + label[k] + '" title="' + label[k] + '" target="_blank" rel="noopener">' + ikon[k] + "</a>";
+
+      }).join("") +
+
+      (pdf ? '<a href="' + pdf.getAttribute("href") + '" aria-label="Download PDF" title="Download PDF" target="_blank" rel="noopener"><i class="bi bi-file-pdf" aria-hidden="true"></i></a>' : "") +
+
+      "</div>";
+
+    judul.insertAdjacentElement("afterend", kartu);
+
+  }
+
+
+
+  /* ---------- Halaman bab: subjudul, info, profil, banner ---------- */
+
+  var h1 = document.querySelector("#title-block-header h1.title");
+
+  var judulBab = h1 && h1.querySelector(".chapter-title");
+
+  if (!judulBab) return;                      /* bukan halaman bab (mis. Kata Pengantar) */
+
+
+
+  var teks = judulBab.textContent.trim();     /* "Bab 9: Sampling Distribution dan Estimasi" */
+
+  var m = teks.match(/^Bab\s+(\d+)\s*:\s*(.+)$/i);
+
+  var noBab = m ? m[1] : "";
+
+  var topik = m ? m[2] : teks;
+
+
+
+  var bulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+  var t = new Date(document.lastModified);
+
+  var tanggal = t.getDate() + " " + bulan[t.getMonth()] + " " + t.getFullYear();
+
+
+
+  var blok = el("div", "kepala-bab");
+
+
+
+  /* judul banner: bagian setelah " dan " diberi warna emas */
+
+  var bagian = topik.split(/\s+dan\s+/i);
+
+  var judulBanner = bagian.length > 1
+
+    ? bagian[0] + ' <span>&amp; ' + bagian.slice(1).join(" dan ") + "</span>"
+
+    : topik.replace(/(\S+)$/, "<span>$1</span>");
+
+
+
+  blok.appendChild(el("section", "kb-banner",
+
+    '<svg viewBox="0 0 360 180" aria-hidden="true">' +
+
+    '<g fill="#2F5C99"><rect x="30" y="150" width="28" height="30"/><rect x="62" y="120" width="28" height="60"/><rect x="94" y="72" width="28" height="108"/><rect x="126" y="30" width="28" height="150"/><rect x="158" y="14" width="28" height="166"/><rect x="190" y="34" width="28" height="146"/><rect x="222" y="80" width="28" height="100"/><rect x="254" y="126" width="28" height="54"/><rect x="286" y="154" width="28" height="26"/></g>' +
+
+    '<path d="M10 178 C 100 176, 130 10, 172 8 S 260 176, 350 178" fill="none" stroke="#F2B84B" stroke-width="3"/></svg>' +
+
+    '<div class="kb-banner-isi">' +
+
+    '<div class="kb-banner-label"><i></i>' + (noBab ? "PRAKTIKUM " + noBab : "PRAKTIKUM") + "</div>" +
+
+    '<div class="kb-banner-judul">' + judulBanner + "</div>" +
+
+    '<div class="kb-banner-sub">' + DATA.mataKuliah + " · " + DATA.kode + "</div>" +
+
+    "</div>"));
+
+
+
+  document.getElementById("title-block-header").appendChild(blok);
+
+})();
+
+</script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

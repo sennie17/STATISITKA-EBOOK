@@ -460,3 +460,288 @@ body:has(.hero-buku) #title-block-header { display: none; }
     margin: 0 auto 1.5rem;
   }
 }
+
+/* =====================================================================
+   TAMPILAN v2 — sidebar kartu mata kuliah, kepala bab, daftar isi kartu
+   (elemen tambahan dibuat oleh assets/tampilan-bab.html)
+   ===================================================================== */
+
+/* ---- Sidebar: tekstur titik halus ---- */
+#quarto-sidebar {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Logo kampus di paling atas */
+#quarto-sidebar .sb-logo {
+  order: -2;
+  display: block;
+  max-width: 78%;
+  max-height: 64px;
+  margin: 1.4rem auto 0;
+  object-fit: contain;
+}
+
+/* Kartu mata kuliah */
+#quarto-sidebar .sb-matkul {
+  order: 0;
+  margin: 14px 14px 4px;
+  padding: 16px 14px;
+  border-radius: 16px;
+  background: #0B1F33;
+  border: 1.5px solid var(--emas);
+  box-shadow: inset 0 0 0 4px rgba(242, 184, 75, 0.08);
+  text-align: center;
+  color: #FFFFFF;
+}
+.sb-matkul-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 3px; color: var(--emas); }
+.sb-matkul-nama {
+  margin-top: 6px;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700; font-size: 1.15rem; line-height: 1.25;
+}
+.sb-matkul-kode {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--emas);
+  color: var(--navy);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem; font-weight: 500;
+}
+.sb-sosial { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+#quarto-sidebar .sb-sosial a {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+#quarto-sidebar .sb-sosial a::before { display: none; }
+#quarto-sidebar .sb-sosial a:hover { background: var(--emas); color: var(--navy); }
+.sb-sosial svg, .kb-link svg {
+  width: 17px; height: 17px;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.ik-teks { font-weight: 800; font-size: 0.95rem; line-height: 1; }
+
+/* Kolom pencarian putih */
+#quarto-sidebar .aa-Form,
+#quarto-sidebar .aa-Autocomplete .aa-Form,
+#quarto-sidebar .quarto-search-button,
+#quarto-sidebar .aa-DetachedSearchButton {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+}
+#quarto-sidebar .aa-Input,
+#quarto-sidebar .aa-DetachedSearchButtonPlaceholder,
+#quarto-sidebar .aa-DetachedSearchButtonIcon,
+#quarto-sidebar .aa-SubmitIcon { color: #4A5A6A; }
+#quarto-sidebar .aa-Input::placeholder { color: #7A8796; }
+
+/* Nomor bab di sidebar jadi kotak kecil */
+#quarto-sidebar .sidebar-link::before { display: none; }
+#quarto-sidebar .menu-text { display: flex; align-items: flex-start; gap: 4px; line-height: 1.4; }
+#quarto-sidebar .sidebar-item a { padding: 9px 10px; }
+#quarto-sidebar .menu-text .chapter-number {
+  flex: 0 0 auto;
+  min-width: 22px; height: 22px;
+  display: grid; place-items: center;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #F5CF7E;
+  font-size: 0.75rem; font-weight: 600;
+}
+/* Bab yang sedang dibuka: blok emas */
+#quarto-sidebar .sidebar-link.active {
+  background: var(--emas) !important;
+  box-shadow: 0 6px 14px rgba(242, 184, 75, 0.25);
+}
+#quarto-sidebar .sidebar-link.active,
+#quarto-sidebar .sidebar-link.active .menu-text {
+  color: var(--navy) !important;
+  font-weight: 700;
+}
+#quarto-sidebar .sidebar-link.active .chapter-number { background: var(--navy); color: var(--emas); }
+
+/* ---- Judul bab dengan kotak nomor ---- */
+#title-block-header h1.title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 2.3rem;
+  font-weight: 800;
+  padding-bottom: 18px;
+  margin-bottom: 0;
+  border-bottom: 3px solid var(--garis);
+  border-image: linear-gradient(90deg, var(--emas) 0 120px, var(--garis) 120px) 1;
+}
+#title-block-header h1.title .chapter-number {
+  flex: 0 0 auto;
+  width: 56px; height: 56px;
+  display: grid; place-items: center;
+  border-radius: 14px;
+  background: var(--navy);
+  color: var(--emas);
+  font-size: 1.6rem;
+}
+
+/* ---- Kepala bab: subjudul + info ---- */
+.kepala-bab { margin-bottom: 2.5rem; }
+.kepala-bab .kb-sub { margin: 14px 0 0; font-size: 1.1rem; color: #5B6B7A; text-align: left !important; }
+.kb-info { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.kb-info > div {
+  flex: 1 1 200px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--garis);
+}
+.kb-info small { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; color: #8A5A00; }
+.kb-info b { display: block; margin-top: 2px; font-weight: 600; color: var(--navy); }
+
+/* ---- Kartu profil penulis ---- */
+.kb-profil {
+  margin-top: 28px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid var(--garis);
+  box-shadow: 0 14px 34px rgba(15, 42, 67, 0.08);
+}
+.kb-sampul {
+  height: 96px;
+  background-color: var(--navy);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.kb-isi { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 32px 28px; }
+.kb-isi .kb-foto {
+  width: 144px !important; height: 144px;
+  margin-top: -72px;
+  object-fit: cover;
+  object-position: center 26%;
+  border: 4px solid #FFFFFF !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  outline: 3px solid var(--emas);
+  box-shadow: 0 12px 28px rgba(15, 42, 67, 0.25);
+}
+.kb-nama { margin-top: 14px; font-family: "Space Grotesk", sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--navy); }
+.kb-prodi { font-size: 0.9rem; color: #5B6B7A; }
+.kb-link { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.kb-link a {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 40px; padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--garis);
+  color: var(--navy);
+  font-size: 0.9rem; font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.kb-link a:hover { border-color: var(--emas); background: #FFF6DD; color: var(--navy); }
+.kb-link .k-linkedin .ik-teks { color: #0A66C2; }
+.kb-link .k-rpubs .ik-teks { color: var(--biru); }
+.kb-link .k-email svg { stroke: #B3261E; }
+main.content .kb-bio { max-width: 540px; margin: 16px 0 0; font-size: 0.95rem; line-height: 1.7; text-align: center; }
+
+/* ---- Banner bab ---- */
+.kb-banner {
+  position: relative;
+  overflow: hidden;
+  margin-top: 28px;
+  padding: 36px 40px;
+  border-radius: 22px;
+  background: var(--navy);
+  color: #FFFFFF;
+  box-shadow: 0 18px 40px rgba(15, 42, 67, 0.22);
+}
+.kb-banner svg { position: absolute; right: 24px; bottom: 16px; width: 300px; max-width: 42%; }
+.kb-banner-isi { position: relative; max-width: 56%; }
+.kb-banner-label { display: flex; align-items: center; gap: 12px; font-size: 0.75rem; font-weight: 700; letter-spacing: 3px; color: var(--emas); }
+.kb-banner-label i { width: 28px; height: 2px; background: var(--emas); }
+.kb-banner-judul {
+  margin-top: 12px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 2.2rem; font-weight: 700; line-height: 1.08;
+  text-transform: uppercase;
+}
+.kb-banner-judul span { color: var(--emas); }
+.kb-banner-sub { margin-top: 12px; font-size: 0.9rem; color: #D6E0EA; }
+@media (max-width: 700px) {
+  .kb-banner { padding: 28px 22px; }
+  .kb-banner svg { display: none; }
+  .kb-banner-isi { max-width: 100%; }
+  .kb-banner-judul { font-size: 1.6rem; }
+  #title-block-header h1.title { font-size: 1.7rem; }
+  #title-block-header h1.title .chapter-number { width: 44px; height: 44px; font-size: 1.2rem; }
+}
+
+/* ---- Daftar isi kanan jadi kartu ---- */
+#TOC, nav[role="doc-toc"] {
+  background: #FFFFFF;
+  border: 1px solid var(--garis);
+  border-radius: 16px;
+  padding: 16px 14px;
+}
+#toc-title { font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+#toc-title::after {
+  content: "";
+  display: block;
+  width: 40px; height: 3px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: var(--emas);
+}
+#TOC .header-section-number { color: #C08A1E; }
+#TOC .active, nav[role="doc-toc"] .active {
+  background: #FFF6DD;
+  border-radius: 0 8px 8px 0;
+}
+#TOC .toc-actions { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--garis); }
+
+/* Tombol GitHub & PDF di bawah sidebar disembunyikan (PDF pindah ke kartu mata kuliah) */
+#quarto-sidebar .sidebar-tools-main { display: none !important; }
+#quarto-sidebar .sb-sosial .bi { font-size: 1.05rem; }
+
+/* ---- Blok kode & output: lebih lega ---- */
+div.sourceCode { margin: 1.1rem 0 0.6rem; overflow: hidden; }
+div.sourceCode pre.sourceCode {
+  margin: 0;
+  padding: 18px 22px !important;
+  line-height: 1.7;
+  background: transparent;
+}
+div.cell-output pre:not(.sourceCode),
+div.cell-output-stdout pre {
+  margin: 0 0 1.2rem;
+  padding: 14px 22px !important;
+  line-height: 1.65;
+}
+div.cell-output-stdout pre code, div.cell-output pre code { padding: 0; }
+/* tombol salin tidak menempel ke tepi */
+div.sourceCode .code-copy-button { top: 10px; right: 10px; }
+/* scrollbar kode horizontal ikut warna navy (tidak putih) */
+div.sourceCode pre::-webkit-scrollbar,
+div.cell-output pre::-webkit-scrollbar { height: 8px; }
+div.sourceCode pre::-webkit-scrollbar-track,
+div.cell-output pre::-webkit-scrollbar-track { background: transparent; }
+div.sourceCode pre::-webkit-scrollbar-thumb,
+div.cell-output pre::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 8px; }
+div.sourceCode pre, div.cell-output pre { scrollbar-color: rgba(255, 255, 255, 0.22) transparent; scrollbar-width: thin; }
+
+/* ---- Logo di atas lencana putih (logo berlatar putih jadi terlihat rapi) ---- */
+#quarto-sidebar .sb-logo {
+  box-sizing: content-box;
+  max-width: 70%;
+  max-height: 44px;
+  padding: 10px 16px;
+  background: #FFFFFF;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}

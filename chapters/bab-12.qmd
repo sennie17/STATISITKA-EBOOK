@@ -19,11 +19,23 @@ table thead tr th,
 table > thead > tr > th {
   text-align: center !important;
 }
+
+/* Kotak Definisi: latar krem + garis oranye di kiri (sama seperti bab lain) */
+blockquote {
+  background: #fff5dc;
+  border-left: 5px solid #f0b429;
+  border-radius: 8px;
+  padding: 14px 20px;
+  margin: 1em 0;
+  color: #5b6472;
+  text-align: justify;
+}
+blockquote p { margin: 0; }
 </style>
 
 ## Masalah Uji Berganda
 
-**Apa itu uji berganda?** Uji berganda (*multiple testing*) adalah menjalankan banyak uji hipotesis sekaligus pada data yang sama. Setiap uji punya peluang kecil salah menolak $H_0$ yang benar (kesalahan Tipe I, sebesar $\alpha = 0{,}05$). Peluang kecil itu **menumpuk** bila ujinya banyak, seperti melempar dadu berulang kali: makin sering dilempar, makin besar peluang sesekali muncul angka 6 hanya karena kebetulan.
+> **Definisi.** *Uji berganda* (*multiple testing*) adalah menjalankan banyak uji hipotesis sekaligus pada data yang sama. Setiap uji punya peluang kecil salah menolak $H_0$ yang benar (kesalahan Tipe I, sebesar $\alpha = 0{,}05$). Peluang kecil itu **menumpuk** bila ujinya banyak, seperti melempar dadu berulang kali: makin sering dilempar, makin besar peluang sesekali muncul angka 6 hanya karena kebetulan.
 
 **Kasus:** membandingkan 6 jenis pakan ayam satu per satu membutuhkan 15 uji t, sehingga peluang menemukan "perbedaan" palsu naik jauh di atas 5%. Karena itu dibutuhkan **satu uji tunggal** untuk semua kelompok sekaligus, yaitu ANOVA.
 
@@ -62,11 +74,11 @@ Pendekatan 15 uji t "menemukan" perbedaan palsu **jauh lebih sering dari 5%**, s
 
 ## Uji F: Membandingkan Dua Varians
 
-**Apa itu uji F?** Uji F adalah uji hipotesis yang statistik ujinya mengikuti distribusi F. Pemakaian paling sederhana adalah membandingkan **dua varians**. Varians mengukur seberapa menyebar data: varians kecil berarti data rapat (konsisten), varians besar berarti data menyebar. Statistik F juga menjadi dasar ANOVA di bagian berikutnya.
+> **Definisi.** *Uji F* adalah uji hipotesis yang statistik ujinya mengikuti distribusi F. Pemakaian paling sederhana adalah membandingkan **dua varians**. Varians mengukur seberapa menyebar data: varians kecil berarti data rapat (konsisten), varians besar berarti data menyebar. Statistik F juga menjadi dasar ANOVA di bagian berikutnya.
 
 ### Distribusi F
 
-**Apa itu distribusi F?** Distribusi F adalah distribusi peluang untuk **rasio (hasil bagi) dua varians**. Varians tidak pernah negatif, sehingga nilai F juga tidak pernah negatif. Bentuknya ditentukan oleh dua derajat bebas: $df_1$ (dari varians pembilang) dan $df_2$ (dari varians penyebut). Jika kedua varians sama, rasionya sekitar 1; rasio yang jauh lebih besar dari 1 menjadi bukti bahwa variansnya berbeda.
+> **Definisi.** *Distribusi F* adalah distribusi peluang untuk **rasio (hasil bagi) dua varians**. Varians tidak pernah negatif, sehingga nilai F juga tidak pernah negatif. Bentuknya ditentukan oleh dua derajat bebas: $df_1$ (dari varians pembilang) dan $df_2$ (dari varians penyebut). Jika kedua varians sama, rasionya sekitar 1; rasio yang jauh lebih besar dari 1 menjadi bukti bahwa variansnya berbeda.
 
 Jika dua sampel independen berasal dari populasi normal dengan varians sama, maka rasio varians sampelnya mengikuti **distribusi F** dengan dua derajat bebas:
 
@@ -126,7 +138,7 @@ var.test(mesin_A, mesin_B)
 
 ## Logika One-Way ANOVA
 
-**Apa itu ANOVA?** ANOVA (*Analysis of Variance*) adalah uji untuk membandingkan mean **tiga kelompok atau lebih** sekaligus. Walaupun yang diuji adalah mean, caranya dengan membandingkan **varians**: apakah mean antarkelompok berbeda jauh dibandingkan sebaran data di dalam tiap kelompok? *One-Way* berarti hanya ada **satu faktor** (satu variabel pengelompok), misalnya metode belajar atau jenis pakan.
+> **Definisi.** *ANOVA* (*Analysis of Variance*) adalah uji untuk membandingkan mean **tiga kelompok atau lebih** sekaligus. Walaupun yang diuji adalah mean, caranya dengan membandingkan **varians**: apakah mean antarkelompok berbeda jauh dibandingkan sebaran data di dalam tiap kelompok? *One-Way* berarti hanya ada **satu faktor** (satu variabel pengelompok), misalnya metode belajar atau jenis pakan.
 
 ### Hipotesis
 
@@ -140,7 +152,7 @@ $H_1$ **bukan** "semua mean berbeda". Menolak $H_0$ hanya berarti ada perbedaan 
 
 ### Antarkelompok vs Dalam Kelompok
 
-**Variasi antarkelompok** adalah seberapa jauh mean tiap kelompok dari mean keseluruhan; ini dianggap **sinyal**. **Variasi dalam kelompok** adalah seberapa menyebar data di dalam kelompok yang sama; ini dianggap **derau**. Analogi: mendengar teman bicara (sinyal) di ruangan ramai (derau). Jika suara teman lebih keras daripada keramaian, ia terdengar jelas ($F$ besar); jika keramaian lebih keras, suaranya tenggelam ($F$ kecil).
+> **Definisi.** *Variasi antarkelompok* adalah seberapa jauh mean tiap kelompok dari mean keseluruhan; ini dianggap **sinyal**. *Variasi dalam kelompok* adalah seberapa menyebar data di dalam kelompok yang sama; ini dianggap **derau**. Analogi: mendengar teman bicara (sinyal) di ruangan ramai (derau). Jika suara teman lebih keras daripada keramaian, ia terdengar jelas ($F$ besar); jika keramaian lebih keras, suaranya tenggelam ($F$ kecil).
 
 Perhatikan dua skenario dengan mean kelompok yang **sama persis**:
 
@@ -192,7 +204,7 @@ Jika $H_0$ benar, keduanya menaksir varians yang sama sehingga $F \approx 1$. Ni
 
 ## Dekomposisi Variasi
 
-**Apa itu dekomposisi variasi?** Memecah variasi total data menjadi dua bagian: bagian yang dijelaskan oleh perbedaan antarkelompok (SSB) dan bagian sisa berupa sebaran di dalam kelompok (SSW). Variasi diukur dengan **jumlah kuadrat** (*Sum of Squares*, SS), yaitu jumlah selisih kuadrat data terhadap suatu mean. Hubungan utamanya: $SST = SSB + SSW$.
+> **Definisi.** *Dekomposisi variasi* adalah memecah variasi total data menjadi dua bagian: bagian yang dijelaskan oleh perbedaan antarkelompok (SSB) dan bagian sisa berupa sebaran di dalam kelompok (SSW). Variasi diukur dengan **jumlah kuadrat** (*Sum of Squares*, SS), yaitu jumlah selisih kuadrat data terhadap suatu mean. Hubungan utamanya: $SST = SSB + SSW$.
 
 ### Rumus
 
@@ -254,7 +266,7 @@ kable(data.frame(
 
 ## Tabel ANOVA
 
-**Apa itu tabel ANOVA?** Tabel ringkasan standar hasil ANOVA. Isinya memuat tiga sumber variasi (antarkelompok, dalam kelompok, total) beserta SS, df, MS, F, dan p-value, sehingga seluruh perhitungan terlihat dalam satu tempat.
+> **Definisi.** *Tabel ANOVA* adalah tabel ringkasan standar hasil ANOVA. Isinya memuat tiga sumber variasi (antarkelompok, dalam kelompok, total) beserta SS, df, MS, F, dan p-value, sehingga seluruh perhitungan terlihat dalam satu tempat.
 
 ### Menyusun Tabel
 
@@ -338,7 +350,7 @@ c(t_kuadrat = unname(t.test(skor ~ metode, data = dua, var.equal = TRUE)$statist
 | **Normalitas residual** di tiap kelompok | QQ-plot residual | ANOVA cukup tahan bila $n$ per kelompok sedang–besar dan seimbang; pertimbangkan transformasi |
 | **Kesamaan varians** antarkelompok | Rasio SD terbesar/terkecil ($<$ 2 aman); `bartlett.test()` | Gunakan **Welch ANOVA** (`oneway.test()`) atau transformasi |
 
-**Residual** adalah selisih setiap observasi dengan mean kelompoknya: $e_{ij} = y_{ij} - \bar{y}_j$.
+> **Definisi.** *Residual* adalah selisih setiap observasi dengan mean kelompoknya: $e_{ij} = y_{ij} - \bar{y}_j$. Residual menggambarkan bagian data yang **tidak** dijelaskan oleh perbedaan kelompok, sehingga dipakai untuk memeriksa asumsi normalitas dan kesamaan varians.
 
 ```{r}
 # Memeriksa normalitas residual (QQ-plot) dan kesamaan sebaran (residual vs fitted)
@@ -371,7 +383,7 @@ Titik QQ-plot mengikuti garis, sebaran residual tiap kelompok serupa, dan rasio 
 
 ### Welch ANOVA
 
-**Apa itu Welch ANOVA?** Versi ANOVA yang tidak mengharuskan varians kelompok sama, seperti uji t Welch. Dipakai sebagai alternatif aman bila rasio SD besar atau ukuran kelompok tidak seimbang.
+> **Definisi.** *Welch ANOVA* adalah versi ANOVA yang tidak mengharuskan varians kelompok sama, seperti uji t Welch. Dipakai sebagai alternatif aman bila rasio SD besar atau ukuran kelompok tidak seimbang.
 
 Seperti uji t Welch, Welch ANOVA tidak mengasumsikan varians sama:
 
@@ -395,7 +407,7 @@ Hasil ANOVA hanya menjawab *ada atau tidak* perbedaan. Bagian ini menjawab dua p
 
 ### Eta Squared ($\eta^2$)
 
-**Apa itu eta squared?** $\eta^2$ adalah ukuran besar efek pada ANOVA: bagian variasi total yang dapat dijelaskan oleh perbedaan kelompok. Nilainya 0 sampai 1; makin besar, makin kuat pengaruh faktor tersebut.
+> **Definisi.** *Eta squared* ($\eta^2$) adalah ukuran besar efek pada ANOVA: bagian variasi total yang dapat dijelaskan oleh perbedaan kelompok. Nilainya 0 sampai 1; makin besar, makin kuat pengaruh faktor tersebut.
 
 $$\eta^2 = \frac{SSB}{SST}$$
 
@@ -410,9 +422,9 @@ Sekitar 74% variasi skor tes dijelaskan oleh metode belajar.
 
 ### Tukey HSD (Honestly Significant Difference)
 
-**Mengapa perlu Tukey?** ANOVA hanya menyatakan "ada yang berbeda", tanpa menyebut siapa. Membandingkan semua pasangan dengan uji t biasa akan mengulang masalah uji berganda. Tukey HSD membandingkan semua pasangan sekaligus dengan penyesuaian, sehingga peluang kesalahan Tipe I keseluruhan (*familywise error rate*) tetap terjaga di 5%.
+> **Definisi.** *Tukey HSD* adalah uji lanjut (*post-hoc*) yang membandingkan **semua pasangan** mean setelah ANOVA menolak $H_0$, sambil menjaga peluang kesalahan Tipe I keseluruhan (*familywise error rate*) tetap di $\alpha$. Hasilnya berupa selisih mean, selang kepercayaan simultan, dan *p-value* yang sudah disesuaikan (*p adj*).
 
-Setelah ANOVA menolak $H_0$, **Tukey HSD** membandingkan **semua pasangan** mean sambil menjaga peluang kesalahan Tipe I keseluruhan (*familywise*) tetap di $\alpha$. Hasilnya berupa selisih mean, selang kepercayaan simultan, dan *p-value* yang sudah disesuaikan.
+**Mengapa perlu Tukey?** ANOVA hanya menyatakan "ada yang berbeda", tanpa menyebut siapa. Membandingkan semua pasangan dengan uji t biasa akan mengulang masalah uji berganda. Tukey HSD membandingkan semua pasangan sekaligus dengan penyesuaian, sehingga peluang kesalahan Tipe I keseluruhan tetap terjaga di 5%.
 
 ```{r}
 # Uji lanjut Tukey HSD pada model ANOVA

@@ -242,6 +242,12 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Bab 12: Uji F dan One-Way ANOVA</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../references/referensi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Referensi</span></a>
   </div>
@@ -327,8 +333,14 @@ window.Quarto = {
 </header>
 
 
+<blockquote class="blockquote">
+<p><strong>Gambaran besar bab ini.</strong> Dalam praktik kita hanya punya <strong>satu sampel</strong>, tetapi ingin menyimpulkan sesuatu tentang <strong>seluruh populasi</strong>. Pertanyaannya: seberapa jauh hasil sampel kita bisa meleset dari kenyataan? Bab ini menjawabnya lewat tiga ide: <em>distribusi sampling</em> (bagaimana hasil sampel bervariasi), <em>Central Limit Theorem</em> (bentuk variasinya), dan <em>selang kepercayaan</em> (cara melaporkan taksiran beserta ketidakpastiannya).</p>
+</blockquote>
 <section id="tiga-distribusi-yang-harus-dibedakan" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="tiga-distribusi-yang-harus-dibedakan"><span class="header-section-number">6.1</span> Tiga Distribusi yang Harus Dibedakan</h2>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Parameter</em> adalah angka yang menggambarkan <strong>populasi</strong> (misalnya rata-rata populasi <span class="math inline">\(\mu\)</span>). <em>Statistik</em> adalah angka yang dihitung dari <strong>sampel</strong> (misalnya rata-rata sampel <span class="math inline">\(\bar{x}\)</span>). Parameter bersifat tetap tetapi biasanya tidak diketahui; statistik berubah-ubah dari satu sampel ke sampel lain, dan dipakai untuk menaksir parameter.</p>
+</blockquote>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -366,9 +378,12 @@ window.Quarto = {
 </tbody>
 </table>
 <p>Distribusi sampling adalah konsep <strong>teoretis</strong>: dalam praktik kita hanya memiliki satu sampel. Namun dengan simulasi kita dapat “melihatnya”.</p>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Distribusi sampling</em> adalah sebaran nilai sebuah statistik jika pengambilan sampel (dengan ukuran sama) diulang berkali-kali. Ia menjawab: “kalau saya ulang survei ini terus-menerus, seberapa besar rata-rata sampelnya akan berubah-ubah?”</p>
+</blockquote>
 <section id="populasi-simulasi" class="level3" data-number="6.1.1">
 <h3 data-number="6.1.1" class="anchored" data-anchor-id="populasi-simulasi"><span class="header-section-number">6.1.1</span> Populasi Simulasi</h3>
-<p>Kita memakai populasi 20.000 mahasiswa dengan variabel waktu layar harian (jam) yang <strong>menjulur kanan</strong> – bentuk yang sengaja dipilih jauh dari lonceng.</p>
+<p>Kita memakai populasi 20.000 mahasiswa dengan variabel waktu layar harian (jam) yang <strong>menjulur kanan</strong> – bentuk yang sengaja dipilih jauh dari lonceng. Distribusi gamma dengan <code>shape = 2</code> dan <code>rate = 0.4</code> memiliki rata-rata sekitar <span class="math inline">\(2/0{,}4 = 5\)</span> jam dan simpangan baku sekitar 3,5 jam: kebanyakan mahasiswa sekitar 2–6 jam, tetapi sebagian kecil sampai belasan jam.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set.seed(): mengunci angka acak supaya hasilnya selalu sama setiap dijalankan</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">909</span>)</span>
@@ -389,8 +404,9 @@ window.Quarto = {
 20000.000     5.010     3.551 </code></pre>
 </div>
 </div>
+<p><strong>Cara membaca hasil:</strong> <code>mu</code> dan <code>sigma</code> di atas adalah parameter populasi yang “sebenarnya”. Dalam dunia nyata kita tidak pernah tahu nilai ini; di sini kita tahu karena populasinya buatan, sehingga kita bisa memeriksa apakah metode statistik benar-benar bekerja.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mengunci angka acak</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set.seed(): mengunci angka acak</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># sample(populasi, 40): mengambil SATU sampel acak berukuran 40</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>satu_sampel <span class="ot">&lt;-</span> <span class="fu">sample</span>(populasi, <span class="dv">40</span>)</span>
@@ -421,11 +437,15 @@ window.Quarto = {
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Populasi dan satu sampel sama-sama menjulur kanan, tetapi <strong>distribusi rata-rata sampel</strong> jauh lebih sempit dan hampir berbentuk lonceng. Inilah inti pertemuan ini.</p>
+<p><strong>Cara membaca hasil:</strong> grafik biru (populasi) dan oranye (satu sampel) menggambarkan <em>individu</em>; grafik hijau menggambarkan <em>rata-rata</em>. Rata-rata dari 40 orang jarang sekali ekstrem, karena orang yang waktu layarnya sangat tinggi biasanya “diredam” oleh orang lain dalam sampel yang sama. Itu sebabnya grafik hijau lebih sempit.</p>
 <hr style="width: 85%; margin: 20px auto; border: 0; border-top: 1px solid #999;">
 </section>
 </section>
 <section id="distribusi-sampling-rata-rata-sampel" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="distribusi-sampling-rata-rata-sampel"><span class="header-section-number">6.2</span> Distribusi Sampling Rata-rata Sampel</h2>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Penaksir tak bias</em> (<em>unbiased estimator</em>) adalah statistik yang rata-rata distribusi samplingnya tepat sama dengan parameter yang ditaksir. Artinya, ia tidak cenderung selalu terlalu tinggi atau terlalu rendah. <em>Standard error</em> (SE) adalah simpangan baku dari distribusi sampling, yaitu ukuran seberapa besar statistik biasanya meleset dari parameter.</p>
+</blockquote>
 <p>Untuk sampel acak berukuran <span class="math inline">\(n\)</span> dari populasi dengan mean <span class="math inline">\(\mu\)</span> dan simpangan baku <span class="math inline">\(\sigma\)</span>:</p>
 <table class="caption-top table">
 <colgroup>
@@ -492,13 +512,15 @@ window.Quarto = {
 </div>
 </div>
 <p>Hasil simulasi hampir persis sama dengan teori.</p>
+<p><strong>Cara membaca hasil:</strong> kolom “Teori” dihitung dari rumus, kolom “Simulasi” dihitung dari 10.000 sampel sungguhan. Kedua kolom nyaris sama, artinya rumus <span class="math inline">\(\mu_{\bar{x}} = \mu\)</span> dan <span class="math inline">\(\sigma/\sqrt{n}\)</span> benar-benar bekerja, tanpa kita harus mengambil sampel berulang di dunia nyata.</p>
 <div style="width: 85%; margin: 0 auto;">
 <p><strong>Koreksi populasi terhingga.</strong> Rumus <span class="math inline">\(\sigma/\sqrt{n}\)</span> mengasumsikan populasi sangat besar dibanding sampel. Jika sampel mencapai lebih dari sekitar 5% populasi (tanpa pengembalian), SE dikalikan faktor <span class="math inline">\(\sqrt{\dfrac{N-n}{N-1}}\)</span>. Pada contoh ini <span class="math inline">\(n/N = 0{,}2\%\)</span>, sehingga koreksi dapat diabaikan.</p>
 </div>
 <section id="pengaruh-ukuran-sampel" class="level3" data-number="6.2.1">
 <h3 data-number="6.2.1" class="anchored" data-anchor-id="pengaruh-ukuran-sampel"><span class="header-section-number">6.2.1</span> Pengaruh Ukuran Sampel</h3>
+<p>Semakin besar sampel, semakin “tenang” rata-rata sampelnya. Kode berikut membandingkan tiga ukuran sampel pada populasi yang sama.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mengunci angka acak</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set.seed(): mengunci angka acak</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2</span>)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># tiga ukuran sampel yang dibandingkan</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>n_list <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">20</span>, <span class="dv">80</span>)</span>
@@ -509,7 +531,7 @@ window.Quarto = {
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># ambil 5.000 sampel berukuran nn, hitung rata-ratanya</span></span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  rata <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(populasi, nn)))</span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># freq = FALSE: sumbu y berupa kepadatan, supaya bisa ditumpuk kurva normal</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(rata, <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">col =</span> <span class="st">"#a1d99b"</span>, <span class="at">border =</span> <span class="st">"white"</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">10</span>), <span class="at">freq =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(rata, <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">col =</span> <span class="st">"#a1d99b"</span>, <span class="at">border =</span> <span class="st">"white"</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">12</span>), <span class="at">freq =</span> <span class="cn">FALSE</span>,</span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">main =</span> <span class="fu">paste0</span>(<span class="st">"n = "</span>, nn, <span class="st">"  (SE = "</span>, <span class="fu">round</span>(sigma <span class="sc">/</span> <span class="fu">sqrt</span>(nn), <span class="dv">2</span>), <span class="st">")"</span>),</span>
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">xlab =</span> <span class="st">"Rata-rata sampel"</span>)</span>
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># curve(dnorm(...)): kurva normal teori dengan mean mu dan SD sigma/akar n</span></span>
@@ -528,11 +550,15 @@ window.Quarto = {
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Kurva merah adalah distribusi normal dengan mean <span class="math inline">\(\mu\)</span> dan SD <span class="math inline">\(\sigma/\sqrt{n}\)</span>. Semakin besar <span class="math inline">\(n\)</span>: (1) distribusi semakin <strong>sempit</strong>, dan (2) bentuknya semakin <strong>mendekati normal</strong> meskipun populasinya menjulur kanan.</p>
+<p><strong>Cara membaca hasil:</strong> perhatikan angka SE di judul tiap grafik. Pada <span class="math inline">\(n = 5\)</span> rata-rata sampel masih menyebar lebar dan agak menceng; pada <span class="math inline">\(n = 80\)</span> sebarannya sempit dan kurva merah (normal) hampir menutupi histogram. Garis putus-putus (di <span class="math inline">\(\mu\)</span>) selalu menjadi pusat sebaran: itulah sifat tak bias.</p>
 <hr style="width: 85%; margin: 20px auto; border: 0; border-top: 1px solid #999;">
 </section>
 </section>
 <section id="central-limit-theorem-clt" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="central-limit-theorem-clt"><span class="header-section-number">6.3</span> Central Limit Theorem (CLT)</h2>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Central Limit Theorem</em> (Teorema Limit Pusat) menyatakan bahwa rata-rata sampel acak berukuran besar akan berdistribusi mendekati normal, <strong>apa pun bentuk populasinya</strong>, selama mean dan simpangan bakunya terhingga. Ini yang membuat rumus berbasis distribusi normal bisa dipakai pada data yang sebenarnya tidak normal.</p>
+</blockquote>
 <div style="width: 85%; margin: 0 auto;">
 <p><strong>Central Limit Theorem.</strong> Jika sampel acak berukuran <span class="math inline">\(n\)</span> diambil dari populasi <strong>sembarang bentuk</strong> dengan mean <span class="math inline">\(\mu\)</span> dan simpangan baku <span class="math inline">\(\sigma\)</span> (terhingga), maka untuk <span class="math inline">\(n\)</span> yang cukup besar, distribusi sampling <span class="math inline">\(\bar{x}\)</span> mendekati normal:</p>
 <p><span class="math display">\[\bar{x} \approx N\left(\mu,\ \frac{\sigma}{\sqrt{n}}\right)\]</span></p>
@@ -540,8 +566,9 @@ window.Quarto = {
 <p>CLT adalah alasan mengapa distribusi normal muncul di mana-mana dalam statistika inferensial – bukan karena data selalu normal, tetapi karena <strong>rata-rata</strong> dari data cenderung normal.</p>
 <section id="demonstrasi-pada-tiga-bentuk-populasi" class="level3" data-number="6.3.1">
 <h3 data-number="6.3.1" class="anchored" data-anchor-id="demonstrasi-pada-tiga-bentuk-populasi"><span class="header-section-number">6.3.1</span> Demonstrasi pada Tiga Bentuk Populasi</h3>
+<p>Kita uji CLT pada tiga populasi yang bentuknya sangat berbeda: seragam (datar), menjulur kanan, dan bimodal (dua puncak).</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mengunci angka acak</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set.seed(): mengunci angka acak</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3</span>)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co"># list berisi 3 populasi berbentuk beda: runif = seragam, rexp = menjulur kanan, dua rnorm</span></span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># digabung = dua puncak (bimodal)</span></span>
@@ -581,9 +608,13 @@ window.Quarto = {
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>) <span class="sc">+</span> <span class="fl">0.1</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Baris pertama adalah populasi; baris berikutnya adalah distribusi sampling <span class="math inline">\(\bar{x}\)</span> untuk <span class="math inline">\(n = 2\)</span>, 5, dan 30. Populasi <strong>seragam</strong> sudah tampak lonceng pada <span class="math inline">\(n = 5\)</span>; populasi <strong>bimodal</strong> masih bergelombang pada <span class="math inline">\(n = 2\)</span> tetapi lonceng pada <span class="math inline">\(n = 30\)</span>; populasi <strong>menjulur kanan</strong> membutuhkan <span class="math inline">\(n\)</span> terbesar untuk menghilangkan kemencengannya.</p>
+<p><strong>Cara membaca hasil:</strong> baca kolom dari atas ke bawah. Di setiap kolom, bentuk populasi (baris pertama) yang aneh perlahan “berubah” menjadi lonceng saat <span class="math inline">\(n\)</span> naik dari 2 ke 5 ke 30. Itulah CLT yang terlihat langsung.</p>
 </section>
 <section id="seberapa-besar-cukup-besar" class="level3" data-number="6.3.2">
 <h3 data-number="6.3.2" class="anchored" data-anchor-id="seberapa-besar-cukup-besar"><span class="header-section-number">6.3.2</span> Seberapa Besar “Cukup Besar”?</h3>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Kemencengan</em> (<em>skewness</em>) mengukur kemiringan bentuk distribusi. Nilai 0 berarti simetris, positif berarti ekor panjang di kanan, negatif berarti ekor panjang di kiri. <em>Outlier</em> adalah nilai yang sangat jauh dari kebanyakan data lain.</p>
+</blockquote>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -614,7 +645,7 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># skew(): ukuran kemencengan (0 = simetris, positif = menjulur kanan). d = selisih tiap</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># nilai dari rata-rata</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>skew <span class="ot">&lt;-</span> <span class="cf">function</span>(x) { d <span class="ot">&lt;-</span> x <span class="sc">-</span> <span class="fu">mean</span>(x); <span class="fu">mean</span>(d<span class="sc">^</span><span class="dv">3</span>) <span class="sc">/</span> <span class="fu">mean</span>(d<span class="sc">^</span><span class="dv">2</span>)<span class="sc">^</span><span class="fl">1.5</span> }</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># mengunci angka acak</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># set.seed(): mengunci angka acak</span></span>
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">4</span>)</span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"># untuk tiap n: ambil 5.000 sampel, hitung rata-ratanya, lalu ukur kemencengannya.</span></span>
 <span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co"># sapply() menjalankan fungsi untuk setiap n</span></span>
@@ -631,9 +662,13 @@ window.Quarto = {
 </div>
 </div>
 <p>Kemencengan distribusi <span class="math inline">\(\bar{x}\)</span> menyusut kira-kira sebanding dengan <span class="math inline">\(1/\sqrt{n}\)</span>.</p>
+<p><strong>Cara membaca hasil:</strong> kolom <code>Kemencengan_xbar</code> turun mendekati 0 saat <span class="math inline">\(n\)</span> membesar. Artinya distribusi rata-rata sampel makin simetris (makin mirip lonceng). Populasi layar ini cukup menceng, sehingga <span class="math inline">\(n = 30\)</span> pun masih menyisakan sedikit kemencengan.</p>
 </section>
 <section id="menghitung-peluang-dengan-clt" class="level3" data-number="6.3.3">
 <h3 data-number="6.3.3" class="anchored" data-anchor-id="menghitung-peluang-dengan-clt"><span class="header-section-number">6.3.3</span> Menghitung Peluang dengan CLT</h3>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Skor z</em> adalah jarak sebuah nilai dari rata-rata, diukur dalam satuan simpangan baku: <span class="math inline">\(z = (\text{nilai} - \text{mean}) / \text{SD}\)</span>. Dengan skor z kita dapat mencari peluang dari tabel/fungsi distribusi normal baku (<code>pnorm</code>).</p>
+</blockquote>
 <p>Contoh: Jika diambil sampel acak 40 mahasiswa, berapa peluang rata-rata waktu layarnya melebihi 5,5 jam?</p>
 <p><span class="math display">\[z = \frac{\bar{x} - \mu}{\sigma / \sqrt{n}} \qquad\qquad P(\bar{x} &gt; 5{,}5) = P(Z &gt; z)\]</span></p>
 <div class="cell" data-layout-align="center">
@@ -652,6 +687,7 @@ window.Quarto = {
           0.5615           0.8730           0.1913           0.1803 </code></pre>
 </div>
 </div>
+<p><strong>Cara membaca hasil:</strong> peluang dari rumus CLT (<code>Peluang_CLT</code>) dan dari simulasi (<code>Peluang_simulasi</code>) harus berdekatan. Selisih kecil wajar, karena populasinya menceng dan <span class="math inline">\(n = 40\)</span> belum membuat distribusi benar-benar normal.</p>
 <p>Perbandingan: peluang <strong>seorang</strong> mahasiswa (bukan rata-rata 40 orang) memiliki waktu layar di atas 5,5 jam jauh lebih besar:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># proporsi INDIVIDU yang waktu layarnya &gt; 5,5 jam (TRUE dihitung 1, jadi mean() =</span></span>
@@ -667,6 +703,9 @@ window.Quarto = {
 </section>
 <section id="distribusi-sampling-proporsi-sampel" class="level2" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="distribusi-sampling-proporsi-sampel"><span class="header-section-number">6.4</span> Distribusi Sampling Proporsi Sampel</h2>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Proporsi sampel</em> (<span class="math inline">\(\hat{p}\)</span>, dibaca “p-topi”) adalah bagian sampel yang memiliki ciri tertentu: <span class="math inline">\(\hat{p} = x/n\)</span>, dengan <span class="math inline">\(x\)</span> banyaknya “ya” dan <span class="math inline">\(n\)</span> ukuran sampel. Ia menaksir proporsi populasi <span class="math inline">\(p\)</span>. Contoh: 138 dari 400 responden memakai QRIS, maka <span class="math inline">\(\hat{p} = 0{,}345\)</span>.</p>
+</blockquote>
 <p>Untuk variabel kategorik biner (Ya/Tidak), statistik yang dipakai adalah proporsi sampel <span class="math inline">\(\hat{p} = x/n\)</span>.</p>
 <table class="caption-top table">
 <thead>
@@ -691,24 +730,27 @@ window.Quarto = {
 </tbody>
 </table>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>p_benar <span class="ot">&lt;-</span> <span class="fl">0.08</span>    <span class="co"># misalnya 8% mahasiswa pernah terlambat membayar UKT</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># mengunci angka acak</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">5</span>)</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 1 baris x 3 kolom grafik</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>))</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co"># ulangi untuk tiga ukuran sampel</span></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (nn <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">60</span>, <span class="dv">300</span>)) {</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># rbinom(): simulasi jumlah 'ya' dari nn orang, dibagi nn = proporsi sampel (p-hat).</span></span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Diulang 5.000 kali</span></span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>  p_hat <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">5000</span>, <span class="at">size =</span> nn, <span class="at">prob =</span> p_benar) <span class="sc">/</span> nn</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># histogram proporsi sampel</span></span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(p_hat, <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">0.005</span>, <span class="fl">0.4</span>, <span class="at">by =</span> <span class="fl">0.01</span>), <span class="at">col =</span> <span class="st">"#fdae6b"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">freq =</span> <span class="cn">FALSE</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.3</span>),</span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">main =</span> <span class="fu">paste0</span>(<span class="st">"n = "</span>, nn, <span class="st">": np = "</span>, nn <span class="sc">*</span> p_benar), <span class="at">xlab =</span> <span class="st">"Proporsi sampel"</span>)</span>
-<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># kurva normal pendekatan: mean p, SD akar(p(1-p)/n)</span></span>
-<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">curve</span>(<span class="fu">dnorm</span>(x, p_benar, <span class="fu">sqrt</span>(p_benar <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p_benar) <span class="sc">/</span> nn)), <span class="at">add =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
-<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># p_benar = proporsi sebenarnya di populasi (anggap 8% mahasiswa pernah terlambat</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># membayar UKT)</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>p_benar <span class="ot">&lt;-</span> <span class="fl">0.08</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># set.seed(): mengunci angka acak</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">5</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 1 baris x 3 kolom grafik</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>))</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="co"># ulangi untuk tiga ukuran sampel</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (nn <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">60</span>, <span class="dv">300</span>)) {</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># rbinom(): simulasi jumlah 'ya' dari nn orang, dibagi nn = proporsi sampel (p-hat).</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Diulang 5.000 kali</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  p_hat <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">5000</span>, <span class="at">size =</span> nn, <span class="at">prob =</span> p_benar) <span class="sc">/</span> nn</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>  <span class="co"># histogram proporsi sampel (breaks = batas batang, dibuat sampai 1 agar semua data</span></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>  <span class="co"># tercakup)</span></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(p_hat, <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">0.005</span>, <span class="fl">1.005</span>, <span class="at">by =</span> <span class="fl">0.01</span>), <span class="at">col =</span> <span class="st">"#fdae6b"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>       <span class="at">freq =</span> <span class="cn">FALSE</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.3</span>),</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>       <span class="at">main =</span> <span class="fu">paste0</span>(<span class="st">"n = "</span>, nn, <span class="st">": np = "</span>, nn <span class="sc">*</span> p_benar), <span class="at">xlab =</span> <span class="st">"Proporsi sampel"</span>)</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>  <span class="co"># kurva normal pendekatan: mean p, SD akar(p(1-p)/n)</span></span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">curve</span>(<span class="fu">dnorm</span>(x, p_benar, <span class="fu">sqrt</span>(p_benar <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p_benar) <span class="sc">/</span> nn)), <span class="at">add =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -716,13 +758,18 @@ window.Quarto = {
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># kembalikan ke 1 grafik</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Dengan <span class="math inline">\(n = 20\)</span> (<span class="math inline">\(np = 1{,}6\)</span>), distribusi <span class="math inline">\(\hat{p}\)</span> sangat menceng dan “berbatang” – pendekatan normal <strong>buruk</strong>. Dengan <span class="math inline">\(n = 300\)</span> (<span class="math inline">\(np = 24\)</span>), pendekatan normal <strong>sangat baik</strong>.</p>
+<p><strong>Cara membaca hasil:</strong> <code>np</code> di judul adalah syarat kecukupan. Ketika <span class="math inline">\(np\)</span> kecil (n = 20), kebanyakan sampel berisi 0, 1, atau 2 orang yang terlambat, sehingga histogram berbatang dan tidak cocok dengan kurva merah. Ketika <span class="math inline">\(np \geq 10\)</span>, kurva normal sangat pas.</p>
 <hr style="width: 85%; margin: 20px auto; border: 0; border-top: 1px solid #999;">
 </section>
 <section id="standard-error" class="level2" data-number="6.5">
 <h2 data-number="6.5" class="anchored" data-anchor-id="standard-error"><span class="header-section-number">6.5</span> Standard Error</h2>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Standard error</em> (SE) adalah simpangan baku dari <strong>statistik</strong> (bukan dari data individu). <em>Simpangan baku</em> (<span class="math inline">\(s\)</span> atau <span class="math inline">\(\sigma\)</span>) adalah ukuran sebaran <strong>data individu</strong> di sekitar rata-ratanya. Perumpamaan: simpangan baku = seberapa beragam tinggi badan orang; SE = seberapa meleset rata-rata tinggi badan sampel dari rata-rata tinggi badan sebenarnya.</p>
+</blockquote>
 <section id="standard-error-vs-simpangan-baku" class="level3" data-number="6.5.1">
 <h3 data-number="6.5.1" class="anchored" data-anchor-id="standard-error-vs-simpangan-baku"><span class="header-section-number">6.5.1</span> Standard Error vs Simpangan Baku</h3>
 <table class="caption-top table">
@@ -763,7 +810,7 @@ window.Quarto = {
 </table>
 <p>Karena <span class="math inline">\(\sigma\)</span> biasanya tidak diketahui, SE ditaksir dengan <span class="math inline">\(s/\sqrt{n}\)</span> (untuk mean) atau <span class="math inline">\(\sqrt{\hat{p}(1-\hat{p})/n}\)</span> (untuk proporsi).</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mengunci angka acak</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set.seed(): mengunci angka acak</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">6</span>)</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co"># empat ukuran sampel yang dibandingkan</span></span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>n_besar <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">40</span>, <span class="dv">160</span>, <span class="dv">640</span>)</span>
@@ -811,6 +858,7 @@ window.Quarto = {
 </table>
 </div>
 </div>
+<p><strong>Cara membaca hasil:</strong> kolom <code>Rata_SD_sampel</code> hampir tidak berubah ketika <span class="math inline">\(n\)</span> naik (individu tetap sama beragamnya), sedangkan <code>Rata_SE_taksiran</code> terus mengecil (taksiran makin tepat). Inilah beda SD dan SE dalam angka.</p>
 </section>
 <section id="hukum-akar-kuadrat" class="level3" data-number="6.5.2">
 <h3 data-number="6.5.2" class="anchored" data-anchor-id="hukum-akar-kuadrat"><span class="header-section-number">6.5.2</span> Hukum Akar Kuadrat</h3>
@@ -835,11 +883,15 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<p><strong>Cara membaca hasil:</strong> kurva turun tajam di awal lalu melandai. Dari <span class="math inline">\(n = 100\)</span> ke <span class="math inline">\(n = 400\)</span> SE turun separuh, tetapi menambah ratusan responden lagi hanya memberi perbaikan kecil. Karena itu ada titik di mana menambah sampel tidak lagi sepadan dengan biayanya.</p>
 <hr style="width: 85%; margin: 20px auto; border: 0; border-top: 1px solid #999;">
 </section>
 </section>
 <section id="estimasi" class="level2" data-number="6.6">
 <h2 data-number="6.6" class="anchored" data-anchor-id="estimasi"><span class="header-section-number">6.6</span> Estimasi</h2>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Estimasi</em> (penaksiran) adalah proses memakai data sampel untuk menebak nilai parameter populasi. Ada dua bentuk: <em>point estimate</em> (satu angka) dan <em>interval estimate</em> atau selang kepercayaan (sebuah rentang).</p>
+</blockquote>
 <section id="point-estimate" class="level3" data-number="6.6.1">
 <h3 data-number="6.6.1" class="anchored" data-anchor-id="point-estimate"><span class="header-section-number">6.6.1</span> Point Estimate</h3>
 <p><em>Point estimate</em> adalah <strong>satu angka</strong> yang menaksir parameter.</p>
@@ -878,6 +930,9 @@ window.Quarto = {
 </section>
 <section id="confidence-interval-selang-kepercayaan" class="level3" data-number="6.6.2">
 <h3 data-number="6.6.2" class="anchored" data-anchor-id="confidence-interval-selang-kepercayaan"><span class="header-section-number">6.6.2</span> Confidence Interval (Selang Kepercayaan)</h3>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Confidence interval</em> (CI) adalah rentang nilai yang masuk akal bagi parameter, dibangun dari point estimate dan SE. <em>Margin of error</em> (MoE) adalah setengah lebar selang, yaitu seberapa jauh batas selang dari point estimate. <em>Tingkat kepercayaan</em> (misalnya 95%) menyatakan seberapa sering prosedur ini berhasil menangkap parameter jika diulang berkali-kali. <em>Nilai kritis</em> adalah angka dari distribusi z atau t yang menentukan lebar selang pada tingkat kepercayaan tertentu.</p>
+</blockquote>
 <p>Selang kepercayaan memberikan <strong>rentang nilai yang masuk akal</strong> bagi parameter:</p>
 <p><span class="math display">\[\text{Point estimate} \ \pm\ \underbrace{\text{nilai kritis} \times SE}_{\text{margin of error}}\]</span></p>
 <section id="ci-untuk-mean-sigma-diketahui-z" class="level4">
@@ -916,9 +971,13 @@ window.Quarto = {
 <pre><code>[1] 1.645 1.960 2.576</code></pre>
 </div>
 </div>
+<p><strong>Cara membaca hasil:</strong> tiga angka di atas cocok dengan tabel: makin tinggi tingkat kepercayaan, makin besar nilai kritis, sehingga selang makin lebar (kita “membayar” kepastian lebih tinggi dengan selang yang lebih longgar).</p>
 </section>
 <section id="ci-untuk-mean-sigma-tidak-diketahui-t" class="level4">
 <h4 class="anchored" data-anchor-id="ci-untuk-mean-sigma-tidak-diketahui-t">CI untuk Mean, <span class="math inline">\(\sigma\)</span> Tidak Diketahui (t)</h4>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Distribusi t</em> mirip distribusi normal tetapi ekornya lebih tebal; dipakai ketika <span class="math inline">\(\sigma\)</span> tidak diketahui dan diganti <span class="math inline">\(s\)</span> dari sampel. Bentuknya ditentukan oleh <em>derajat bebas</em> (<em>degrees of freedom</em>, df); untuk satu mean, <span class="math inline">\(df = n - 1\)</span>. Makin besar df, distribusi t makin mirip normal.</p>
+</blockquote>
 <p>Dalam praktik <span class="math inline">\(\sigma\)</span> hampir tidak pernah diketahui dan diganti <span class="math inline">\(s\)</span>. Penggantian ini menambah ketidakpastian, sehingga nilai kritis diambil dari <strong>distribusi t</strong> dengan derajat bebas <span class="math inline">\(df = n - 1\)</span>:</p>
 <p><span class="math display">\[\bar{x} \pm t_{\alpha/2,\ n-1} \frac{s}{\sqrt{n}}\]</span></p>
 <div class="cell" data-layout-align="center">
@@ -955,6 +1014,7 @@ window.Quarto = {
 </div>
 </div>
 <p>Untuk sampel kecil, nilai kritis t lebih besar daripada 1,96 (selang lebih lebar, “hukuman” karena menaksir <span class="math inline">\(\sigma\)</span>). Saat <span class="math inline">\(n\)</span> membesar, distribusi t mendekati normal. Distribusi t dibahas lebih dalam pada Pertemuan 11.</p>
+<p><strong>Cara membaca hasil:</strong> pada <span class="math inline">\(df = 4\)</span> nilai kritis sekitar 2,78 (jauh di atas 1,96), pada <span class="math inline">\(df = 99\)</span> sekitar 1,98, dan pada <span class="math inline">\(df = \infty\)</span> tepat 1,96. Jadi untuk sampel kecil selang t lebih lebar; untuk sampel besar t dan z hampir tidak berbeda.</p>
 </section>
 <section id="contoh-perhitungan" class="level4">
 <h4 class="anchored" data-anchor-id="contoh-perhitungan">Contoh Perhitungan</h4>
@@ -988,27 +1048,30 @@ attr(,"conf.level")
 </div>
 </div>
 <p><strong>Laporan:</strong> “Rata-rata waktu layar mahasiswa diperkirakan 4.92 jam per hari, dengan selang kepercayaan 95% antara 3.95 dan 5.88 jam (n = 40).”</p>
+<p><strong>Cara membaca hasil:</strong> perhitungan manual (langkah demi langkah) dan <code>t.test()</code> menghasilkan batas yang sama. Karena populasi ini sengaja kita buat, kita tahu <span class="math inline">\(\mu \approx\)</span> 5.01 jam, dan dapat memeriksa apakah selang di atas memuatnya.</p>
 </section>
 <section id="ci-untuk-proporsi" class="level4">
 <h4 class="anchored" data-anchor-id="ci-untuk-proporsi">CI untuk Proporsi</h4>
 <p><span class="math display">\[\hat{p} \pm z_{\alpha/2} \sqrt{\frac{\hat{p}(1-\hat{p})}{n}} \qquad \text{syarat: } n\hat{p} \geq 10 \text{ dan } n(1-\hat{p}) \geq 10\]</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>x_ya <span class="ot">&lt;-</span> <span class="dv">138</span>; n_resp <span class="ot">&lt;-</span> <span class="dv">400</span>    <span class="co"># 138 dari 400 responden memakai QRIS setiap hari</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="co"># p-hat = proporsi sampel</span></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>p_hat <span class="ot">&lt;-</span> x_ya <span class="sc">/</span> n_resp</span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="co"># SE proporsi = akar(p(1-p)/n)</span></span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>se_p  <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(p_hat <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p_hat) <span class="sc">/</span> n_resp)</span>
-<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="co"># MoE = z kritis x SE (proporsi memakai z, bukan t)</span></span>
-<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>moe_p <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se_p</span>
-<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a><span class="co"># ringkasan: p-hat, SE, MoE, dan batas CI</span></span>
-<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">p_hat =</span> p_hat, <span class="at">SE =</span> <span class="fu">round</span>(se_p, <span class="dv">4</span>), <span class="at">MoE =</span> <span class="fu">round</span>(moe_p, <span class="dv">4</span>),</span>
-<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">Bawah =</span> <span class="fu">round</span>(p_hat <span class="sc">-</span> moe_p, <span class="dv">4</span>), <span class="at">Atas =</span> <span class="fu">round</span>(p_hat <span class="sc">+</span> moe_p, <span class="dv">4</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># x_ya = jumlah "ya", n_resp = jumlah responden (138 dari 400 memakai QRIS setiap hari)</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>x_ya <span class="ot">&lt;-</span> <span class="dv">138</span>; n_resp <span class="ot">&lt;-</span> <span class="dv">400</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="co"># p-hat = proporsi sampel</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>p_hat <span class="ot">&lt;-</span> x_ya <span class="sc">/</span> n_resp</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="co"># SE proporsi = akar(p(1-p)/n)</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>se_p  <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(p_hat <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p_hat) <span class="sc">/</span> n_resp)</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="co"># MoE = z kritis x SE (proporsi memakai z, bukan t)</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>moe_p <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se_p</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a><span class="co"># ringkasan: p-hat, SE, MoE, dan batas CI</span></span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">p_hat =</span> p_hat, <span class="at">SE =</span> <span class="fu">round</span>(se_p, <span class="dv">4</span>), <span class="at">MoE =</span> <span class="fu">round</span>(moe_p, <span class="dv">4</span>),</span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">Bawah =</span> <span class="fu">round</span>(p_hat <span class="sc">-</span> moe_p, <span class="dv">4</span>), <span class="at">Atas =</span> <span class="fu">round</span>(p_hat <span class="sc">+</span> moe_p, <span class="dv">4</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> p_hat     SE    MoE  Bawah   Atas 
 0.3450 0.0238 0.0466 0.2984 0.3916 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">n_p =</span> n_resp <span class="sc">*</span> p_hat, <span class="at">n_1_min_p =</span> n_resp <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p_hat))   <span class="co"># syarat terpenuhi</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># cek syarat: kedua angka harus &gt;= 10 (syarat terpenuhi)</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">n_p =</span> n_resp <span class="sc">*</span> p_hat, <span class="at">n_1_min_p =</span> n_resp <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p_hat))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      n_p n_1_min_p 
       138       262 </code></pre>
@@ -1021,7 +1084,7 @@ attr(,"conf.level")
 <h3 data-number="6.6.3" class="anchored" data-anchor-id="menafsirkan-selang-kepercayaan-dengan-benar"><span class="header-section-number">6.6.3</span> Menafsirkan Selang Kepercayaan dengan Benar</h3>
 <p>Kepercayaan 95% adalah sifat <strong>prosedurnya</strong>, bukan satu selang tertentu: jika pengambilan sampel dan perhitungan selang diulang berkali-kali, sekitar 95% selang yang dihasilkan akan memuat <span class="math inline">\(\mu\)</span>.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mengunci angka acak</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set.seed(): mengunci angka acak</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="co"># B = banyak sampel yang disimulasikan</span></span>
 <span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="dv">100</span></span>
@@ -1054,6 +1117,7 @@ attr(,"conf.level")
 </div>
 </div>
 <p>Garis merah adalah selang yang <strong>gagal</strong> memuat <span class="math inline">\(\mu\)</span>. Kita tidak pernah tahu apakah selang <em>kita</em> termasuk yang merah – tetapi kita tahu prosedurnya berhasil sekitar 95% dari waktu.</p>
+<p><strong>Cara membaca hasil:</strong> setiap garis horizontal adalah satu survei dengan 40 mahasiswa. Garis biru vertikal adalah nilai <span class="math inline">\(\mu\)</span> sebenarnya. Sebagian besar selang (abu-abu) melewati garis biru; beberapa (merah) meleset. Angka di judul grafik menunjukkan berapa dari 100 selang yang berhasil memuat <span class="math inline">\(\mu\)</span>, dan harus dekat 95.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1162,11 +1226,15 @@ attr(,"conf.level")
 </table>
 </div>
 </div>
+<p><strong>Cara membaca hasil:</strong> bacalah ke kanan (kepercayaan naik) lebar selang bertambah; bacalah ke bawah (sampel naik) lebar selang berkurang. Jadi selang sempit <em>dan</em> sangat yakin hanya bisa dicapai dengan sampel besar.</p>
 <hr style="width: 85%; margin: 20px auto; border: 0; border-top: 1px solid #999;">
 </section>
 </section>
 <section id="menentukan-ukuran-sampel" class="level2" data-number="6.7">
 <h2 data-number="6.7" class="anchored" data-anchor-id="menentukan-ukuran-sampel"><span class="header-section-number">6.7</span> Menentukan Ukuran Sampel</h2>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> Menentukan ukuran sampel berarti menghitung, <strong>sebelum survei</strong>, berapa responden minimum yang dibutuhkan agar <em>margin of error</em> tidak melebihi batas yang kita inginkan. Caranya: balik rumus margin of error untuk mendapatkan <span class="math inline">\(n\)</span>.</p>
+</blockquote>
 <p>Sebelum survei, peneliti biasanya menetapkan <em>margin of error</em> (<span class="math inline">\(E\)</span>) yang diinginkan lalu menghitung <span class="math inline">\(n\)</span> minimum (selalu dibulatkan <strong>ke atas</strong>).</p>
 <table class="caption-top table">
 <colgroup>
@@ -1202,12 +1270,13 @@ attr(,"conf.level")
 <span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a><span class="co"># paling aman)</span></span>
 <span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>n_prop <span class="ot">&lt;-</span> <span class="cf">function</span>(E, <span class="at">p =</span> <span class="fl">0.5</span>, <span class="at">conf =</span> <span class="fl">0.95</span>) <span class="fu">ceiling</span>(<span class="fu">qnorm</span>(<span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> conf) <span class="sc">/</span> <span class="dv">2</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">/</span> E<span class="sc">^</span><span class="dv">2</span>)</span>
 <span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a><span class="co"># contoh pemakaian fungsi</span></span>
-<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a><span class="fu">n_mean</span>(<span class="at">sigma =</span> <span class="fl">3.5</span>, <span class="at">E =</span> <span class="fl">0.5</span>)   <span class="co"># menaksir rata-rata waktu layar +- 0,5 jam</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a><span class="co"># contoh pemakaian fungsi: menaksir rata-rata waktu layar dengan MoE +- 0,5 jam</span></span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a><span class="fu">n_mean</span>(<span class="at">sigma =</span> <span class="fl">3.5</span>, <span class="at">E =</span> <span class="fl">0.5</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 189</code></pre>
 </div>
 </div>
+<p><strong>Cara membaca hasil:</strong> jika simpangan baku waktu layar sekitar 3,5 jam dan kita ingin taksiran meleset paling jauh 0,5 jam (kepercayaan 95%), kita butuh sampel sebesar angka di atas.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># n minimum untuk empat nilai MoE; sapply() memanggil n_prop untuk tiap nilai</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">data.frame</span>(<span class="at">MoE =</span> <span class="fu">c</span>(<span class="st">"5%"</span>, <span class="st">"3%"</span>, <span class="st">"2%"</span>, <span class="st">"1%"</span>),</span>
@@ -1251,9 +1320,12 @@ attr(,"conf.level")
 </section>
 <section id="studi-kasus-komprehensif-survei-adopsi-qris-umkm" class="level2" data-number="6.8">
 <h2 data-number="6.8" class="anchored" data-anchor-id="studi-kasus-komprehensif-survei-adopsi-qris-umkm"><span class="header-section-number">6.8</span> Studi Kasus Komprehensif: Survei Adopsi QRIS UMKM</h2>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Bootstrap</em> adalah teknik mengambil sampel ulang <strong>dengan pengembalian</strong> dari data yang kita punya, berkali-kali, untuk meniru distribusi sampling tanpa asumsi bentuk populasi. Dalam studi kasus ini bootstrap dipakai sebagai “pemeriksa” apakah CLT dan selang t layak dipercaya.</p>
+</blockquote>
 <p><strong>Konteks:</strong> Dinas Koperasi ingin menaksir (1) proporsi UMKM kuliner yang menerima QRIS dan (2) rata-rata nilai transaksi QRIS harian per UMKM pengguna. Survei acak sederhana terhadap 250 UMKM dari daftar resmi menghasilkan data berikut.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mengunci angka acak</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set.seed(): mengunci angka acak</span></span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="co"># jumlah UMKM dalam sampel</span></span>
 <span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>n_umkm <span class="ot">&lt;-</span> <span class="dv">250</span></span>
@@ -1278,6 +1350,7 @@ attr(,"conf.level")
 </div>
 <section id="langkah-1-estimasi-proporsi" class="level3" data-number="6.8.1">
 <h3 data-number="6.8.1" class="anchored" data-anchor-id="langkah-1-estimasi-proporsi"><span class="header-section-number">6.8.1</span> Langkah 1: Estimasi Proporsi</h3>
+<p>Pertanyaan: berapa persen UMKM kuliner yang menerima QRIS? Ini adalah masalah <strong>proporsi</strong>, sehingga memakai <span class="math inline">\(\hat{p}\)</span> dan selang berbasis z.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mean() pada data 0/1 = proporsi pengguna</span></span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>p_hat_u <span class="ot">&lt;-</span> <span class="fu">mean</span>(terima_qris)</span>
@@ -1286,7 +1359,8 @@ attr(,"conf.level")
 <span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a><span class="co"># CI 95% = p-hat -/+ z x SE; c(-1, 1) menghasilkan batas bawah dan atas sekaligus</span></span>
 <span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>ci_u    <span class="ot">&lt;-</span> p_hat_u <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se_u</span>
 <span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">n_p =</span> n_umkm <span class="sc">*</span> p_hat_u, <span class="at">n_1mp =</span> n_umkm <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p_hat_u))   <span class="co"># cek syarat</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a><span class="co"># cek syarat pendekatan normal: kedua angka harus &gt;= 10</span></span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">n_p =</span> n_umkm <span class="sc">*</span> p_hat_u, <span class="at">n_1mp =</span> n_umkm <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p_hat_u))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  n_p n_1mp 
   165    85 </code></pre>
@@ -1298,9 +1372,11 @@ attr(,"conf.level")
 0.6600 0.0300 0.6013 0.7187 </code></pre>
 </div>
 </div>
+<p><strong>Cara membaca hasil:</strong> <code>p_hat</code> adalah taksiran proporsi UMKM penerima QRIS, <code>Bawah</code> dan <code>Atas</code> adalah batas selang 95%. Kedua angka pada baris “cek syarat” jauh di atas 10, sehingga pendekatan normal layak dipakai.</p>
 </section>
 <section id="langkah-2-estimasi-rata-rata-nilai-transaksi" class="level3" data-number="6.8.2">
 <h3 data-number="6.8.2" class="anchored" data-anchor-id="langkah-2-estimasi-rata-rata-nilai-transaksi"><span class="header-section-number">6.8.2</span> Langkah 2: Estimasi Rata-rata Nilai Transaksi</h3>
+<p>Pertanyaan: berapa rata-rata nilai transaksi harian? Ini masalah <strong>mean</strong>, dan <span class="math inline">\(\sigma\)</span> tidak diketahui, sehingga memakai selang <strong>t</strong>.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># histogram nilai transaksi (dibagi 1000 agar satuannya ribu rupiah)</span></span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(nilai_trx <span class="sc">/</span> <span class="dv">1000</span>, <span class="at">breaks =</span> <span class="dv">25</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
@@ -1325,12 +1401,13 @@ attr(,"conf.level")
    165 553685 472000  24623 505065 602304 </code></pre>
 </div>
 </div>
+<p><strong>Cara membaca hasil:</strong> histogram menjulur kanan (beberapa UMKM bertransaksi besar). <code>Mean</code> sedikit di atas <code>Median</code> karena nilai besar menarik rata-rata ke kanan. Selang <code>Bawah</code>–<code>Atas</code> adalah taksiran rentang untuk <strong>rata-rata</strong> populasi, bukan rentang transaksi tiap UMKM.</p>
 </section>
 <section id="langkah-3-apakah-clt-dapat-diandalkan-di-sini" class="level3" data-number="6.8.3">
 <h3 data-number="6.8.3" class="anchored" data-anchor-id="langkah-3-apakah-clt-dapat-diandalkan-di-sini"><span class="header-section-number">6.8.3</span> Langkah 3: Apakah CLT Dapat Diandalkan di Sini?</h3>
 <p>Datanya <strong>menjulur kanan</strong>. Kita periksa dengan <em>bootstrap</em>: mengambil ulang sampel (dengan pengembalian) dari data kita sendiri untuk meniru distribusi sampling <span class="math inline">\(\bar{x}\)</span>.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mengunci angka acak</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set.seed(): mengunci angka acak</span></span>
 <span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">11</span>)</span>
 <span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="co"># bootstrap: ambil ulang data DENGAN pengembalian (replace = TRUE) 5.000 kali, hitung</span></span>
 <span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a><span class="co"># rata-ratanya tiap kali</span></span>
@@ -1357,7 +1434,8 @@ attr(,"conf.level")
 506082 605874 </code></pre>
 </div>
 </div>
-<p>Distribusi <em>bootstrap</em> <span class="math inline">\(\bar{x}\)</span> hampir berbentuk lonceng dan selang <em>bootstrap</em> hampir sama dengan selang t. Dengan <span class="math inline">\(n = 165\)</span> pengguna, CLT bekerja baik meskipun data individunya menceng.</p>
+<p>Distribusi <em>bootstrap</em> <span class="math inline">\(\bar{x}\)</span> hampir berbentuk lonceng dan selang <em>bootstrap</em> hampir sama dengan selang t. Dengan $n = $ 165 pengguna, CLT bekerja baik meskipun data individunya menceng.</p>
+<p><strong>Cara membaca hasil:</strong> histogram hijau (hasil bootstrap) cocok dengan kurva merah (normal menurut CLT), dan batas selang bootstrap mirip dengan batas selang t di Langkah 2. Dua metode berbeda menghasilkan kesimpulan yang sama, sehingga kita lebih percaya pada hasilnya.</p>
 </section>
 <section id="langkah-4-merencanakan-survei-lanjutan" class="level3" data-number="6.8.4">
 <h3 data-number="6.8.4" class="anchored" data-anchor-id="langkah-4-merencanakan-survei-lanjutan"><span class="header-section-number">6.8.4</span> Langkah 4: Merencanakan Survei Lanjutan</h3>
@@ -1372,13 +1450,14 @@ attr(,"conf.level")
                   958                   427 </code></pre>
 </div>
 </div>
+<p><strong>Cara membaca hasil:</strong> angka pertama adalah jumlah UMKM yang harus disurvei untuk menaksir proporsi pengguna; angka kedua adalah jumlah <strong>pengguna QRIS</strong> yang dibutuhkan untuk menaksir rata-rata transaksi. Untuk mendapat sejumlah pengguna tersebut, Dinas harus mensurvei UMKM lebih banyak lagi, karena tidak semua UMKM adalah pengguna.</p>
 </section>
 <section id="pertanyaan-diskusi-dan-jawaban" class="level3" data-number="6.8.5">
 <h3 data-number="6.8.5" class="anchored" data-anchor-id="pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">6.8.5</span> Pertanyaan Diskusi dan Jawaban</h3>
 <p><strong>1. Bagaimana melaporkan hasil proporsi?</strong></p>
 <p>“Diperkirakan 66% UMKM kuliner telah menerima QRIS (CI 95%: 60.1%–71.9%; n = 250).” Kalimat ini memuat <em>point estimate</em>, selang, tingkat kepercayaan, dan ukuran sampel.</p>
-<p><strong>2. Mengapa median transaksi jauh di bawah mean, dan mana yang dilaporkan?</strong></p>
-<p>Distribusinya menjulur kanan (segelintir UMKM besar). Untuk menggambarkan UMKM <strong>tipikal</strong>, median lebih tepat. Namun jika dinas ingin menaksir <strong>total</strong> nilai transaksi (mean <span class="math inline">\(\times\)</span> jumlah UMKM pengguna), yang dibutuhkan justru mean beserta selangnya.</p>
+<p><strong>2. Mengapa median transaksi di bawah mean, dan mana yang dilaporkan?</strong></p>
+<p>Distribusinya menjulur kanan (segelintir UMKM besar menarik mean ke atas). Untuk menggambarkan UMKM <strong>tipikal</strong>, median lebih tepat. Namun jika dinas ingin menaksir <strong>total</strong> nilai transaksi (mean <span class="math inline">\(\times\)</span> jumlah UMKM pengguna), yang dibutuhkan justru mean beserta selangnya.</p>
 <p><strong>3. Apakah selang 95% berarti 95% UMKM bertransaksi di rentang tersebut?</strong></p>
 <p>Tidak. Selang itu menaksir <strong>rata-rata populasi</strong>. Rentang nilai transaksi individu jauh lebih lebar – lihat histogram.</p>
 <p><strong>4. Mengapa ukuran sampel untuk proporsi tidak dihitung dengan p = 0,5?</strong></p>
@@ -1392,7 +1471,7 @@ attr(,"conf.level")
 <h3 data-number="6.9.1" class="anchored" data-anchor-id="latihan-utama-berat-kemasan-kopi-bubuk"><span class="header-section-number">6.9.1</span> Latihan Utama: Berat Kemasan Kopi Bubuk</h3>
 <p><strong>Konteks:</strong> Mesin pengisi kopi bubuk dirancang mengisi kemasan dengan rata-rata 250 gram. Dari data historis, simpangan baku pengisian <span class="math inline">\(\sigma = 6\)</span> gram. Petugas QC mengambil sampel acak 36 kemasan.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mengunci angka acak</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co"># set.seed(): mengunci angka acak</span></span>
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">99</span>)</span>
 <span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a><span class="co"># simulasi 36 bungkus: rata-rata 248,5 g, SD 6 g (rnorm = data acak normal)</span></span>
 <span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>berat <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rnorm</span>(<span class="dv">36</span>, <span class="at">mean =</span> <span class="fl">248.5</span>, <span class="at">sd =</span> <span class="dv">6</span>), <span class="dv">1</span>)</span>
@@ -1495,8 +1574,10 @@ attr(,"conf.level")
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban:</span></span>
 <span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a><span class="co"># p = proporsi sampel, n = ukuran sampel</span></span>
 <span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fl">0.54</span>; n <span class="ot">&lt;-</span> <span class="dv">1200</span></span>
-<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>moe <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> <span class="fu">sqrt</span>(p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">/</span> n)   <span class="co"># 0.0282 -&gt; +- 2.8 poin persentase</span></span>
-<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a>p <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> moe                            <span class="co"># 0.512 sampai 0.568</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a><span class="co"># moe = z kritis x SE proporsi</span></span>
+<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a>moe <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> <span class="fu">sqrt</span>(p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">/</span> n)   <span class="co"># 0.0282 -&gt; +- 2.8 poin persentase</span></span>
+<span id="cb70-6"><a href="#cb70-6" aria-hidden="true" tabindex="-1"></a><span class="co"># batas bawah dan atas CI</span></span>
+<span id="cb70-7"><a href="#cb70-7" aria-hidden="true" tabindex="-1"></a>p <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> moe                            <span class="co"># 0.512 sampai 0.568</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.511801 0.568199</code></pre>
 </div>
@@ -1506,9 +1587,9 @@ attr(,"conf.level")
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="co"># data pH dari 10 sampel</span></span>
 <span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>ph <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">6.8</span>, <span class="fl">7.1</span>, <span class="fl">6.9</span>, <span class="fl">7.4</span>, <span class="fl">7.0</span>, <span class="fl">6.7</span>, <span class="fl">7.2</span>, <span class="fl">7.3</span>, <span class="fl">6.9</span>, <span class="fl">7.1</span>)</span>
 <span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban:</span></span>
-<span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a><span class="co"># x-bar = 7.04; s = 0.2171; SE = 0.0687; t(0.975, 9) = 2.262; MoE = 0.155</span></span>
+<span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a><span class="co"># x-bar = 7.04; s = 0.2221; SE = 0.0702; t(0.975, 9) = 2.262; MoE = 0.159</span></span>
 <span id="cb72-5"><a href="#cb72-5" aria-hidden="true" tabindex="-1"></a><span class="co"># CI 95% manual: rata-rata -/+ t kritis x SE</span></span>
-<span id="cb72-6"><a href="#cb72-6" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(ph) <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="dv">9</span>) <span class="sc">*</span> <span class="fu">sd</span>(ph) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">10</span>)   <span class="co"># 6.885 sampai 7.195</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb72-6"><a href="#cb72-6" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(ph) <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="dv">9</span>) <span class="sc">*</span> <span class="fu">sd</span>(ph) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">10</span>)   <span class="co"># 6.881 sampai 7.199</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 6.881111 7.198889</code></pre>
 </div>
@@ -1562,44 +1643,68 @@ attr(,"conf.level")
 </thead>
 <tbody>
 <tr class="odd">
+<td><code>set.seed(angka)</code></td>
+<td>Mengunci angka acak agar hasil simulasi bisa diulang persis sama</td>
+</tr>
+<tr class="even">
+<td><code>mean(x)</code>, <code>sd(x)</code>, <code>median(x)</code></td>
+<td>Rata-rata, simpangan baku, dan median data</td>
+</tr>
+<tr class="odd">
 <td><code>sample(x, n)</code> / <code>sample(x, replace = TRUE)</code></td>
 <td>Sampel acak / sampel <em>bootstrap</em></td>
 </tr>
 <tr class="even">
 <td><code>replicate(B, ekspresi)</code></td>
-<td>Simulasi distribusi sampling</td>
+<td>Mengulang ekspresi sebanyak B kali (simulasi distribusi sampling)</td>
 </tr>
 <tr class="odd">
+<td><code>sapply(x, fungsi)</code></td>
+<td>Menjalankan fungsi untuk setiap elemen x lalu menyusun hasilnya</td>
+</tr>
+<tr class="even">
 <td><code>rgamma()</code>, <code>rexp()</code>, <code>runif()</code>, <code>rnorm()</code>, <code>rbinom()</code>, <code>rlnorm()</code></td>
 <td>Membangkitkan populasi/data simulasi</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pnorm(q, mean, sd)</code></td>
 <td>Peluang kumulatif normal <span class="math inline">\(P(X \leq q)\)</span></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>qnorm(p)</code></td>
 <td>Nilai kritis z (misalnya <code>qnorm(0.975)</code> = 1,96)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>dnorm(x, mean, sd)</code></td>
 <td>Kepadatan normal (untuk menggambar kurva)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>qt(p, df)</code>, <code>pt(q, df)</code>, <code>dt(x, df)</code></td>
 <td>Nilai kritis, peluang, dan kepadatan distribusi t</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>t.test(x, conf.level = 0.95)$conf.int</code></td>
 <td>Selang kepercayaan t untuk mean</td>
 </tr>
+<tr class="even">
+<td><code>hist(x)</code></td>
+<td>Histogram untuk melihat bentuk distribusi</td>
+</tr>
 <tr class="odd">
+<td><code>par(mfrow = c(b, k))</code></td>
+<td>Membagi area gambar menjadi b baris dan k kolom</td>
+</tr>
+<tr class="even">
 <td><code>curve(f(x), add = TRUE)</code></td>
 <td>Menambahkan kurva teoretis pada histogram</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>segments(x0, y0, x1, y1)</code></td>
 <td>Menggambar selang kepercayaan sebagai garis</td>
+</tr>
+<tr class="even">
+<td><code>kable(tabel)</code></td>
+<td>Menampilkan tabel dengan rapi di dokumen</td>
 </tr>
 <tr class="odd">
 <td><code>ceiling(x)</code></td>
@@ -1633,39 +1738,111 @@ attr(,"conf.level")
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>Statistika Inferensial</strong></td>
-<td style="text-align: left;">Menarik kesimpulan tentang populasi dari sampel</td>
+<td style="text-align: left;">Cabang statistika yang menarik kesimpulan tentang populasi berdasarkan data sampel</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Populasi</strong></td>
+<td style="text-align: left;">Seluruh unit yang ingin kita pelajari (misalnya semua mahasiswa)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Sampel</strong></td>
+<td style="text-align: left;">Sebagian unit populasi yang benar-benar diamati</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Sampel Acak</strong></td>
+<td style="text-align: left;">Sampel yang dipilih sehingga setiap unit populasi punya peluang yang sama untuk terpilih</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Parameter</strong></td>
+<td style="text-align: left;">Angka yang menggambarkan populasi (misalnya <span class="math inline">\(\mu\)</span>, <span class="math inline">\(p\)</span>, <span class="math inline">\(\sigma\)</span>); tetap tetapi biasanya tidak diketahui</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Statistik</strong></td>
+<td style="text-align: left;">Angka yang dihitung dari sampel (misalnya <span class="math inline">\(\bar{x}\)</span>, <span class="math inline">\(\hat{p}\)</span>, <span class="math inline">\(s\)</span>); berubah antar sampel</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Galat Sampling</strong></td>
+<td style="text-align: left;">Selisih alami antara statistik dan parameter akibat hanya mengamati sebagian populasi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Distribusi Populasi</strong></td>
+<td style="text-align: left;">Sebaran nilai seluruh unit dalam populasi</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Distribusi Sampel</strong></td>
+<td style="text-align: left;">Sebaran nilai unit-unit dalam satu sampel</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Distribusi Sampling</strong></td>
 <td style="text-align: left;">Distribusi sebuah statistik dari semua kemungkinan sampel berukuran <span class="math inline">\(n\)</span></td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;"><strong>Distribusi Normal</strong></td>
+<td style="text-align: left;">Distribusi simetris berbentuk lonceng, ditentukan oleh mean dan simpangan baku</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Skor z</strong></td>
+<td style="text-align: left;">Jarak sebuah nilai dari mean dalam satuan simpangan baku: <span class="math inline">\(z = (x - \mu)/\sigma\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Kemencengan (Skewness)</strong></td>
+<td style="text-align: left;">Ukuran kemiringan distribusi: 0 simetris, positif menjulur kanan, negatif menjulur kiri</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Outlier</strong></td>
+<td style="text-align: left;">Nilai yang sangat jauh dari mayoritas data</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Penaksir (Estimator)</strong></td>
+<td style="text-align: left;">Aturan/statistik yang dipakai untuk menaksir parameter</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><strong>Penaksir Tak Bias</strong></td>
 <td style="text-align: left;">Statistik yang rata-rata distribusi samplingnya sama dengan parameter</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><strong>Central Limit Theorem</strong></td>
 <td style="text-align: left;">Distribusi <span class="math inline">\(\bar{x}\)</span> mendekati normal untuk <span class="math inline">\(n\)</span> besar, apa pun bentuk populasinya</td>
 </tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Proporsi Sampel (<span class="math inline">\(\hat{p}\)</span>)</strong></td>
+<td style="text-align: left;">Bagian sampel yang memiliki ciri tertentu, <span class="math inline">\(\hat{p} = x/n\)</span>; menaksir proporsi populasi <span class="math inline">\(p\)</span></td>
+</tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>Standard Error (SE)</strong></td>
-<td style="text-align: left;">Simpangan baku distribusi sampling sebuah statistik</td>
+<td style="text-align: left;"><strong>Simpangan Baku</strong></td>
+<td style="text-align: left;">Ukuran sebaran data individu di sekitar rata-ratanya</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><strong>Standard Error (SE)</strong></td>
+<td style="text-align: left;">Simpangan baku distribusi sampling sebuah statistik; ukuran ketepatan taksiran</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><strong>Koreksi Populasi Terhingga</strong></td>
 <td style="text-align: left;">Faktor <span class="math inline">\(\sqrt{(N-n)/(N-1)}\)</span> bila sampel lebih dari sekitar 5% populasi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Simulasi</strong></td>
+<td style="text-align: left;">Meniru proses pengambilan sampel di komputer berkali-kali untuk mempelajari perilaku sebuah statistik</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Point Estimate</strong></td>
 <td style="text-align: left;">Satu nilai yang menaksir parameter</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><strong>Interval Estimate</strong></td>
+<td style="text-align: left;">Taksiran berupa rentang nilai, bukan satu angka</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><strong>Confidence Interval</strong></td>
 <td style="text-align: left;">Rentang nilai yang masuk akal bagi parameter dengan tingkat kepercayaan tertentu</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><strong>Tingkat Kepercayaan</strong></td>
 <td style="text-align: left;">Persentase selang (dari pengulangan prosedur) yang memuat parameter</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><span class="math inline">\(\alpha\)</span> (alfa)</strong></td>
+<td style="text-align: left;">Peluang prosedur gagal menangkap parameter: <span class="math inline">\(\alpha = 1 -\)</span> tingkat kepercayaan (misalnya 0,05 untuk 95%)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Margin of Error</strong></td>
@@ -1686,6 +1863,10 @@ attr(,"conf.level")
 <tr class="even">
 <td style="text-align: left;"><strong>Bootstrap</strong></td>
 <td style="text-align: left;">Pengambilan sampel ulang dengan pengembalian dari data untuk meniru distribusi sampling</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Uji Hipotesis</strong></td>
+<td style="text-align: left;">Prosedur memakai data sampel untuk memutuskan apakah dugaan tentang parameter (hipotesis) didukung atau ditolak; dibahas di Pertemuan 10</td>
 </tr>
 </tbody>
 </table>
@@ -1756,6 +1937,212 @@ Dokumentasi resmi R: <code>?pnorm</code>, <code>?qnorm</code>, <code>?qt</code>,
 </section>
 
 </main> <!-- /main -->
+<!-- ====== Tampilan v2: kartu mata kuliah di sidebar + kepala bab (penulis, profil, banner) ====== -->
+
+<script>
+
+(function () {
+
+  /* ---------- UBAH DATA DI SINI SAJA ---------- */
+
+  var DATA = {
+
+    nama: "Jesen",
+
+    prodi: "Sains Data",
+
+    kampus: "Institut Teknologi Sains Bandung",
+
+    bio: "Mahasiswa S1 Program Studi Sains Data di Institut Teknologi Sains Bandung (ITSB) yang sedang aktif mempelajari statistika, R, Python, analisis data, dan machine learning.",
+
+    mataKuliah: "Introduction to Statistics",
+
+    kode: "SDT-11012",
+
+    foto: "images/author/Jesen.png",
+
+    logo: "images/logo-itsb.png",          /* taruh file logo di sini; kalau belum ada, otomatis disembunyikan */
+
+    linkedin: "https://www.linkedin.com/in/jesenn",
+
+    email: "jesentriago08@gmail.com",
+
+    rpubs: "",                              /* isi link RPubs kalau ada, kosong = tombol disembunyikan */
+
+    github: "https://github.com/sennie17"
+
+  };
+
+  /* -------------------------------------------- */
+
+
+
+  var metaOffset = document.querySelector('meta[name="quarto:offset"]');
+
+  var root = metaOffset ? metaOffset.getAttribute("content") : "./";
+
+
+
+  var ikon = {
+
+    linkedin: '<span class="ik-teks">in</span>',
+
+    email: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+
+    rpubs: '<span class="ik-teks">R</span>',
+
+    github: '<i class="bi bi-github" aria-hidden="true"></i>'
+
+  };
+
+  var label = { linkedin: "LinkedIn", email: "Email", rpubs: "RPubs", github: "GitHub" };
+
+
+
+  function href(k) { return k === "email" ? "mailto:" + DATA.email : DATA[k]; }
+
+  function daftarLink() { return ["linkedin", "email", "rpubs", "github"].filter(function (k) { return DATA[k]; }); }
+
+
+
+  function el(tag, cls, html) {
+
+    var e = document.createElement(tag);
+
+    if (cls) e.className = cls;
+
+    if (html != null) e.innerHTML = html;
+
+    return e;
+
+  }
+
+
+
+  /* ---------- Sidebar: logo + kartu mata kuliah ---------- */
+
+  var header = document.querySelector("#quarto-sidebar .sidebar-header");
+
+  var judul = document.querySelector("#quarto-sidebar .sidebar-title > a");
+
+  if (header && judul) {
+
+    var logo = el("img", "sb-logo");
+
+    logo.alt = "Logo " + DATA.kampus;
+
+    logo.src = root + DATA.logo;
+
+    logo.onerror = function () { logo.remove(); };
+
+    header.insertBefore(logo, header.firstChild);
+
+
+
+    /* tombol PDF bawaan Quarto dipindah ke kartu ini */
+
+    var pdf = document.querySelector('#quarto-sidebar .sidebar-tools-main a[href$=".pdf"]');
+
+
+
+    var kartu = el("div", "sb-matkul");
+
+    kartu.innerHTML =
+
+      '<div class="sb-matkul-label">MATA KULIAH</div>' +
+
+      '<div class="sb-matkul-nama">' + DATA.mataKuliah + "</div>" +
+
+      '<div class="sb-matkul-kode">' + DATA.kode + "</div>" +
+
+      '<div class="sb-sosial">' +
+
+      daftarLink().map(function (k) {
+
+        return '<a href="' + href(k) + '" aria-label="' + label[k] + '" title="' + label[k] + '" target="_blank" rel="noopener">' + ikon[k] + "</a>";
+
+      }).join("") +
+
+      (pdf ? '<a href="' + pdf.getAttribute("href") + '" aria-label="Download PDF" title="Download PDF" target="_blank" rel="noopener"><i class="bi bi-file-pdf" aria-hidden="true"></i></a>' : "") +
+
+      "</div>";
+
+    judul.insertAdjacentElement("afterend", kartu);
+
+  }
+
+
+
+  /* ---------- Halaman bab: subjudul, info, profil, banner ---------- */
+
+  var h1 = document.querySelector("#title-block-header h1.title");
+
+  var judulBab = h1 && h1.querySelector(".chapter-title");
+
+  if (!judulBab) return;                      /* bukan halaman bab (mis. Kata Pengantar) */
+
+
+
+  var teks = judulBab.textContent.trim();     /* "Bab 9: Sampling Distribution dan Estimasi" */
+
+  var m = teks.match(/^Bab\s+(\d+)\s*:\s*(.+)$/i);
+
+  var noBab = m ? m[1] : "";
+
+  var topik = m ? m[2] : teks;
+
+
+
+  var bulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+  var t = new Date(document.lastModified);
+
+  var tanggal = t.getDate() + " " + bulan[t.getMonth()] + " " + t.getFullYear();
+
+
+
+  var blok = el("div", "kepala-bab");
+
+
+
+  /* judul banner: bagian setelah " dan " diberi warna emas */
+
+  var bagian = topik.split(/\s+dan\s+/i);
+
+  var judulBanner = bagian.length > 1
+
+    ? bagian[0] + ' <span>&amp; ' + bagian.slice(1).join(" dan ") + "</span>"
+
+    : topik.replace(/(\S+)$/, "<span>$1</span>");
+
+
+
+  blok.appendChild(el("section", "kb-banner",
+
+    '<svg viewBox="0 0 360 180" aria-hidden="true">' +
+
+    '<g fill="#2F5C99"><rect x="30" y="150" width="28" height="30"/><rect x="62" y="120" width="28" height="60"/><rect x="94" y="72" width="28" height="108"/><rect x="126" y="30" width="28" height="150"/><rect x="158" y="14" width="28" height="166"/><rect x="190" y="34" width="28" height="146"/><rect x="222" y="80" width="28" height="100"/><rect x="254" y="126" width="28" height="54"/><rect x="286" y="154" width="28" height="26"/></g>' +
+
+    '<path d="M10 178 C 100 176, 130 10, 172 8 S 260 176, 350 178" fill="none" stroke="#F2B84B" stroke-width="3"/></svg>' +
+
+    '<div class="kb-banner-isi">' +
+
+    '<div class="kb-banner-label"><i></i>' + (noBab ? "PRAKTIKUM " + noBab : "PRAKTIKUM") + "</div>" +
+
+    '<div class="kb-banner-judul">' + judulBanner + "</div>" +
+
+    '<div class="kb-banner-sub">' + DATA.mataKuliah + " · " + DATA.kode + "</div>" +
+
+    "</div>"));
+
+
+
+  document.getElementById("title-block-header").appendChild(blok);
+
+})();
+
+</script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

@@ -242,6 +242,12 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Bab 12: Uji F dan One-Way ANOVA</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../references/referensi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Referensi</span></a>
   </div>
@@ -335,8 +341,24 @@ window.Quarto = {
 </header>
 
 
+<style>
+/* Kotak Definisi: latar krem + garis oranye di kiri (sama seperti bab lain) */
+blockquote {
+  background: #fff5dc;
+  border-left: 5px solid #f0b429;
+  border-radius: 8px;
+  padding: 14px 20px;
+  margin: 1em 0;
+  color: #5b6472;
+  text-align: justify;
+}
+blockquote p { margin: 0; }
+</style>
 <section id="logika-uji-hipotesis" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="logika-uji-hipotesis"><span class="header-section-number">7.1</span> Logika Uji Hipotesis</h2>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Uji hipotesis</em> adalah prosedur untuk memutuskan apakah data sampel memberi bukti yang cukup untuk menolak suatu anggapan (hipotesis) tentang populasi. Logikanya mirip pengadilan: terdakwa dianggap tidak bersalah sampai ada bukti kuat yang meyakinkan sebaliknya.</p>
+</blockquote>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -383,6 +405,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
+<p><strong>Cara membaca:</strong> tiap baris menyandingkan istilah pengadilan dengan istilah uji hipotesis. Kuncinya, kita <strong>tidak pernah membuktikan <span class="math inline">\(H_0\)</span> benar</strong>; kita hanya menilai apakah data cukup mengejutkan untuk menolaknya. Bila tidak cukup, kita “gagal menolak”, seperti “tidak terbukti bersalah”.</p>
 <section id="ilustrasi-apakah-mesin-pengisi-masih-tepat" class="level3" data-number="7.1.1">
 <h3 data-number="7.1.1" class="anchored" data-anchor-id="ilustrasi-apakah-mesin-pengisi-masih-tepat"><span class="header-section-number">7.1.1</span> Ilustrasi: Apakah Mesin Pengisi Masih Tepat?</h3>
 <p>Melanjutkan latihan Pertemuan 9: mesin kopi bubuk seharusnya mengisi rata-rata <strong>250 gram</strong> dengan <span class="math inline">\(\sigma = 6\)</span> gram. Sampel 36 kemasan menghasilkan <span class="math inline">\(\bar{x} = 247{,}6\)</span> gram. Apakah mesin perlu dikalibrasi, atau selisih 2,4 gram itu sekadar kebetulan sampling?</p>
@@ -414,6 +437,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<p><strong>Cara membaca grafik:</strong> histogram menunjukkan rata-rata 36 kemasan yang akan kita peroleh <strong>seandainya mesin benar</strong> (<span class="math inline">\(\mu = 250\)</span>). Garis merah penuh adalah rata-rata yang kita amati (247,6) dan garis putus-putus adalah cerminannya di sisi lain (252,4). Keduanya berada di ekor yang sepi, artinya hasil seperti ini jarang terjadi bila mesin benar.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># abs() = nilai mutlak. Hitung proporsi simulasi yang selisihnya dari mu0 sama besar atau</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># lebih besar dari selisih yang diamati. Ini p-value versi simulasi</span></span>
@@ -428,8 +452,12 @@ window.Quarto = {
 </section>
 <section id="merumuskan-hipotesis" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="merumuskan-hipotesis"><span class="header-section-number">7.2</span> Merumuskan Hipotesis</h2>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Hipotesis</em> adalah pernyataan tentang <strong>parameter populasi</strong> (misalnya rata-rata <span class="math inline">\(\mu\)</span>) yang dapat diuji dengan data. Merumuskan hipotesis berarti mengubah pertanyaan penelitian menjadi dua pernyataan yang saling berlawanan: <span class="math inline">\(H_0\)</span> dan <span class="math inline">\(H_1\)</span>.</p>
+</blockquote>
 <section id="hipotesis-nol-dan-alternatif" class="level3" data-number="7.2.1">
 <h3 data-number="7.2.1" class="anchored" data-anchor-id="hipotesis-nol-dan-alternatif"><span class="header-section-number">7.2.1</span> Hipotesis Nol dan Alternatif</h3>
+<p><strong>Cara memahami:</strong> <span class="math inline">\(H_0\)</span> adalah keadaan “tidak ada apa-apa” (status quo), sedangkan <span class="math inline">\(H_1\)</span> adalah hal yang ingin dibuktikan. <strong>Contoh:</strong> pada mesin kopi, <span class="math inline">\(H_0: \mu = 250\)</span> (mesin tepat) dan <span class="math inline">\(H_1: \mu \neq 250\)</span> (mesin meleset).</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -465,6 +493,7 @@ window.Quarto = {
 </section>
 <section id="tiga-bentuk-hipotesis" class="level3" data-number="7.2.2">
 <h3 data-number="7.2.2" class="anchored" data-anchor-id="tiga-bentuk-hipotesis"><span class="header-section-number">7.2.2</span> Tiga Bentuk Hipotesis</h3>
+<p>Bentuk hipotesis ditentukan oleh arah pertanyaan: “berbeda” memakai uji <strong>dua arah</strong>, “lebih dari” memakai uji <strong>kanan</strong>, dan “kurang dari” memakai uji <strong>kiri</strong>. <strong>Daerah penolakan</strong> adalah ekor kurva tempat <span class="math inline">\(H_0\)</span> ditolak.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 20%">
@@ -509,6 +538,7 @@ window.Quarto = {
 </section>
 <section id="menerjemahkan-kalimat-menjadi-hipotesis" class="level3" data-number="7.2.3">
 <h3 data-number="7.2.3" class="anchored" data-anchor-id="menerjemahkan-kalimat-menjadi-hipotesis"><span class="header-section-number">7.2.3</span> Menerjemahkan Kalimat Menjadi Hipotesis</h3>
+<p><strong>Cara memakai:</strong> cari kata kunci pada klaim, lalu tentukan tanda di <span class="math inline">\(H_1\)</span>. <strong>Contoh:</strong> “rata-rata TSS <strong>melebihi</strong> baku mutu” memuat kata “melebihi”, sehingga <span class="math inline">\(H_1: \mu &gt;\)</span> baku mutu.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -539,12 +569,20 @@ window.Quarto = {
 </section>
 <section id="komponen-uji-hipotesis" class="level2" data-number="7.3">
 <h2 data-number="7.3" class="anchored" data-anchor-id="komponen-uji-hipotesis"><span class="header-section-number">7.3</span> Komponen Uji Hipotesis</h2>
+<p>Setiap uji hipotesis disusun dari beberapa komponen: tingkat signifikansi (<span class="math inline">\(\alpha\)</span>), statistik uji, nilai kritis atau daerah penolakan, dan <em>p-value</em>. Berikut arti dan cara menghitung masing-masing.</p>
 <section id="tingkat-signifikansi-alpha" class="level3" data-number="7.3.1">
 <h3 data-number="7.3.1" class="anchored" data-anchor-id="tingkat-signifikansi-alpha"><span class="header-section-number">7.3.1</span> Tingkat Signifikansi (<span class="math inline">\(\alpha\)</span>)</h3>
-<p><span class="math inline">\(\alpha\)</span> adalah <strong>batas peluang kesalahan Tipe I</strong> yang bersedia kita tanggung – peluang menolak <span class="math inline">\(H_0\)</span> padahal <span class="math inline">\(H_0\)</span> benar. Nilai yang umum: 0,05; 0,01; atau 0,10. <span class="math inline">\(\alpha\)</span> <strong>ditetapkan sebelum</strong> data dianalisis, berdasarkan seberapa mahal akibat kesalahan Tipe I.</p>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Tingkat signifikansi</em> (<span class="math inline">\(\alpha\)</span>) adalah <strong>batas peluang kesalahan Tipe I</strong> yang bersedia kita tanggung, yaitu peluang menolak <span class="math inline">\(H_0\)</span> padahal <span class="math inline">\(H_0\)</span> benar.</p>
+</blockquote>
+<p>Nilai yang umum: 0,05; 0,01; atau 0,10. <span class="math inline">\(\alpha\)</span> <strong>ditetapkan sebelum</strong> data dianalisis, berdasarkan seberapa mahal akibat kesalahan Tipe I.</p>
+<p><strong>Analogi:</strong> <span class="math inline">\(\alpha\)</span> seperti standar “tanpa keraguan yang wajar” di pengadilan. Makin ketat standarnya (<span class="math inline">\(\alpha\)</span> makin kecil), makin sulit <span class="math inline">\(H_0\)</span> ditolak.</p>
 </section>
 <section id="statistik-uji" class="level3" data-number="7.3.2">
 <h3 data-number="7.3.2" class="anchored" data-anchor-id="statistik-uji"><span class="header-section-number">7.3.2</span> Statistik Uji</h3>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Standard error</em> (SE) adalah ukuran seberapa jauh rata-rata sampel biasanya bergeser dari mean populasi karena kebetulan sampling. Untuk satu sampel, <span class="math inline">\(SE = \sigma/\sqrt{n}\)</span>; makin besar <span class="math inline">\(n\)</span>, makin kecil SE. <em>Statistik uji</em> adalah angka yang meringkas seberapa jauh data menyimpang dari <span class="math inline">\(H_0\)</span>, diukur dalam satuan SE.</p>
+</blockquote>
 <p>Statistik uji mengukur <strong>seberapa jauh</strong> estimasi sampel dari nilai <span class="math inline">\(H_0\)</span>, dalam satuan <em>standard error</em>:</p>
 <p><span class="math display">\[\text{statistik uji} = \frac{\text{estimasi} - \text{nilai di } H_0}{SE} \qquad\qquad z = \frac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}\]</span></p>
 <div class="cell" data-layout-align="center">
@@ -559,7 +597,9 @@ window.Quarto = {
 </section>
 <section id="nilai-kritis-dan-daerah-penolakan" class="level3" data-number="7.3.3">
 <h3 data-number="7.3.3" class="anchored" data-anchor-id="nilai-kritis-dan-daerah-penolakan"><span class="header-section-number">7.3.3</span> Nilai Kritis dan Daerah Penolakan</h3>
-<p><strong>Nilai kritis</strong> adalah batas yang memisahkan daerah “tidak mengejutkan” dan daerah penolakan, ditentukan oleh <span class="math inline">\(\alpha\)</span> dan arah uji.</p>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Nilai kritis</em> adalah batas yang memisahkan daerah “tidak mengejutkan” dan <strong>daerah penolakan</strong>, ditentukan oleh <span class="math inline">\(\alpha\)</span> dan arah uji. Bila statistik uji jatuh di daerah penolakan, <span class="math inline">\(H_0\)</span> ditolak.</p>
+</blockquote>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># alpha = taraf signifikansi (peluang kesalahan Tipe I yang kita terima)</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
@@ -571,6 +611,7 @@ window.Quarto = {
  1.959964  1.644854 -1.644854 </code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> pada uji dua arah, <span class="math inline">\(\alpha = 0{,}05\)</span> dibagi dua sehingga setiap ekor memuat 0,025 dan nilai kritisnya <span class="math inline">\(\pm 1{,}96\)</span>. Pada uji satu arah, seluruh <span class="math inline">\(\alpha\)</span> berada di satu ekor sehingga nilai kritisnya <span class="math inline">\(1{,}645\)</span> (kanan) atau <span class="math inline">\(-1{,}645\)</span> (kiri).</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># fungsi gambar_daerah(): gambar kurva normal baku dan arsir daerah penolakan H0 sesuai</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># arah uji</span></span>
@@ -614,7 +655,7 @@ window.Quarto = {
 <section id="p-value" class="level3" data-number="7.3.4">
 <h3 data-number="7.3.4" class="anchored" data-anchor-id="p-value"><span class="header-section-number">7.3.4</span> P-Value</h3>
 <blockquote class="blockquote">
-<p><strong><em>P-value</em></strong> adalah peluang memperoleh statistik uji <strong>seekstrem atau lebih ekstrem</strong> daripada yang teramati, <strong>dengan asumsi <span class="math inline">\(H_0\)</span> benar</strong>.</p>
+<p><strong>Definisi.</strong> <em>P-value</em> adalah peluang memperoleh statistik uji <strong>seekstrem atau lebih ekstrem</strong> daripada yang teramati, <strong>dengan asumsi <span class="math inline">\(H_0\)</span> benar</strong>. Makin kecil <em>p-value</em>, makin kuat bukti melawan <span class="math inline">\(H_0\)</span>.</p>
 </blockquote>
 <table class="caption-top table">
 <thead>
@@ -647,6 +688,7 @@ window.Quarto = {
 <pre><code>[1] 0.01639507</code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> <span class="math inline">\(p = 0.0164\)</span> berarti bila mesin benar, rata-rata sampel sejauh 2,4 SE atau lebih dari 250 (ke arah mana pun) hanya muncul sekitar 1,6% dari waktu.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># titik-titik untuk menggambar kurva</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="at">length.out =</span> <span class="dv">400</span>)</span>
@@ -672,9 +714,11 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<p><strong>Cara membaca grafik:</strong> luas area biru di kedua ekor adalah <em>p-value</em>. Garis putus-putus merah menandai nilai kritis <span class="math inline">\(\pm 1{,}96\)</span>; karena <span class="math inline">\(z = -2{,}4\)</span> berada di luar garis itu, <span class="math inline">\(H_0\)</span> ditolak.</p>
 </section>
 <section id="keputusan-dua-pendekatan-yang-setara" class="level3" data-number="7.3.5">
 <h3 data-number="7.3.5" class="anchored" data-anchor-id="keputusan-dua-pendekatan-yang-setara"><span class="header-section-number">7.3.5</span> Keputusan: Dua Pendekatan yang Setara</h3>
+<p>Ada dua cara mengambil keputusan, dan keduanya selalu sejalan: membandingkan <span class="math inline">\(z\)</span> dengan nilai kritis (pendekatan nilai kritis), atau membandingkan <em>p-value</em> dengan <span class="math inline">\(\alpha\)</span> (pendekatan <em>p-value</em>).</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -736,6 +780,7 @@ window.Quarto = {
 </section>
 <section id="prosedur-lima-langkah" class="level2" data-number="7.4">
 <h2 data-number="7.4" class="anchored" data-anchor-id="prosedur-lima-langkah"><span class="header-section-number">7.4</span> Prosedur Lima Langkah</h2>
+<p>Prosedur lima langkah adalah urutan kerja baku untuk setiap uji hipotesis, apa pun jenis ujinya.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -788,6 +833,7 @@ window.Quarto = {
 <span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>             <span class="at">keputusan =</span> <span class="fu">ifelse</span>(p <span class="sc">&lt;=</span> alpha, <span class="st">"Tolak H0"</span>, <span class="st">"Gagal menolak H0"</span>))</span>
 <span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p><strong>Cara membaca fungsi:</strong> <code>uji_z()</code> menerima rata-rata sampel, nilai di <span class="math inline">\(H_0\)</span>, <span class="math inline">\(\sigma\)</span>, <span class="math inline">\(n\)</span>, arah uji, dan <span class="math inline">\(\alpha\)</span>, lalu mengembalikan satu baris tabel berisi <span class="math inline">\(z\)</span>, <span class="math inline">\(z\)</span> kritis, <em>p-value</em>, dan keputusan. Fungsi ini dipakai ulang pada contoh-contoh berikutnya.</p>
 <section id="contoh-1-dua-arah-mesin-pengisi-kopi" class="level3" data-number="7.4.1">
 <h3 data-number="7.4.1" class="anchored" data-anchor-id="contoh-1-dua-arah-mesin-pengisi-kopi"><span class="header-section-number">7.4.1</span> Contoh 1 (Dua Arah): Mesin Pengisi Kopi</h3>
 <ol type="1">
@@ -803,6 +849,7 @@ window.Quarto = {
 1 -2.4     1.96  0.0164  Tolak H0</code></pre>
 </div>
 </div>
+<p><strong>Cara membaca output:</strong> <code>z</code> = −2.4 (rata-rata sampel 2,4 SE di bawah 250), <code>z_kritis</code> = 1.96 (batas uji dua arah), <code>p_value</code> = 0.0164, dan <code>keputusan</code> = Tolak H0.</p>
 <ol start="4" type="1">
 <li><span class="math inline">\(|z| = 2{,}4 &gt; 1{,}96\)</span> dan <em>p-value</em> <span class="math inline">\(\approx 0{,}016 &lt; 0{,}05 \Rightarrow\)</span> <strong>tolak</strong> <span class="math inline">\(H_0\)</span>.</li>
 <li><strong>Kesimpulan:</strong> pada taraf signifikansi 5%, terdapat bukti yang cukup bahwa rata-rata pengisian mesin berbeda dari 250 gram (data menunjukkan cenderung kurang). Mesin sebaiknya diperiksa dan dikalibrasi.</li>
@@ -823,6 +870,7 @@ window.Quarto = {
 1 1.4849   1.6449 0.06878 Gagal menolak H0</code></pre>
 </div>
 </div>
+<p><strong>Cara membaca output:</strong> <span class="math inline">\(z = 1.48\)</span> lebih kecil daripada <span class="math inline">\(z\)</span> kritis 1.645 (batas uji kanan), dan <span class="math inline">\(p = 0.069 &gt; 0{,}05\)</span>, sehingga <span class="math inline">\(H_0\)</span> tidak ditolak.</p>
 <p><strong>Kesimpulan:</strong> <em>p-value</em> <span class="math inline">\(\approx 0{,}069 &gt; 0{,}05\)</span>, sehingga <strong>gagal menolak</strong> <span class="math inline">\(H_0\)</span>. Pada taraf 5%, bukti belum cukup untuk menyatakan rata-rata waktu pengiriman melebihi 48 jam. Ini <strong>tidak membuktikan</strong> klaim perusahaan benar; dengan <em>p-value</em> 0,07, ada indikasi lemah yang layak ditindaklanjuti dengan sampel lebih besar.</p>
 <p><strong>Perhatikan:</strong> jika asosiasi konsumen memakai uji dua arah, <em>p-value</em>-nya menjadi dua kali lipat (sekitar 0,14). Arah uji harus ditentukan dari pertanyaan penelitian <strong>sebelum</strong> melihat data.</p>
 <hr style="width: 85%; margin: 20px auto; border: 0; border-top: 1px solid #999;">
@@ -830,6 +878,9 @@ window.Quarto = {
 </section>
 <section id="hubungan-uji-dua-arah-dan-selang-kepercayaan" class="level2" data-number="7.5">
 <h2 data-number="7.5" class="anchored" data-anchor-id="hubungan-uji-dua-arah-dan-selang-kepercayaan"><span class="header-section-number">7.5</span> Hubungan Uji Dua Arah dan Selang Kepercayaan</h2>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Selang kepercayaan</em> (<em>confidence interval</em>, CI) adalah rentang nilai yang masuk akal untuk parameter populasi (di sini <span class="math inline">\(\mu\)</span>), dihitung dari sampel. CI 95% berarti bahwa bila pengambilan sampel diulang berkali-kali, sekitar 95% selang yang terbentuk akan memuat nilai <span class="math inline">\(\mu\)</span> yang sebenarnya.</p>
+</blockquote>
 <p>Uji dua arah dengan taraf <span class="math inline">\(\alpha\)</span> <strong>setara</strong> dengan memeriksa apakah <span class="math inline">\(\mu_0\)</span> berada di dalam selang kepercayaan <span class="math inline">\((1 - \alpha) \times 100\%\)</span>:</p>
 <ul>
 <li><span class="math inline">\(\mu_0\)</span> <strong>di luar</strong> CI 95% <span class="math inline">\(\Longleftrightarrow\)</span> tolak <span class="math inline">\(H_0\)</span> pada <span class="math inline">\(\alpha = 0{,}05\)</span> (dua arah).</li>
@@ -843,6 +894,7 @@ window.Quarto = {
 <pre><code>[1] 245.64 249.56</code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> rumus CI adalah <span class="math inline">\(\bar{x} \pm z \times SE\)</span>; <code>c(-1, 1)</code> menghasilkan batas bawah dan batas atas sekaligus.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># cek apakah 250 berada di dalam CI (&amp; artinya dan)</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="dv">250</span> <span class="sc">&gt;=</span> ci[<span class="dv">1</span>] <span class="sc">&amp;</span> <span class="dv">250</span> <span class="sc">&lt;=</span> ci[<span class="dv">2</span>]   <span class="co"># FALSE -&gt; 250 di luar selang -&gt; konsisten dengan "tolak H0"</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -855,8 +907,10 @@ window.Quarto = {
 </section>
 <section id="kesalahan-tipe-i-tipe-ii-dan-power" class="level2" data-number="7.6">
 <h2 data-number="7.6" class="anchored" data-anchor-id="kesalahan-tipe-i-tipe-ii-dan-power"><span class="header-section-number">7.6</span> Kesalahan Tipe I, Tipe II, dan Power</h2>
+<p>Karena keputusan diambil dari sampel, kita bisa keliru. Ada dua jenis kekeliruan (Tipe I dan Tipe II), dan <strong><em>power</em></strong> adalah peluang kita <strong>tidak</strong> keliru saat <span class="math inline">\(H_0\)</span> memang salah.</p>
 <section id="tabel-keputusan" class="level3" data-number="7.6.1">
 <h3 data-number="7.6.1" class="anchored" data-anchor-id="tabel-keputusan"><span class="header-section-number">7.6.1</span> Tabel Keputusan</h3>
+<p><strong>Cara membaca:</strong> kolom adalah keadaan sebenarnya (yang tidak kita ketahui), baris adalah keputusan kita. Dua sel berisi keputusan benar dan dua sel berisi kesalahan.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -922,6 +976,9 @@ window.Quarto = {
 </section>
 <section id="simulasi-kesalahan-tipe-i-terjadi-sekitar-alpha-dari-waktu" class="level3" data-number="7.6.2">
 <h3 data-number="7.6.2" class="anchored" data-anchor-id="simulasi-kesalahan-tipe-i-terjadi-sekitar-alpha-dari-waktu"><span class="header-section-number">7.6.2</span> Simulasi: Kesalahan Tipe I Terjadi Sekitar <span class="math inline">\(\alpha\)</span> dari Waktu</h3>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Simulasi</em> adalah membuat data acak berulang kali dengan aturan yang kita ketahui, lalu melihat seberapa sering suatu uji memberi keputusan tertentu. Di sini kita tahu <span class="math inline">\(H_0\)</span> benar, sehingga setiap penolakan adalah kesalahan Tipe I.</p>
+</blockquote>
 <p>Jika mesin <strong>benar-benar</strong> tepat (<span class="math inline">\(\mu = 250\)</span>) dan kita menguji 10.000 sampel berbeda, berapa kali kita keliru menolak <span class="math inline">\(H_0\)</span>?</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mengunci angka acak</span></span>
@@ -941,6 +998,7 @@ window.Quarto = {
 <pre><code>[1] 0.0482</code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> angka yang muncul adalah proporsi uji yang keliru menolak <span class="math inline">\(H_0\)</span> padahal <span class="math inline">\(H_0\)</span> benar. Nilainya mendekati <span class="math inline">\(\alpha = 0{,}05\)</span>.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># histogram p-value; jika H0 benar bentuknya rata (seragam)</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(p_values_H0, <span class="at">breaks =</span> <span class="dv">20</span>, <span class="at">col =</span> <span class="st">"#c6dbef"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
@@ -959,6 +1017,9 @@ window.Quarto = {
 </section>
 <section id="simulasi-kesalahan-tipe-ii-dan-power" class="level3" data-number="7.6.3">
 <h3 data-number="7.6.3" class="anchored" data-anchor-id="simulasi-kesalahan-tipe-ii-dan-power"><span class="header-section-number">7.6.3</span> Simulasi: Kesalahan Tipe II dan Power</h3>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Power</em> adalah peluang uji mendeteksi efek yang benar-benar ada, yaitu <span class="math inline">\(1 - \beta\)</span>, dengan <span class="math inline">\(\beta\)</span> peluang kesalahan Tipe II. <em>Power</em> tinggi berarti uji jarang meloloskan <span class="math inline">\(H_0\)</span> yang salah.</p>
+</blockquote>
 <p>Sekarang anggap mesin <strong>benar-benar</strong> mengisi rata-rata 248 gram (<span class="math inline">\(H_0\)</span> salah). Seberapa sering uji kita mendeteksinya?</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># power_sim(): power lewat simulasi = proporsi uji yang menolak H0 ketika mean sebenarnya</span></span>
@@ -989,6 +1050,7 @@ window.Quarto = {
         0.5078         0.5160         0.4840 </code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> <code>Power_simulasi</code> (dari simulasi) dan <code>Power_teori</code> (dari rumus) seharusnya hampir sama; <code>Beta_teori</code> adalah peluang kesalahan Tipe II (<span class="math inline">\(1 -\)</span> power).</p>
 <p>Dengan <span class="math inline">\(n = 36\)</span>, uji hanya mendeteksi selisih 2 gram sekitar 52% dari waktu; sekitar 48% dari waktu mesin yang salah setel <strong>lolos</strong> (kesalahan Tipe II).</p>
 </section>
 <section id="kurva-power-faktor-yang-memengaruhi" class="level3" data-number="7.6.4">
@@ -1017,6 +1079,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<p><strong>Cara membaca grafik:</strong> sumbu x adalah rata-rata pengisian yang sebenarnya dan sumbu y adalah peluang menolak <span class="math inline">\(H_0\)</span> (<em>power</em>). Makin jauh rata-rata sebenarnya dari 250, makin tinggi kurva.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1066,13 +1129,18 @@ window.Quarto = {
 <pre><code>[1] 71</code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> <code>n_power()</code> menghitung jumlah sampel minimal agar selisih 2 gram terdeteksi dengan <em>power</em> 80%; hasilnya sekitar 71 kemasan.</p>
 <hr style="width: 85%; margin: 20px auto; border: 0; border-top: 1px solid #999;">
 </section>
 </section>
 <section id="menafsirkan-hasil-uji-dengan-bijak" class="level2" data-number="7.7">
 <h2 data-number="7.7" class="anchored" data-anchor-id="menafsirkan-hasil-uji-dengan-bijak"><span class="header-section-number">7.7</span> Menafsirkan Hasil Uji dengan Bijak</h2>
+<p>Menolak atau gagal menolak <span class="math inline">\(H_0\)</span> hanyalah awal. Bagian ini membahas cara membaca hasil uji agar tidak salah tafsir.</p>
 <section id="signifikansi-statistik-vs-signifikansi-praktis" class="level3" data-number="7.7.1">
 <h3 data-number="7.7.1" class="anchored" data-anchor-id="signifikansi-statistik-vs-signifikansi-praktis"><span class="header-section-number">7.7.1</span> Signifikansi Statistik vs Signifikansi Praktis</h3>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Signifikansi statistik</em> berarti selisih tampaknya bukan kebetulan (<span class="math inline">\(p \leq \alpha\)</span>). <em>Signifikansi praktis</em> berarti selisih cukup besar untuk penting di dunia nyata. Keduanya tidak selalu sejalan.</p>
+</blockquote>
 <p>Dengan sampel sangat besar, selisih yang <strong>sangat kecil</strong> pun menjadi “signifikan secara statistik”.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># rbind() menyusun dua hasil uji_z menjadi satu tabel. Bandingkan n kecil dan n sangat</span></span>
@@ -1112,10 +1180,12 @@ window.Quarto = {
 </table>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> selisihnya sama (0,2 gram), tetapi pada <span class="math inline">\(n = 36\)</span> hasilnya tidak signifikan, sedangkan pada <span class="math inline">\(n = 100.000\)</span> <em>p-value</em>-nya mendekati 0 (sangat signifikan). Yang berubah hanya ukuran sampel, bukan besar selisihnya.</p>
 <p>Selisih 0,2 gram per kemasan (0,08%) kemungkinan <strong>tidak penting secara praktis</strong>, meskipun signifikan secara statistik pada <span class="math inline">\(n = 100.000\)</span>. Karena itu, selalu laporkan <strong>besar efek</strong> (selisih dan selang kepercayaannya), bukan hanya <em>p-value</em>.</p>
 </section>
 <section id="miskonsepsi-tentang-p-value" class="level3" data-number="7.7.2">
 <h3 data-number="7.7.2" class="anchored" data-anchor-id="miskonsepsi-tentang-p-value"><span class="header-section-number">7.7.2</span> Miskonsepsi tentang P-Value</h3>
+<p>Tabel berikut berisi pernyataan yang sering dianggap benar tentang <em>p-value</em>. Periksa mana yang benar dan mengapa.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 30%">
@@ -1165,6 +1235,9 @@ window.Quarto = {
 </section>
 <section id="bahaya-uji-berganda-p-hacking" class="level3" data-number="7.7.3">
 <h3 data-number="7.7.3" class="anchored" data-anchor-id="bahaya-uji-berganda-p-hacking"><span class="header-section-number">7.7.3</span> Bahaya Uji Berganda (P-Hacking)</h3>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Uji berganda</em> (<em>multiple testing</em>) adalah menguji banyak hipotesis sekaligus pada data yang sama. <strong><em>P-hacking</em></strong> adalah mencoba banyak uji atau cara analisis sampai ada yang signifikan, lalu hanya melaporkan yang “berhasil” itu. Karena tiap uji punya peluang <span class="math inline">\(\alpha\)</span> untuk keliru, makin banyak uji makin besar peluang menemukan hasil palsu.</p>
+</blockquote>
 <p>Jika kita menguji <strong>banyak</strong> hipotesis sekaligus – atau mencoba banyak cara analisis sampai ada yang “signifikan” – peluang setidaknya satu kesalahan Tipe I melonjak.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># k = banyak uji yang dilakukan</span></span>
@@ -1180,6 +1253,7 @@ window.Quarto = {
 5         50                         0.923</code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> satu uji berisiko 5%, tetapi 20 uji membuat peluang minimal satu temuan palsu naik menjadi sekitar 64%.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mengunci angka acak</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">103</span>)</span>
@@ -1195,6 +1269,7 @@ window.Quarto = {
 <pre><code>[1] 1</code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> angka ini adalah banyaknya “temuan signifikan” dari 20 fitur yang sebenarnya tidak berhubungan dengan target; semuanya pasti palsu.</p>
 <p>Dengan 20 uji independen, peluang setidaknya satu hasil “signifikan” padahal semua <span class="math inline">\(H_0\)</span> benar adalah sekitar 64%. Solusi sederhana adalah <strong>koreksi Bonferroni</strong>: pakai <span class="math inline">\(\alpha/k\)</span> untuk setiap uji (misalnya <span class="math inline">\(0{,}05/20 = 0{,}0025\)</span>), atau tetapkan satu hipotesis utama sebelum melihat data.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># sama, tetapi memakai batas Bonferroni = alpha / jumlah uji</span></span>
@@ -1203,6 +1278,7 @@ window.Quarto = {
 <pre><code>[1] 0</code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> dengan batas yang lebih ketat (<span class="math inline">\(0{,}05/20 = 0{,}0025\)</span>), temuan palsu tadi umumnya hilang.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># p.adjust(): sesuaikan p-value dengan koreksi Bonferroni (dikali 20, maksimum 1).</span></span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="co"># sort()[1:3] = tiga p-value terkecil</span></span>
@@ -1211,12 +1287,16 @@ window.Quarto = {
 <pre><code>[1] 0.766256 1.000000 1.000000</code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> <code>p.adjust()</code> mengalikan <em>p-value</em> dengan 20 (maksimum 1) sehingga dapat dibandingkan langsung dengan 0,05. Karena datanya acak murni, nilai terkoreksi ini umumnya jauh di atas 0,05.</p>
 <hr style="width: 85%; margin: 20px auto; border: 0; border-top: 1px solid #999;">
 </section>
 </section>
 <section id="studi-kasus-komprehensif-kepatuhan-baku-mutu-tss" class="level2" data-number="7.8">
 <h2 data-number="7.8" class="anchored" data-anchor-id="studi-kasus-komprehensif-kepatuhan-baku-mutu-tss"><span class="header-section-number">7.8</span> Studi Kasus Komprehensif: Kepatuhan Baku Mutu TSS</h2>
 <p><strong>Konteks:</strong> Sebuah perusahaan membuang air olahan ke sungai dengan baku mutu TSS (misalnya) <strong>50 mg/L</strong> untuk rata-rata bulanan. Regulator mengambil 30 sampel acak dalam sebulan. Dari pemantauan panjang, simpangan baku pengukuran diketahui <span class="math inline">\(\sigma = 12\)</span> mg/L.</p>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>TSS</em> (<em>Total Suspended Solids</em>) adalah banyaknya padatan tersuspensi dalam air (mg/L); makin tinggi, makin keruh dan tercemar. <em>Baku mutu</em> adalah batas yang diizinkan oleh peraturan.</p>
+</blockquote>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mengunci angka acak</span></span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
@@ -1229,8 +1309,12 @@ window.Quarto = {
  30.00  53.13  13.15  52.50 </code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> ringkasan ini (n, mean, SD, median) menjadi bahan uji: rata-rata sampel nanti dibandingkan dengan baku mutu 50 mg/L.</p>
 <section id="langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian" class="level3" data-number="7.8.1">
 <h3 data-number="7.8.1" class="anchored" data-anchor-id="langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian"><span class="header-section-number">7.8.1</span> Langkah 1: Merumuskan Hipotesis – Siapa yang Menanggung Beban Pembuktian?</h3>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Beban pembuktian</em> adalah pihak yang harus menyediakan bukti kuat. Pada uji hipotesis, beban ada pada <span class="math inline">\(H_1\)</span>: <span class="math inline">\(H_0\)</span> dianggap benar sampai ada bukti kuat sebaliknya. Karena itu, siapa yang ditaruh di <span class="math inline">\(H_0\)</span> menentukan siapa yang diuntungkan oleh keraguan.</p>
+</blockquote>
 <p>Ada dua cara merumuskan hipotesis, dan pilihannya <strong>bukan sekadar teknis</strong>:</p>
 <table class="caption-top table">
 <colgroup>
@@ -1310,6 +1394,7 @@ window.Quarto = {
 </table>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> data dan rata-ratanya sama, tetapi rumusannya berbeda. Rumusan A gagal menemukan bukti pelanggaran (<span class="math inline">\(p \approx 0{,}077\)</span>), sedangkan rumusan B gagal menemukan bukti kepatuhan (<span class="math inline">\(p \approx 0{,}92\)</span>). Jadi, “gagal menolak <span class="math inline">\(H_0\)</span>” pada rumusan A <strong>tidak</strong> berarti perusahaan terbukti patuh.</p>
 </section>
 <section id="langkah-5-konsekuensi-kesalahan" class="level3" data-number="7.8.3">
 <h3 data-number="7.8.3" class="anchored" data-anchor-id="langkah-5-konsekuensi-kesalahan"><span class="header-section-number">7.8.3</span> Langkah 5: Konsekuensi Kesalahan</h3>
@@ -1351,6 +1436,7 @@ window.Quarto = {
     0.738     0.943 </code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> <code>power_kanan()</code> menghitung peluang rumusan A mendeteksi pelanggaran nyata sebesar 5 mg/L. Dengan <span class="math inline">\(n = 30\)</span> <em>power</em>-nya sekitar 0,74, dan dengan <span class="math inline">\(n = 60\)</span> naik menjadi sekitar 0,94.</p>
 </section>
 <section id="pertanyaan-diskusi-dan-jawaban" class="level3" data-number="7.8.4">
 <h3 data-number="7.8.4" class="anchored" data-anchor-id="pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">7.8.4</span> Pertanyaan Diskusi dan Jawaban</h3>
@@ -1367,13 +1453,15 @@ window.Quarto = {
 </section>
 <section id="latihan-mandiri" class="level2" data-number="7.9">
 <h2 data-number="7.9" class="anchored" data-anchor-id="latihan-mandiri"><span class="header-section-number">7.9</span> Latihan Mandiri</h2>
+<p>Bagian ini melatih seluruh alur uji hipotesis pada satu kasus, dari merumuskan hipotesis, menghitung, mengambil keputusan, sampai merencanakan ukuran sampel, lalu ditutup dengan soal konsep.</p>
 <section id="latihan-utama-umur-baterai-ponsel" class="level3" data-number="7.9.1">
 <h3 data-number="7.9.1" class="anchored" data-anchor-id="latihan-utama-umur-baterai-ponsel"><span class="header-section-number">7.9.1</span> Latihan Utama: Umur Baterai Ponsel</h3>
 <p><strong>Konteks:</strong> Produsen mengklaim baterai ponselnya bertahan <strong>rata-rata 20 jam</strong> pemakaian normal. Lembaga konsumen menguji 40 unit. Dari spesifikasi pengujian standar, <span class="math inline">\(\sigma = 2{,}5\)</span> jam.</p>
+<p><strong>Kasus:</strong> apakah baterai benar-benar bertahan 20 jam seperti klaim produsen, atau ternyata kurang? Klaim produsen diuji dengan sampel 40 unit.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mengunci angka acak</span></span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3</span>)</span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="co"># simulasi umur 40 mahasiswa (rata-rata 19,3, SD 2,5)</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="co"># simulasi umur 40 unit baterai (rata-rata 19,3, SD 2,5)</span></span>
 <span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>umur <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rnorm</span>(<span class="dv">40</span>, <span class="at">mean =</span> <span class="fl">19.3</span>, <span class="at">sd =</span> <span class="fl">2.5</span>), <span class="dv">1</span>)</span>
 <span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a><span class="co"># ringkasan: n, mean, SD</span></span>
 <span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">n =</span> <span class="fu">length</span>(umur), <span class="at">Mean =</span> <span class="fu">mean</span>(umur), <span class="at">SD =</span> <span class="fu">sd</span>(umur)), <span class="dv">3</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1384,11 +1472,13 @@ window.Quarto = {
 </div>
 <section id="tugas-1-rumuskan-hipotesis" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-1-rumuskan-hipotesis">Tugas 1: Rumuskan hipotesis</h4>
+<p><strong>Tujuan:</strong> mengubah kecurigaan menjadi <span class="math inline">\(H_0\)</span> dan <span class="math inline">\(H_1\)</span> dengan arah yang tepat.</p>
 <p>Lembaga konsumen curiga umur baterai <strong>kurang dari</strong> yang diklaim.</p>
 <p><strong>Jawaban:</strong> <span class="math inline">\(H_0 : \mu \geq 20\)</span> jam (klaim benar); <span class="math inline">\(H_1 : \mu &lt; 20\)</span> jam (klaim berlebihan). Uji satu arah kiri.</p>
 </section>
 <section id="tugas-2-hitung-statistik-uji-nilai-kritis-dan-p-value-alpha-005" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-2-hitung-statistik-uji-nilai-kritis-dan-p-value-alpha-005">Tugas 2: Hitung statistik uji, nilai kritis, dan <em>p-value</em> (<span class="math inline">\(\alpha = 0{,}05\)</span>)</h4>
+<p><strong>Tujuan:</strong> menghitung statistik uji, nilai kritis, dan <em>p-value</em> dengan fungsi <code>uji_z()</code>.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># uji kiri (H1: mu &lt; 20), hasilnya disimpan di hasil_lat</span></span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>hasil_lat <span class="ot">&lt;-</span> <span class="fu">uji_z</span>(<span class="fu">mean</span>(umur), <span class="at">mu0 =</span> <span class="dv">20</span>, <span class="at">sigma =</span> <span class="fl">2.5</span>, <span class="at">n =</span> <span class="dv">40</span>, <span class="at">arah =</span> <span class="st">"kiri"</span>)</span>
@@ -1401,10 +1491,12 @@ window.Quarto = {
 </section>
 <section id="tugas-3-ambil-keputusan-dan-tuliskan-kesimpulan-dalam-konteks" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-3-ambil-keputusan-dan-tuliskan-kesimpulan-dalam-konteks">Tugas 3: Ambil keputusan dan tuliskan kesimpulan dalam konteks</h4>
+<p><strong>Tujuan:</strong> mengubah angka hasil uji menjadi keputusan dan kesimpulan yang bermakna bagi masalahnya.</p>
 <p><strong>Jawaban:</strong> statistik uji <span class="math inline">\(z\)</span> = -2.1251 dengan <em>p-value</em> 0.01679. Karena p-value kurang dari 0,05, H0 ditolak: terdapat bukti yang cukup bahwa rata-rata umur baterai kurang dari 20 jam seperti yang diklaim.</p>
 </section>
 <section id="tugas-4-bagaimana-keputusannya-jika-alpha-001" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-4-bagaimana-keputusannya-jika-alpha-001">Tugas 4: Bagaimana keputusannya jika <span class="math inline">\(\alpha = 0{,}01\)</span>?</h4>
+<p><strong>Tujuan:</strong> melihat bahwa keputusan dapat berubah menurut <span class="math inline">\(\alpha\)</span>.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># uji yang sama dengan alpha 0,01 (lebih ketat)</span></span>
 <span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="fu">uji_z</span>(<span class="fu">mean</span>(umur), <span class="at">mu0 =</span> <span class="dv">20</span>, <span class="at">sigma =</span> <span class="fl">2.5</span>, <span class="at">n =</span> <span class="dv">40</span>, <span class="at">arah =</span> <span class="st">"kiri"</span>, <span class="at">alpha =</span> <span class="fl">0.01</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1417,10 +1509,12 @@ window.Quarto = {
 </section>
 <section id="tugas-5-jelaskan-kesalahan-tipe-i-dan-ii-dalam-konteks-ini" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-5-jelaskan-kesalahan-tipe-i-dan-ii-dalam-konteks-ini">Tugas 5: Jelaskan kesalahan Tipe I dan II dalam konteks ini</h4>
+<p><strong>Tujuan:</strong> memahami arti kesalahan Tipe I dan Tipe II dalam situasi nyata.</p>
 <p><strong>Jawaban:</strong> <strong>Tipe I</strong> – lembaga menyatakan klaim produsen berlebihan padahal baterai sebenarnya bertahan rata-rata 20 jam (merugikan reputasi produsen). <strong>Tipe II</strong> – lembaga menyatakan tidak ada bukti klaim berlebihan padahal baterai sebenarnya bertahan kurang dari 20 jam (merugikan konsumen).</p>
 </section>
 <section id="tugas-6-tantangan-power-dan-ukuran-sampel" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-6-tantangan-power-dan-ukuran-sampel">Tugas 6 (Tantangan): Power dan ukuran sampel</h4>
+<p><strong>Tujuan:</strong> menghitung <em>power</em> dan merencanakan ukuran sampel agar efek yang penting dapat terdeteksi.</p>
 <p>Hitung <em>power</em> uji ini untuk mendeteksi umur sebenarnya 19 jam, lalu tentukan <span class="math inline">\(n\)</span> agar <em>power</em>-nya 90%.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># power_kiri(): power uji satu arah (kiri)</span></span>
@@ -1496,6 +1590,7 @@ window.Quarto = {
 </section>
 <section id="kesalahan-umum-dalam-uji-hipotesis" class="level2" data-number="7.10">
 <h2 data-number="7.10" class="anchored" data-anchor-id="kesalahan-umum-dalam-uji-hipotesis"><span class="header-section-number">7.10</span> Kesalahan Umum dalam Uji Hipotesis</h2>
+<p>Berikut kesalahan yang sering terjadi saat melakukan uji hipotesis, beserta cara menghindarinya.</p>
 <ol type="1">
 <li><strong>Menulis hipotesis tentang statistik sampel</strong> (<span class="math inline">\(H_0 : \bar{x} = 250\)</span>) – hipotesis selalu tentang parameter.</li>
 <li><strong>Menaruh kesamaan di <span class="math inline">\(H_1\)</span></strong> – tanda <span class="math inline">\(=\)</span>, <span class="math inline">\(\leq\)</span>, <span class="math inline">\(\geq\)</span> selalu berada di <span class="math inline">\(H_0\)</span>.</li>
@@ -1513,6 +1608,7 @@ window.Quarto = {
 </section>
 <section id="cheat-sheet-fungsi-r-yang-digunakan" class="level2" data-number="7.11">
 <h2 data-number="7.11" class="anchored" data-anchor-id="cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">7.11</span> Cheat Sheet: Fungsi R yang Digunakan</h2>
+<p>Daftar fungsi R yang dipakai di bab ini beserta kegunaannya, sebagai contekan cepat.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1538,7 +1634,7 @@ window.Quarto = {
 <td style="text-align: left;"><em>P-value</em> dua arah</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>1 - pnorm(z) / pnorm(z)</code></td>
+<td style="text-align: left;"><code>1 - pnorm(z)</code> / <code>pnorm(z)</code></td>
 <td style="text-align: left;"><em>P-value</em> satu arah kanan / kiri</td>
 </tr>
 <tr class="odd">
@@ -1575,6 +1671,7 @@ window.Quarto = {
 </section>
 <section id="glosarium-istilah" class="level2" data-number="7.12">
 <h2 data-number="7.12" class="anchored" data-anchor-id="glosarium-istilah"><span class="header-section-number">7.12</span> Glosarium Istilah</h2>
+<p>Kumpulan istilah penting di bab ini beserta definisi singkatnya, untuk dibaca ulang bila ada istilah yang lupa.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1590,6 +1687,14 @@ window.Quarto = {
 <tr class="odd">
 <td style="text-align: left;"><strong>Hipotesis</strong></td>
 <td style="text-align: left;">Pernyataan tentang parameter populasi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Parameter dan Statistik</strong></td>
+<td style="text-align: left;">Parameter adalah nilai populasi (<span class="math inline">\(\mu\)</span>, <span class="math inline">\(\sigma\)</span>); statistik adalah nilai dari sampel (<span class="math inline">\(\bar{x}\)</span>, <span class="math inline">\(s\)</span>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Status Quo</strong></td>
+<td style="text-align: left;">Keadaan atau anggapan yang berlaku saat ini sebelum ada bukti baru; biasanya menjadi <span class="math inline">\(H_0\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Hipotesis Nol (<span class="math inline">\(H_0\)</span>)</strong></td>
@@ -1608,8 +1713,24 @@ window.Quarto = {
 <td style="text-align: left;">Batas peluang kesalahan Tipe I</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><strong>Standard Error (SE)</strong></td>
+<td style="text-align: left;">Ukuran seberapa jauh rata-rata sampel biasanya bergeser dari mean populasi; <span class="math inline">\(SE = \sigma/\sqrt{n}\)</span></td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><strong>Statistik Uji</strong></td>
 <td style="text-align: left;">Ukuran jarak estimasi dari nilai <span class="math inline">\(H_0\)</span> dalam satuan SE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Distribusi Normal Baku</strong></td>
+<td style="text-align: left;">Distribusi lonceng simetris dengan mean 0 dan SD 1; dasar uji z</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Teorema Limit Pusat (CLT)</strong></td>
+<td style="text-align: left;">Rata-rata sampel yang cukup besar mendekati distribusi normal, apa pun bentuk data aslinya</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Uji z</strong></td>
+<td style="text-align: left;">Uji hipotesis untuk mean yang statistik ujinya berdistribusi normal baku; dipakai bila <span class="math inline">\(\sigma\)</span> diketahui</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Nilai Kritis</strong></td>
@@ -1632,36 +1753,60 @@ window.Quarto = {
 <td style="text-align: left;">Keputusan bahwa bukti belum cukup; bukan pembuktian <span class="math inline">\(H_0\)</span></td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><strong>Selang Kepercayaan (CI)</strong></td>
+<td style="text-align: left;">Rentang nilai yang masuk akal untuk parameter populasi, dihitung dari sampel</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><strong>Kesalahan Tipe I</strong></td>
 <td style="text-align: left;">Menolak <span class="math inline">\(H_0\)</span> yang benar (<em>false positive</em>)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><strong>Kesalahan Tipe II</strong></td>
 <td style="text-align: left;">Gagal menolak <span class="math inline">\(H_0\)</span> yang salah (<em>false negative</em>)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\beta\)</span></td>
 <td style="text-align: left;">Peluang kesalahan Tipe II</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><strong>Power</strong></td>
 <td style="text-align: left;"><span class="math inline">\(1 - \beta\)</span>; peluang mendeteksi efek yang benar-benar ada</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><strong>Besar Efek</strong></td>
 <td style="text-align: left;">Ukuran seberapa besar perbedaan/efek, terlepas dari ukuran sampel</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><strong>Signifikansi Praktis</strong></td>
 <td style="text-align: left;">Apakah besar efek cukup penting di dunia nyata</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Simulasi</strong></td>
+<td style="text-align: left;">Membuat data acak berulang kali untuk melihat perilaku suatu uji atau prosedur</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Uji Berganda</strong></td>
 <td style="text-align: left;">Melakukan banyak uji sekaligus sehingga peluang <em>false positive</em> naik</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;"><strong>P-hacking</strong></td>
+<td style="text-align: left;">Mencoba banyak uji atau analisis sampai muncul hasil signifikan, lalu hanya melaporkan yang berhasil</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><strong>Koreksi Bonferroni</strong></td>
 <td style="text-align: left;">Memakai <span class="math inline">\(\alpha/k\)</span> untuk setiap dari <span class="math inline">\(k\)</span> uji</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Beban Pembuktian</strong></td>
+<td style="text-align: left;">Pihak yang harus menyediakan bukti kuat; ditentukan oleh rumusan <span class="math inline">\(H_0\)</span> dan <span class="math inline">\(H_1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>TSS (Total Suspended Solids)</strong></td>
+<td style="text-align: left;">Banyaknya padatan tersuspensi dalam air (mg/L); makin tinggi, makin keruh dan tercemar</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Baku Mutu</strong></td>
+<td style="text-align: left;">Batas yang diizinkan oleh peraturan, misalnya TSS 50 mg/L</td>
 </tr>
 </tbody>
 </table>
@@ -1694,6 +1839,212 @@ window.Quarto = {
 </section>
 
 </main> <!-- /main -->
+<!-- ====== Tampilan v2: kartu mata kuliah di sidebar + kepala bab (penulis, profil, banner) ====== -->
+
+<script>
+
+(function () {
+
+  /* ---------- UBAH DATA DI SINI SAJA ---------- */
+
+  var DATA = {
+
+    nama: "Jesen",
+
+    prodi: "Sains Data",
+
+    kampus: "Institut Teknologi Sains Bandung",
+
+    bio: "Mahasiswa S1 Program Studi Sains Data di Institut Teknologi Sains Bandung (ITSB) yang sedang aktif mempelajari statistika, R, Python, analisis data, dan machine learning.",
+
+    mataKuliah: "Introduction to Statistics",
+
+    kode: "SDT-11012",
+
+    foto: "images/author/Jesen.png",
+
+    logo: "images/logo-itsb.png",          /* taruh file logo di sini; kalau belum ada, otomatis disembunyikan */
+
+    linkedin: "https://www.linkedin.com/in/jesenn",
+
+    email: "jesentriago08@gmail.com",
+
+    rpubs: "",                              /* isi link RPubs kalau ada, kosong = tombol disembunyikan */
+
+    github: "https://github.com/sennie17"
+
+  };
+
+  /* -------------------------------------------- */
+
+
+
+  var metaOffset = document.querySelector('meta[name="quarto:offset"]');
+
+  var root = metaOffset ? metaOffset.getAttribute("content") : "./";
+
+
+
+  var ikon = {
+
+    linkedin: '<span class="ik-teks">in</span>',
+
+    email: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+
+    rpubs: '<span class="ik-teks">R</span>',
+
+    github: '<i class="bi bi-github" aria-hidden="true"></i>'
+
+  };
+
+  var label = { linkedin: "LinkedIn", email: "Email", rpubs: "RPubs", github: "GitHub" };
+
+
+
+  function href(k) { return k === "email" ? "mailto:" + DATA.email : DATA[k]; }
+
+  function daftarLink() { return ["linkedin", "email", "rpubs", "github"].filter(function (k) { return DATA[k]; }); }
+
+
+
+  function el(tag, cls, html) {
+
+    var e = document.createElement(tag);
+
+    if (cls) e.className = cls;
+
+    if (html != null) e.innerHTML = html;
+
+    return e;
+
+  }
+
+
+
+  /* ---------- Sidebar: logo + kartu mata kuliah ---------- */
+
+  var header = document.querySelector("#quarto-sidebar .sidebar-header");
+
+  var judul = document.querySelector("#quarto-sidebar .sidebar-title > a");
+
+  if (header && judul) {
+
+    var logo = el("img", "sb-logo");
+
+    logo.alt = "Logo " + DATA.kampus;
+
+    logo.src = root + DATA.logo;
+
+    logo.onerror = function () { logo.remove(); };
+
+    header.insertBefore(logo, header.firstChild);
+
+
+
+    /* tombol PDF bawaan Quarto dipindah ke kartu ini */
+
+    var pdf = document.querySelector('#quarto-sidebar .sidebar-tools-main a[href$=".pdf"]');
+
+
+
+    var kartu = el("div", "sb-matkul");
+
+    kartu.innerHTML =
+
+      '<div class="sb-matkul-label">MATA KULIAH</div>' +
+
+      '<div class="sb-matkul-nama">' + DATA.mataKuliah + "</div>" +
+
+      '<div class="sb-matkul-kode">' + DATA.kode + "</div>" +
+
+      '<div class="sb-sosial">' +
+
+      daftarLink().map(function (k) {
+
+        return '<a href="' + href(k) + '" aria-label="' + label[k] + '" title="' + label[k] + '" target="_blank" rel="noopener">' + ikon[k] + "</a>";
+
+      }).join("") +
+
+      (pdf ? '<a href="' + pdf.getAttribute("href") + '" aria-label="Download PDF" title="Download PDF" target="_blank" rel="noopener"><i class="bi bi-file-pdf" aria-hidden="true"></i></a>' : "") +
+
+      "</div>";
+
+    judul.insertAdjacentElement("afterend", kartu);
+
+  }
+
+
+
+  /* ---------- Halaman bab: subjudul, info, profil, banner ---------- */
+
+  var h1 = document.querySelector("#title-block-header h1.title");
+
+  var judulBab = h1 && h1.querySelector(".chapter-title");
+
+  if (!judulBab) return;                      /* bukan halaman bab (mis. Kata Pengantar) */
+
+
+
+  var teks = judulBab.textContent.trim();     /* "Bab 9: Sampling Distribution dan Estimasi" */
+
+  var m = teks.match(/^Bab\s+(\d+)\s*:\s*(.+)$/i);
+
+  var noBab = m ? m[1] : "";
+
+  var topik = m ? m[2] : teks;
+
+
+
+  var bulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+  var t = new Date(document.lastModified);
+
+  var tanggal = t.getDate() + " " + bulan[t.getMonth()] + " " + t.getFullYear();
+
+
+
+  var blok = el("div", "kepala-bab");
+
+
+
+  /* judul banner: bagian setelah " dan " diberi warna emas */
+
+  var bagian = topik.split(/\s+dan\s+/i);
+
+  var judulBanner = bagian.length > 1
+
+    ? bagian[0] + ' <span>&amp; ' + bagian.slice(1).join(" dan ") + "</span>"
+
+    : topik.replace(/(\S+)$/, "<span>$1</span>");
+
+
+
+  blok.appendChild(el("section", "kb-banner",
+
+    '<svg viewBox="0 0 360 180" aria-hidden="true">' +
+
+    '<g fill="#2F5C99"><rect x="30" y="150" width="28" height="30"/><rect x="62" y="120" width="28" height="60"/><rect x="94" y="72" width="28" height="108"/><rect x="126" y="30" width="28" height="150"/><rect x="158" y="14" width="28" height="166"/><rect x="190" y="34" width="28" height="146"/><rect x="222" y="80" width="28" height="100"/><rect x="254" y="126" width="28" height="54"/><rect x="286" y="154" width="28" height="26"/></g>' +
+
+    '<path d="M10 178 C 100 176, 130 10, 172 8 S 260 176, 350 178" fill="none" stroke="#F2B84B" stroke-width="3"/></svg>' +
+
+    '<div class="kb-banner-isi">' +
+
+    '<div class="kb-banner-label"><i></i>' + (noBab ? "PRAKTIKUM " + noBab : "PRAKTIKUM") + "</div>" +
+
+    '<div class="kb-banner-judul">' + judulBanner + "</div>" +
+
+    '<div class="kb-banner-sub">' + DATA.mataKuliah + " · " + DATA.kode + "</div>" +
+
+    "</div>"));
+
+
+
+  document.getElementById("title-block-header").appendChild(blok);
+
+})();
+
+</script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

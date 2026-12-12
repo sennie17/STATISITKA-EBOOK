@@ -348,11 +348,26 @@ table thead tr th,
 table > thead > tr > th {
   text-align: center !important;
 }
+
+/* Kotak Definisi: latar krem + garis oranye di kiri (sama seperti bab lain) */
+blockquote {
+  background: #fff5dc;
+  border-left: 5px solid #f0b429;
+  border-radius: 8px;
+  padding: 14px 20px;
+  margin: 1em 0;
+  color: #5b6472;
+  text-align: justify;
+}
+blockquote p { margin: 0; }
 </style>
 <section id="memilih-uji-yang-tepat" class="level2" data-number="8.1">
 <h2 data-number="8.1" class="anchored" data-anchor-id="memilih-uji-yang-tepat"><span class="header-section-number">8.1</span> Memilih Uji yang Tepat</h2>
+<p><strong>Apa yang dipilih di sini?</strong> Semua uji pada bab ini menjawab pertanyaan yang sama: apakah mean (rata-rata) dari sampel cukup berbeda dari angka acuan atau dari mean kelompok lain, sehingga tidak mungkin sekadar kebetulan? Yang berbeda adalah <strong>desain datanya</strong>, dan desain itulah yang menentukan uji yang dipakai.</p>
+<p><strong>Uji z dan uji t</strong> sama-sama menguji mean. Bedanya: <strong>uji z</strong> dipakai bila simpangan baku populasi (<span class="math inline">\(\sigma\)</span>) <em>diketahui</em>, sedangkan <strong>uji t</strong> dipakai bila <span class="math inline">\(\sigma\)</span> <em>tidak diketahui</em> sehingga harus ditaksir dari sampel dengan simpangan baku sampel (<span class="math inline">\(s\)</span>).</p>
 <section id="pertanyaan-kunci" class="level3" data-number="8.1.1">
 <h3 data-number="8.1.1" class="anchored" data-anchor-id="pertanyaan-kunci"><span class="header-section-number">8.1.1</span> Pertanyaan Kunci</h3>
+<p>Jawab tiga pertanyaan berikut secara berurutan; jawabannya langsung menunjuk ke uji yang tepat.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -382,6 +397,7 @@ table > thead > tr > th {
 </section>
 <section id="tabel-ringkas" class="level3" data-number="8.1.2">
 <h3 data-number="8.1.2" class="anchored" data-anchor-id="tabel-ringkas"><span class="header-section-number">8.1.2</span> Tabel Ringkas</h3>
+<p><strong>Cara membaca:</strong> pilih baris sesuai desain data, lalu pilih kolom sesuai apakah <span class="math inline">\(\sigma\)</span> diketahui. <strong>Contoh:</strong> membandingkan skor karyawan yang sama sebelum dan sesudah pelatihan adalah dua pengukuran berpasangan dengan <span class="math inline">\(\sigma\)</span> tidak diketahui, sehingga uji yang tepat adalah uji t berpasangan: <code>t.test(x, y, paired = TRUE)</code>.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -426,71 +442,87 @@ table > thead > tr > th {
 </section>
 <section id="uji-z" class="level2" data-number="8.2">
 <h2 data-number="8.2" class="anchored" data-anchor-id="uji-z"><span class="header-section-number">8.2</span> Uji z</h2>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Uji z</em> adalah uji hipotesis untuk mean yang statistik ujinya mengikuti distribusi <strong>normal baku</strong> (<span class="math inline">\(z\)</span>). Nilai <span class="math inline">\(z\)</span> menyatakan berapa <strong>standard error</strong> (SE) mean sampel berjarak dari nilai hipotesis. SE adalah ukuran seberapa jauh mean sampel biasanya bergeser dari mean populasi; untuk satu sampel <span class="math inline">\(SE = \sigma / \sqrt{n}\)</span>. Makin jauh <span class="math inline">\(z\)</span> dari 0, makin kecil peluang hasil itu muncul bila <span class="math inline">\(H_0\)</span> benar.</p>
+</blockquote>
 <section id="uji-z-satu-sampel-ringkasan" class="level3" data-number="8.2.1">
 <h3 data-number="8.2.1" class="anchored" data-anchor-id="uji-z-satu-sampel-ringkasan"><span class="header-section-number">8.2.1</span> Uji z Satu Sampel (Ringkasan)</h3>
+<p><strong>Kapan dipakai:</strong> membandingkan <strong>satu</strong> mean dengan satu nilai acuan, ketika <span class="math inline">\(\sigma\)</span> diketahui. <strong>Kasus:</strong> mesin pengisi kopi memiliki <span class="math inline">\(\sigma = 6\)</span> g (diketahui dari spesifikasi mesin). Apakah rata-rata isi kemasan berbeda dari 250 g?</p>
 <p><span class="math display">\[z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}\]</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>uji_z1 <span class="ot">&lt;-</span> <span class="cf">function</span>(x, mu0, sigma, <span class="at">arah =</span> <span class="fu">c</span>(<span class="st">"dua"</span>, <span class="st">"kanan"</span>, <span class="st">"kiri"</span>)) {</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  arah <span class="ot">&lt;-</span> <span class="fu">match.arg</span>(arah)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  z <span class="ot">&lt;-</span> (<span class="fu">mean</span>(x) <span class="sc">-</span> mu0) <span class="sc">/</span> (sigma <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(x)))</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="cf">switch</span>(arah, <span class="at">dua =</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="sc">-</span><span class="fu">abs</span>(z)), <span class="at">kanan =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(z), <span class="at">kiri =</span> <span class="fu">pnorm</span>(z))</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">x_bar =</span> <span class="fu">mean</span>(x), <span class="at">z =</span> z, <span class="at">p_value =</span> p)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">111</span>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>berat <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rnorm</span>(<span class="dv">36</span>, <span class="fl">247.8</span>, <span class="dv">6</span>), <span class="dv">1</span>)   <span class="co"># kemasan kopi; sigma mesin = 6 g</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">uji_z1</span>(berat, <span class="at">mu0 =</span> <span class="dv">250</span>, <span class="at">sigma =</span> <span class="dv">6</span>), <span class="dv">4</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fungsi uji z satu sampel: menghitung z dan p-value dari data x, nilai acuan mu0, dan sigma yang diketahui</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>uji_z1 <span class="ot">&lt;-</span> <span class="cf">function</span>(x, mu0, sigma, <span class="at">arah =</span> <span class="fu">c</span>(<span class="st">"dua"</span>, <span class="st">"kanan"</span>, <span class="st">"kiri"</span>)) {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  arah <span class="ot">&lt;-</span> <span class="fu">match.arg</span>(arah)  <span class="co"># memilih arah uji: dua arah, kanan, atau kiri (bawaan: dua arah)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  z <span class="ot">&lt;-</span> (<span class="fu">mean</span>(x) <span class="sc">-</span> mu0) <span class="sc">/</span> (sigma <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(x)))  <span class="co"># z = (mean sampel - mu0) / standard error</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="cf">switch</span>(arah, <span class="at">dua =</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="sc">-</span><span class="fu">abs</span>(z)), <span class="at">kanan =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(z), <span class="at">kiri =</span> <span class="fu">pnorm</span>(z))  <span class="co"># p-value sesuai arah uji; pnorm() = peluang distribusi normal baku</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">x_bar =</span> <span class="fu">mean</span>(x), <span class="at">z =</span> z, <span class="at">p_value =</span> p)  <span class="co"># hasil: mean sampel, z, dan p-value</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">111</span>)  <span class="co"># agar data acak sama setiap kali dijalankan</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>berat <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rnorm</span>(<span class="dv">36</span>, <span class="fl">247.8</span>, <span class="dv">6</span>), <span class="dv">1</span>)   <span class="co"># kemasan kopi; sigma mesin = 6 g</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">uji_z1</span>(berat, <span class="at">mu0 =</span> <span class="dv">250</span>, <span class="at">sigma =</span> <span class="dv">6</span>), <span class="dv">4</span>)  <span class="co"># menjalankan uji: H0 mean = 250 g, dengan sigma mesin = 6 g</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   x_bar        z  p_value 
 245.9639  -4.0361   0.0001 </code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> rata-rata sampel 245.96 g dengan <span class="math inline">\(z = -4.04\)</span>, artinya mean sampel berjarak sekitar 4 SE di <strong>bawah</strong> 250 g. Karena <span class="math inline">\(p = 0.0001 &lt; 0{,}05\)</span>, <span class="math inline">\(H_0\)</span> ditolak: rata-rata isi kemasan berbeda dari 250 g (lebih rendah).</p>
 </section>
 <section id="uji-z-dua-sampel" class="level3" data-number="8.2.2">
 <h3 data-number="8.2.2" class="anchored" data-anchor-id="uji-z-dua-sampel"><span class="header-section-number">8.2.2</span> Uji z Dua Sampel</h3>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Uji z dua sampel</em> menguji apakah selisih mean dua kelompok (<span class="math inline">\(\bar{x}_1 - \bar{x}_2\)</span>) cukup jauh dari 0, dibandingkan variasi sampling (SE selisih), untuk dianggap perbedaan yang nyata.</p>
+</blockquote>
 <p>Membandingkan mean dua populasi independen bila <span class="math inline">\(\sigma_1\)</span> dan <span class="math inline">\(\sigma_2\)</span> diketahui (atau kedua sampel besar, sehingga <span class="math inline">\(s_1\)</span>, <span class="math inline">\(s_2\)</span> dapat dipakai sebagai pengganti):</p>
 <p><span class="math display">\[z = \frac{(\bar{x}_1 - \bar{x}_2) - (\mu_1 - \mu_2)_0}{\sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}}\]</span></p>
 <p>Biasanya <span class="math inline">\((\mu_1 - \mu_2)_0 = 0\)</span> (“tidak ada perbedaan”).</p>
 <p><strong>Contoh:</strong> Sebuah e-commerce membandingkan rata-rata nilai belanja per transaksi di Bandung dan Surabaya. Karena sampel sangat besar, simpangan baku sampel dipakai sebagai <span class="math inline">\(\sigma\)</span>.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>uji_z2 <span class="ot">&lt;-</span> <span class="cf">function</span>(x1, x2, <span class="at">sigma1 =</span> <span class="fu">sd</span>(x1), <span class="at">sigma2 =</span> <span class="fu">sd</span>(x2), <span class="at">selisih0 =</span> <span class="dv">0</span>, <span class="at">conf =</span> <span class="fl">0.95</span>) {</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(sigma1<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="fu">length</span>(x1) <span class="sc">+</span> sigma2<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="fu">length</span>(x2))</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  d  <span class="ot">&lt;-</span> <span class="fu">mean</span>(x1) <span class="sc">-</span> <span class="fu">mean</span>(x2)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  z  <span class="ot">&lt;-</span> (d <span class="sc">-</span> selisih0) <span class="sc">/</span> se</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  ci <span class="ot">&lt;-</span> d <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">qnorm</span>(<span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> conf) <span class="sc">/</span> <span class="dv">2</span>) <span class="sc">*</span> se</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">selisih =</span> d, <span class="at">SE =</span> se, <span class="at">z =</span> z, <span class="at">p_value =</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="sc">-</span><span class="fu">abs</span>(z)), <span class="at">CI_bawah =</span> ci[<span class="dv">1</span>], <span class="at">CI_atas =</span> ci[<span class="dv">2</span>])</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">112</span>)</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>bandung  <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rlnorm</span>(<span class="dv">420</span>, <span class="fu">log</span>(<span class="dv">185000</span>), <span class="fl">0.5</span>), <span class="sc">-</span><span class="dv">2</span>)</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>surabaya <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rlnorm</span>(<span class="dv">380</span>, <span class="fu">log</span>(<span class="dv">172000</span>), <span class="fl">0.5</span>), <span class="sc">-</span><span class="dv">2</span>)</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">Mean_Bandung =</span> <span class="fu">mean</span>(bandung), <span class="at">Mean_Surabaya =</span> <span class="fu">mean</span>(surabaya))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fungsi uji z dua sampel: sigma bawaan = SD sampel (sampel besar); selisih0 = selisih yang diuji (bawaan 0)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>uji_z2 <span class="ot">&lt;-</span> <span class="cf">function</span>(x1, x2, <span class="at">sigma1 =</span> <span class="fu">sd</span>(x1), <span class="at">sigma2 =</span> <span class="fu">sd</span>(x2), <span class="at">selisih0 =</span> <span class="dv">0</span>, <span class="at">conf =</span> <span class="fl">0.95</span>) {</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(sigma1<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="fu">length</span>(x1) <span class="sc">+</span> sigma2<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="fu">length</span>(x2))  <span class="co"># standard error selisih dua mean</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  d  <span class="ot">&lt;-</span> <span class="fu">mean</span>(x1) <span class="sc">-</span> <span class="fu">mean</span>(x2)  <span class="co"># selisih mean sampel</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  z  <span class="ot">&lt;-</span> (d <span class="sc">-</span> selisih0) <span class="sc">/</span> se  <span class="co"># statistik z</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  ci <span class="ot">&lt;-</span> d <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">qnorm</span>(<span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> conf) <span class="sc">/</span> <span class="dv">2</span>) <span class="sc">*</span> se  <span class="co"># selang kepercayaan 95% untuk selisih (qnorm = nilai kritis z)</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">selisih =</span> d, <span class="at">SE =</span> se, <span class="at">z =</span> z, <span class="at">p_value =</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="sc">-</span><span class="fu">abs</span>(z)), <span class="at">CI_bawah =</span> ci[<span class="dv">1</span>], <span class="at">CI_atas =</span> ci[<span class="dv">2</span>])  <span class="co"># hasil: selisih, SE, z, p-value dua arah, dan batas CI</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">112</span>)  <span class="co"># agar data acak dapat diulang</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>bandung  <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rlnorm</span>(<span class="dv">420</span>, <span class="fu">log</span>(<span class="dv">185000</span>), <span class="fl">0.5</span>), <span class="sc">-</span><span class="dv">2</span>)  <span class="co"># nilai belanja Bandung: 420 transaksi (rlnorm = data menjulur kanan seperti nilai belanja nyata)</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>surabaya <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rlnorm</span>(<span class="dv">380</span>, <span class="fu">log</span>(<span class="dv">172000</span>), <span class="fl">0.5</span>), <span class="sc">-</span><span class="dv">2</span>)  <span class="co"># nilai belanja Surabaya: 380 transaksi</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">Mean_Bandung =</span> <span class="fu">mean</span>(bandung), <span class="at">Mean_Surabaya =</span> <span class="fu">mean</span>(surabaya))  <span class="co"># mean sampel kedua kota</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> Mean_Bandung Mean_Surabaya 
      215654.3      204398.4 </code></pre>
 </div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>hasil_z2 <span class="ot">&lt;-</span> <span class="fu">uji_z2</span>(bandung, surabaya)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(hasil_z2, <span class="dv">4</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Menjalankan uji z dua sampel; hasil disimpan di hasil_z2 dan ditampilkan (4 desimal)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>hasil_z2 <span class="ot">&lt;-</span> <span class="fu">uji_z2</span>(bandung, surabaya)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(hasil_z2, <span class="dv">4</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   selisih         SE          z    p_value   CI_bawah    CI_atas 
 11255.8647  8376.6077     1.3437     0.1790 -5161.9848 27673.7141 </code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> <span class="math inline">\(SE = 8376.6\)</span> dan <span class="math inline">\(z = 1.34\)</span>, artinya selisih sampel hanya sekitar 1,3 SE dari nol. Dengan <span class="math inline">\(p = 0.179 &gt; 0{,}05\)</span> hasilnya tidak signifikan, dan selang kepercayaan selisihnya (−5162 sampai 27674) <strong>memuat 0</strong>.</p>
 <p><strong>Kesimpulan:</strong> selisih rata-rata nilai belanja sampel sekitar Rp 11.300 (Bandung lebih tinggi), p-value = 0.179. Pada taraf 5%, bukti belum cukup untuk menyatakan rata-rata nilai belanja kedua kota berbeda; selang kepercayaan selisihnya masih memuat nol. Selisih di sampel bisa saja muncul karena variasi sampling – data nilai belanja sangat beragam. Meskipun data individu menjulur kanan, CLT menjamin <span class="math inline">\(\bar{x}_1 - \bar{x}_2\)</span> mendekati normal karena kedua sampel besar.</p>
 <hr style="width: 85%; margin: 20px auto; border: 0; border-top: 1px solid #999;">
 </section>
 </section>
 <section id="distribusi-t-dan-asumsinya" class="level2" data-number="8.3">
 <h2 data-number="8.3" class="anchored" data-anchor-id="distribusi-t-dan-asumsinya"><span class="header-section-number">8.3</span> Distribusi t dan Asumsinya</h2>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Distribusi t</em> adalah distribusi peluang untuk statistik uji ketika <span class="math inline">\(\sigma\)</span> ditaksir dengan <span class="math inline">\(s\)</span>. Bentuknya mirip normal baku (lonceng simetris di 0), tetapi <strong>ekornya lebih tebal</strong>, apalagi pada sampel kecil. Bentuknya ditentukan oleh <strong>derajat bebas</strong> (<span class="math inline">\(df\)</span>), yaitu banyaknya informasi bebas yang tersisa untuk menaksir variasi (pada satu sampel, <span class="math inline">\(df = n - 1\)</span>). Makin besar <span class="math inline">\(df\)</span>, makin mirip distribusi normal baku.</p>
+</blockquote>
 <p>Ketika <span class="math inline">\(\sigma\)</span> diganti dengan <span class="math inline">\(s\)</span>, statistik <span class="math inline">\(\dfrac{\bar{x} - \mu}{s/\sqrt{n}}\)</span> tidak lagi berdistribusi normal baku, melainkan <strong>distribusi t</strong> dengan derajat bebas <span class="math inline">\(df\)</span>. Distribusi t berekor lebih tebal untuk mengakomodasi ketidakpastian tambahan dari menaksir <span class="math inline">\(\sigma\)</span>.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>df_list <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">30</span>, <span class="dv">100</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">df =</span> df_list,</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>           <span class="at">t_kritis_dua_arah_5pct =</span> <span class="fu">round</span>(<span class="fu">qt</span>(<span class="fl">0.975</span>, df_list), <span class="dv">3</span>),</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>           <span class="at">P_T_lebih_dari_1.96    =</span> <span class="fu">round</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(<span class="sc">-</span><span class="fl">1.96</span>, df_list), <span class="dv">4</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Membandingkan nilai kritis t untuk beberapa derajat bebas</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>df_list <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">30</span>, <span class="dv">100</span>)  <span class="co"># beberapa derajat bebas yang dibandingkan</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">df =</span> df_list,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>           <span class="at">t_kritis_dua_arah_5pct =</span> <span class="fu">round</span>(<span class="fu">qt</span>(<span class="fl">0.975</span>, df_list), <span class="dv">3</span>),  <span class="co"># qt(0.975, df) = nilai kritis t dua arah pada taraf 5%</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">P_T_lebih_dari_1.96    =</span> <span class="fu">round</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(<span class="sc">-</span><span class="fl">1.96</span>, df_list), <span class="dv">4</span>))  <span class="co"># peluang |T| &gt; 1,96 (pt = peluang distribusi t) bila 1,96 dipakai untuk sampel kecil</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   df t_kritis_dua_arah_5pct P_T_lebih_dari_1.96
 1   2                  4.303              0.1891
@@ -500,9 +532,11 @@ table > thead > tr > th {
 5 100                  1.984              0.0528</code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> kolom <code>t_kritis_dua_arah_5pct</code> adalah batas penolakan <span class="math inline">\(H_0\)</span> pada taraf 5% (dua arah). Pada <span class="math inline">\(df = 5\)</span> batasnya 2,571, bukan 1,96. Makin besar <span class="math inline">\(df\)</span>, batas ini makin mendekati 1,96 (pada <span class="math inline">\(df = 100\)</span> sudah 1,984).</p>
 <p>Jika kita keliru memakai 1,96 untuk sampel kecil (misalnya <span class="math inline">\(df = 5\)</span>), peluang kesalahan Tipe I sebenarnya bukan 5% melainkan sekitar 10.7%.</p>
 <section id="asumsi-uji-t" class="level3" data-number="8.3.1">
 <h3 data-number="8.3.1" class="anchored" data-anchor-id="asumsi-uji-t"><span class="header-section-number">8.3.1</span> Asumsi Uji t</h3>
+<p><strong>Mengapa asumsi perlu diperiksa?</strong> Rumus p-value uji t dibangun dengan anggapan tertentu tentang data. Jika anggapan itu jauh dilanggar, p-value bisa menyesatkan. Tabel berikut merangkum tiga asumsi beserta cara memeriksanya.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -560,19 +594,22 @@ table > thead > tr > th {
 </section>
 <section id="qq-plot-memeriksa-normalitas-secara-visual" class="level3" data-number="8.3.2">
 <h3 data-number="8.3.2" class="anchored" data-anchor-id="qq-plot-memeriksa-normalitas-secara-visual"><span class="header-section-number">8.3.2</span> QQ-Plot: Memeriksa Normalitas Secara Visual</h3>
-<p>QQ-plot membandingkan kuantil data dengan kuantil distribusi normal. Jika data normal, titik-titik mengikuti garis lurus.</p>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>QQ-plot</em> (<em>quantile-quantile plot</em>) adalah grafik yang membandingkan kuantil data dengan kuantil distribusi normal. Jika data normal, titik-titik mengikuti garis lurus.</p>
+</blockquote>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">113</span>)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>contoh_normal  <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">50</span>, <span class="dv">10</span>)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>contoh_menceng <span class="ot">&lt;-</span> <span class="fu">rexp</span>(<span class="dv">30</span>, <span class="fl">0.1</span>)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>contoh_outlier <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">29</span>, <span class="dv">50</span>, <span class="dv">5</span>), <span class="dv">95</span>)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>))</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (d <span class="cf">in</span> <span class="fu">list</span>(<span class="fu">list</span>(contoh_normal, <span class="st">"Normal"</span>), <span class="fu">list</span>(contoh_menceng, <span class="st">"Menjulur kanan"</span>),</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>               <span class="fu">list</span>(contoh_outlier, <span class="st">"Ada outlier"</span>))) {</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">qqnorm</span>(d[[<span class="dv">1</span>]], <span class="at">main =</span> d[[<span class="dv">2</span>]], <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>)</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">qqline</span>(d[[<span class="dv">1</span>]], <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Membandingkan QQ-plot tiga jenis data: normal, menjulur kanan, dan ada outlier</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">113</span>)  <span class="co"># agar data acak dapat diulang</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>contoh_normal  <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">50</span>, <span class="dv">10</span>)  <span class="co"># data normal (mean 50, SD 10)</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>contoh_menceng <span class="ot">&lt;-</span> <span class="fu">rexp</span>(<span class="dv">30</span>, <span class="fl">0.1</span>)  <span class="co"># data menjulur kanan (distribusi eksponensial)</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>contoh_outlier <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">29</span>, <span class="dv">50</span>, <span class="dv">5</span>), <span class="dv">95</span>)  <span class="co"># data normal ditambah satu nilai ekstrem (95)</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>))  <span class="co"># 1 baris, 3 grafik berdampingan</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (d <span class="cf">in</span> <span class="fu">list</span>(<span class="fu">list</span>(contoh_normal, <span class="st">"Normal"</span>), <span class="fu">list</span>(contoh_menceng, <span class="st">"Menjulur kanan"</span>),  <span class="co"># ulangi untuk setiap contoh data</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>               <span class="fu">list</span>(contoh_outlier, <span class="st">"Ada outlier"</span>))) {</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">qqnorm</span>(d[[<span class="dv">1</span>]], <span class="at">main =</span> d[[<span class="dv">2</span>]], <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>)  <span class="co"># titik data vs kuantil normal</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">qqline</span>(d[[<span class="dv">1</span>]], <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)  <span class="co"># garis acuan: bila data normal, titik mengikuti garis</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -580,21 +617,26 @@ table > thead > tr > th {
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))  <span class="co"># kembali ke satu grafik per tampilan</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p><strong>Cara membaca:</strong> sumbu x adalah kuantil yang diharapkan dari distribusi normal, sumbu y adalah kuantil data. Panel kiri (data normal) mengikuti garis; panel tengah (data menjulur kanan) melengkung; panel kanan memiliki satu titik yang jauh dari garis.</p>
 <p>Pola melengkung menandakan kemencengan; satu titik yang jauh dari garis menandakan outlier.</p>
 <hr style="width: 85%; margin: 20px auto; border: 0; border-top: 1px solid #999;">
 </section>
 </section>
 <section id="uji-t-satu-sampel" class="level2" data-number="8.4">
 <h2 data-number="8.4" class="anchored" data-anchor-id="uji-t-satu-sampel"><span class="header-section-number">8.4</span> Uji t Satu Sampel</h2>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Uji t satu sampel</em> adalah uji untuk membandingkan <strong>mean satu kelompok</strong> dengan nilai acuan ketika <span class="math inline">\(\sigma\)</span> <strong>tidak diketahui</strong>. Inilah pengganti uji z yang paling sering dipakai, karena <span class="math inline">\(\sigma\)</span> hampir tidak pernah diketahui. Nilai <span class="math inline">\(t\)</span> menyatakan berapa SE mean sampel berjarak dari nilai acuan, dengan SE ditaksir dari <span class="math inline">\(s/\sqrt{n}\)</span>.</p>
+</blockquote>
 <p><span class="math display">\[t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}} \qquad\qquad df = n - 1\]</span></p>
 <p><strong>Contoh:</strong> Divisi customer support menargetkan rata-rata waktu penyelesaian tiket <strong>paling lama 24 jam</strong>. Manajer mengambil sampel acak 18 tiket bulan ini. Apakah target terlampaui (rata-rata lebih dari 24 jam)?</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>tiket <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">22.5</span>, <span class="fl">27.1</span>, <span class="fl">25.8</span>, <span class="fl">19.4</span>, <span class="fl">30.2</span>, <span class="fl">26.7</span>, <span class="fl">24.9</span>, <span class="fl">21.3</span>, <span class="fl">28.4</span>,</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>           <span class="fl">26.0</span>, <span class="fl">23.7</span>, <span class="fl">29.5</span>, <span class="fl">25.1</span>, <span class="fl">22.8</span>, <span class="fl">27.9</span>, <span class="fl">24.4</span>, <span class="fl">31.0</span>, <span class="fl">26.3</span>)</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">n =</span> <span class="fu">length</span>(tiket), <span class="at">Mean =</span> <span class="fu">mean</span>(tiket), <span class="at">SD =</span> <span class="fu">sd</span>(tiket)), <span class="dv">3</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Data waktu penyelesaian 18 tiket (jam), lalu ringkasannya</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>tiket <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">22.5</span>, <span class="fl">27.1</span>, <span class="fl">25.8</span>, <span class="fl">19.4</span>, <span class="fl">30.2</span>, <span class="fl">26.7</span>, <span class="fl">24.9</span>, <span class="fl">21.3</span>, <span class="fl">28.4</span>,  <span class="co"># waktu penyelesaian tiket (jam)</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>           <span class="fl">26.0</span>, <span class="fl">23.7</span>, <span class="fl">29.5</span>, <span class="fl">25.1</span>, <span class="fl">22.8</span>, <span class="fl">27.9</span>, <span class="fl">24.4</span>, <span class="fl">31.0</span>, <span class="fl">26.3</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">n =</span> <span class="fu">length</span>(tiket), <span class="at">Mean =</span> <span class="fu">mean</span>(tiket), <span class="at">SD =</span> <span class="fu">sd</span>(tiket)), <span class="dv">3</span>)  <span class="co"># n = banyak data; Mean = rata-rata; SD = simpangan baku</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     n   Mean     SD 
 18.000 25.722  3.094 </code></pre>
@@ -603,10 +645,12 @@ table > thead > tr > th {
 <section id="langkah-12-hipotesis-dan-asumsi" class="level3" data-number="8.4.1">
 <h3 data-number="8.4.1" class="anchored" data-anchor-id="langkah-12-hipotesis-dan-asumsi"><span class="header-section-number">8.4.1</span> Langkah 1–2: Hipotesis dan Asumsi</h3>
 <p><span class="math inline">\(H_0: \mu \leq 24\)</span> jam (target terpenuhi); <span class="math inline">\(H_1: \mu &gt; 24\)</span> jam (target terlampaui); <span class="math inline">\(\alpha = 0{,}05\)</span>.</p>
+<p><strong>Cara menyusun hipotesis:</strong> <span class="math inline">\(H_0\)</span> berisi keadaan “tidak ada masalah” (target terpenuhi), sedangkan <span class="math inline">\(H_1\)</span> berisi hal yang ingin dibuktikan (target terlampaui). Uji <strong>satu arah</strong> dipilih karena yang dikhawatirkan hanya waktu yang kelewat lama. <strong>Asumsi</strong> yang diperiksa adalah normalitas, lewat histogram dan QQ-plot berikut.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(tiket, <span class="at">breaks =</span> <span class="dv">6</span>, <span class="at">col =</span> <span class="st">"#9ecae1"</span>, <span class="at">border =</span> <span class="st">"white"</span>, <span class="at">main =</span> <span class="st">"Waktu penyelesaian"</span>, <span class="at">xlab =</span> <span class="st">"Jam"</span>)</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(tiket, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>); <span class="fu">qqline</span>(tiket, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Memeriksa normalitas data tiket: histogram dan QQ-plot</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))  <span class="co"># 2 grafik berdampingan</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(tiket, <span class="at">breaks =</span> <span class="dv">6</span>, <span class="at">col =</span> <span class="st">"#9ecae1"</span>, <span class="at">border =</span> <span class="st">"white"</span>, <span class="at">main =</span> <span class="st">"Waktu penyelesaian"</span>, <span class="at">xlab =</span> <span class="st">"Jam"</span>)  <span class="co"># histogram: apakah bentuknya kira-kira simetris?</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(tiket, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>); <span class="fu">qqline</span>(tiket, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)  <span class="co"># QQ-plot + garis acuan: titik sebaiknya mengikuti garis</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -614,28 +658,33 @@ table > thead > tr > th {
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))  <span class="co"># kembali ke satu grafik per tampilan</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Dengan <span class="math inline">\(n = 18\)</span>, data tampak kira-kira simetris dan titik QQ-plot mengikuti garis tanpa outlier – asumsi normalitas cukup terpenuhi.</p>
 </section>
 <section id="langkah-3-perhitungan-manual" class="level3" data-number="8.4.2">
 <h3 data-number="8.4.2" class="anchored" data-anchor-id="langkah-3-perhitungan-manual"><span class="header-section-number">8.4.2</span> Langkah 3: Perhitungan Manual</h3>
+<p>Statistik <span class="math inline">\(t\)</span> dihitung dari mean sampel, nilai acuan 24, dan SE. Keputusan diambil dengan membandingkan <span class="math inline">\(t\)</span> hitung dengan <span class="math inline">\(t\)</span> kritis, atau lewat <em>p-value</em>, yaitu peluang <span class="math inline">\(t\)</span> sebesar itu atau lebih besar bila <span class="math inline">\(H_0\)</span> benar.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>n_t   <span class="ot">&lt;-</span> <span class="fu">length</span>(tiket)</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>t_hit <span class="ot">&lt;-</span> (<span class="fu">mean</span>(tiket) <span class="sc">-</span> <span class="dv">24</span>) <span class="sc">/</span> (<span class="fu">sd</span>(tiket) <span class="sc">/</span> <span class="fu">sqrt</span>(n_t))</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>df_t  <span class="ot">&lt;-</span> n_t <span class="sc">-</span> <span class="dv">1</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">t =</span> <span class="fu">round</span>(t_hit, <span class="dv">4</span>), <span class="at">df =</span> df_t, <span class="at">t_kritis =</span> <span class="fu">round</span>(<span class="fu">qt</span>(<span class="fl">0.95</span>, df_t), <span class="dv">4</span>),</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">p_value =</span> <span class="fu">round</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fu">pt</span>(t_hit, df_t), <span class="dv">4</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Uji t satu sampel secara manual (H1: mean &gt; 24 jam)</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>n_t   <span class="ot">&lt;-</span> <span class="fu">length</span>(tiket)  <span class="co"># banyak data</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>t_hit <span class="ot">&lt;-</span> (<span class="fu">mean</span>(tiket) <span class="sc">-</span> <span class="dv">24</span>) <span class="sc">/</span> (<span class="fu">sd</span>(tiket) <span class="sc">/</span> <span class="fu">sqrt</span>(n_t))  <span class="co"># t = (mean sampel - 24) / standard error</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>df_t  <span class="ot">&lt;-</span> n_t <span class="sc">-</span> <span class="dv">1</span>  <span class="co"># derajat bebas = n - 1</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">t =</span> <span class="fu">round</span>(t_hit, <span class="dv">4</span>), <span class="at">df =</span> df_t, <span class="at">t_kritis =</span> <span class="fu">round</span>(<span class="fu">qt</span>(<span class="fl">0.95</span>, df_t), <span class="dv">4</span>),  <span class="co"># hasil: t hitung, df, t kritis satu arah 5% (qt), dan p-value sisi kanan (pt)</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">p_value =</span> <span class="fu">round</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fu">pt</span>(t_hit, df_t), <span class="dv">4</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       t       df t_kritis  p_value 
   2.3618  17.0000   1.7396   0.0152 </code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> <span class="math inline">\(t = 2.36\)</span> lebih besar daripada <span class="math inline">\(t\)</span> kritis 1.74, dan <span class="math inline">\(p = 0.0152 &lt; 0{,}05\)</span>, sehingga <span class="math inline">\(H_0\)</span> ditolak.</p>
 </section>
 <section id="langkah-4-dengan-t.test" class="level3" data-number="8.4.3">
 <h3 data-number="8.4.3" class="anchored" data-anchor-id="langkah-4-dengan-t.test"><span class="header-section-number">8.4.3</span> Langkah 4: Dengan <code>t.test()</code></h3>
+<p><code>t.test()</code> adalah fungsi bawaan R yang mengerjakan seluruh langkah manual tadi sekaligus. Argumen <code>mu = 24</code> adalah nilai acuan, dan <code>alternative = "greater"</code> berarti <span class="math inline">\(H_1\)</span>: mean <strong>lebih besar</strong> dari 24.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(tiket, <span class="at">mu =</span> <span class="dv">24</span>, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Uji yang sama dengan t.test(): alternative = "greater" berarti H1: mean lebih besar dari mu</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(tiket, <span class="at">mu =</span> <span class="dv">24</span>, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     One Sample t-test
@@ -650,9 +699,11 @@ mean of x
  25.72222 </code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> <span class="math inline">\(t\)</span>, <span class="math inline">\(df\)</span>, dan p-value sama persis dengan perhitungan manual. Bagian <code>sample estimates</code> menampilkan mean sampel (25.72 jam).</p>
 <p>Perhatikan bahwa uji satu arah menghasilkan selang kepercayaan <strong>satu sisi</strong> (batas bawah saja, batas atas <code>Inf</code>). Untuk melaporkan rentang rata-rata, gunakan selang dua sisi:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">t.test</span>(tiket)<span class="sc">$</span>conf.int, <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Selang kepercayaan 95% dua sisi untuk rata-rata (dibulatkan 2 desimal)</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">t.test</span>(tiket)<span class="sc">$</span>conf.int, <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 24.18 27.26
 attr(,"conf.level")
@@ -662,15 +713,23 @@ attr(,"conf.level")
 </section>
 <section id="langkah-5-kesimpulan" class="level3" data-number="8.4.4">
 <h3 data-number="8.4.4" class="anchored" data-anchor-id="langkah-5-kesimpulan"><span class="header-section-number">8.4.4</span> Langkah 5: Kesimpulan</h3>
+<p>Kesimpulan yang baik memuat statistik uji dengan <span class="math inline">\(df\)</span>, p-value, keputusan, dan artinya dalam konteks masalah.</p>
 <p><span class="math inline">\(t(17) =\)</span> 2.36, <span class="math inline">\(p =\)</span> 0.0152. Pada taraf 5%, terdapat bukti yang cukup bahwa rata-rata waktu penyelesaian tiket <strong>melebihi</strong> target 24 jam. Taksiran rata-ratanya 25.7 jam (CI 95%: 24.2–27.3 jam), sehingga kelebihannya kemungkinan antara 0.2 dan 3.3 jam.</p>
 <hr style="width: 85%; margin: 20px auto; border: 0; border-top: 1px solid #999;">
 </section>
 </section>
 <section id="uji-t-dua-sampel-independen" class="level2" data-number="8.5">
 <h2 data-number="8.5" class="anchored" data-anchor-id="uji-t-dua-sampel-independen"><span class="header-section-number">8.5</span> Uji t Dua Sampel Independen</h2>
-<p>Dipakai untuk membandingkan mean dua kelompok <strong>berbeda</strong> yang tidak saling berpasangan.</p>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Uji t dua sampel independen</em> adalah uji untuk membandingkan mean <strong>dua kelompok yang berisi unit berbeda</strong>, tanpa hubungan antara anggota kelompok yang satu dan yang lain.</p>
+</blockquote>
+<p><strong>Kasus:</strong> pengguna halaman checkout desain A adalah orang yang berbeda dengan pengguna desain B. Dipakai untuk membandingkan mean dua kelompok <strong>berbeda</strong> yang tidak saling berpasangan.</p>
 <section id="dua-versi-pooled-dan-welch" class="level3" data-number="8.5.1">
 <h3 data-number="8.5.1" class="anchored" data-anchor-id="dua-versi-pooled-dan-welch"><span class="header-section-number">8.5.1</span> Dua Versi: Pooled dan Welch</h3>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> Uji <em>pooled</em> menggabungkan varians kedua kelompok menjadi satu taksiran dengan anggapan variansnya sama, sedangkan uji <em>Welch</em> membiarkan keduanya berbeda.</p>
+</blockquote>
+<p>Karena Welch aman di kedua situasi, pakailah Welch kecuali ada alasan kuat memilih pooled.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -714,15 +773,20 @@ attr(,"conf.level")
 </section>
 <section id="contoh-uji-ab-waktu-checkout" class="level3" data-number="8.5.2">
 <h3 data-number="8.5.2" class="anchored" data-anchor-id="contoh-uji-ab-waktu-checkout"><span class="header-section-number">8.5.2</span> Contoh: Uji A/B Waktu Checkout</h3>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Uji A/B</em> adalah eksperimen yang membandingkan dua versi (A dan B) dengan pengguna yang diacak ke salah satu versi, lalu hasil kedua kelompok dibandingkan.</p>
+</blockquote>
+<p><strong>Kasus:</strong> desain checkout baru (B) dibandingkan dengan yang lama (A); makin kecil waktu, makin baik.</p>
 <p>Tim produk menguji desain halaman checkout baru. Pengguna diacak ke desain lama (A) atau baru (B), lalu dicatat waktu menyelesaikan pembayaran (detik).</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">114</span>)</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>desain_A <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rnorm</span>(<span class="dv">28</span>, <span class="at">mean =</span> <span class="dv">74</span>, <span class="at">sd =</span> <span class="dv">14</span>), <span class="dv">1</span>)</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>desain_B <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rnorm</span>(<span class="dv">32</span>, <span class="at">mean =</span> <span class="dv">65</span>, <span class="at">sd =</span> <span class="dv">11</span>), <span class="dv">1</span>)</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>ringkas <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">c</span>(<span class="at">n =</span> <span class="fu">length</span>(x), <span class="at">Mean =</span> <span class="fu">mean</span>(x), <span class="at">SD =</span> <span class="fu">sd</span>(x), <span class="at">Median =</span> <span class="fu">median</span>(x))</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">A_lama =</span> <span class="fu">ringkas</span>(desain_A), <span class="at">B_baru =</span> <span class="fu">ringkas</span>(desain_B)), <span class="dv">2</span>),</span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">"Waktu checkout (detik)"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Data waktu checkout dua desain, lalu ringkasannya dalam satu tabel</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">114</span>)  <span class="co"># agar data acak dapat diulang</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>desain_A <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rnorm</span>(<span class="dv">28</span>, <span class="at">mean =</span> <span class="dv">74</span>, <span class="at">sd =</span> <span class="dv">14</span>), <span class="dv">1</span>)  <span class="co"># desain lama (A): 28 pengguna</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>desain_B <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rnorm</span>(<span class="dv">32</span>, <span class="at">mean =</span> <span class="dv">65</span>, <span class="at">sd =</span> <span class="dv">11</span>), <span class="dv">1</span>)  <span class="co"># desain baru (B): 32 pengguna</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>ringkas <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">c</span>(<span class="at">n =</span> <span class="fu">length</span>(x), <span class="at">Mean =</span> <span class="fu">mean</span>(x), <span class="at">SD =</span> <span class="fu">sd</span>(x), <span class="at">Median =</span> <span class="fu">median</span>(x))  <span class="co"># fungsi ringkasan: n, mean, SD, dan median</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">A_lama =</span> <span class="fu">ringkas</span>(desain_A), <span class="at">B_baru =</span> <span class="fu">ringkas</span>(desain_B)), <span class="dv">2</span>),  <span class="co"># rbind() menyusun ringkasan A dan B menjadi satu tabel; kable() merapikan tampilannya</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">"Waktu checkout (detik)"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <caption>Waktu checkout (detik)</caption>
@@ -754,11 +818,13 @@ attr(,"conf.level")
 </table>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> rata-rata desain lama 73.5 detik dan desain baru 65.8 detik. Simpangan baku desain lama juga lebih besar (15.4 dibanding 10.2), salah satu alasan memakai Welch.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(<span class="fu">list</span>(<span class="st">"A (lama)"</span> <span class="ot">=</span> desain_A, <span class="st">"B (baru)"</span> <span class="ot">=</span> desain_B), <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#fdae6b"</span>, <span class="st">"#9ecae1"</span>),</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">horizontal =</span> <span class="cn">TRUE</span>, <span class="at">las =</span> <span class="dv">1</span>, <span class="at">xlab =</span> <span class="st">"Waktu checkout (detik)"</span>, <span class="at">main =</span> <span class="st">"Uji A/B Desain Checkout"</span>)</span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">stripchart</span>(<span class="fu">list</span>(desain_A, desain_B), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">method =</span> <span class="st">"jitter"</span>, <span class="at">pch =</span> <span class="dv">16</span>,</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>           <span class="at">col =</span> <span class="fu">rgb</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">0.4</span>), <span class="at">jitter =</span> <span class="fl">0.15</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Boxplot horizontal kedua desain, ditambah titik data agar sebaran terlihat</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(<span class="fu">list</span>(<span class="st">"A (lama)"</span> <span class="ot">=</span> desain_A, <span class="st">"B (baru)"</span> <span class="ot">=</span> desain_B), <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#fdae6b"</span>, <span class="st">"#9ecae1"</span>),</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">horizontal =</span> <span class="cn">TRUE</span>, <span class="at">las =</span> <span class="dv">1</span>, <span class="at">xlab =</span> <span class="st">"Waktu checkout (detik)"</span>, <span class="at">main =</span> <span class="st">"Uji A/B Desain Checkout"</span>)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">stripchart</span>(<span class="fu">list</span>(desain_A, desain_B), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">method =</span> <span class="st">"jitter"</span>, <span class="at">pch =</span> <span class="dv">16</span>,  <span class="co"># titik data semi-transparan, digoyang (jitter) agar tidak menumpuk</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">col =</span> <span class="fu">rgb</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">0.4</span>), <span class="at">jitter =</span> <span class="fl">0.15</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -767,28 +833,32 @@ attr(,"conf.level")
 </div>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> kotak memuat 50% data di tengah, garis tebal adalah median, dan titik adalah data asli. Kotak desain baru (B) berada lebih ke kiri, yang berarti waktunya cenderung lebih cepat.</p>
 <p><strong>Hipotesis:</strong> <span class="math inline">\(H_0: \mu_A = \mu_B\)</span> (tidak ada perbedaan); <span class="math inline">\(H_1: \mu_A \neq \mu_B\)</span>; <span class="math inline">\(\alpha = 0{,}05\)</span>. (Uji dua arah dipilih karena desain baru bisa saja justru lebih lambat.)</p>
 <section id="perhitungan-manual-welch" class="level4">
 <h4 class="anchored" data-anchor-id="perhitungan-manual-welch">Perhitungan Manual (Welch)</h4>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>n1 <span class="ot">&lt;-</span> <span class="fu">length</span>(desain_A); n2 <span class="ot">&lt;-</span> <span class="fu">length</span>(desain_B)</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>v1 <span class="ot">&lt;-</span> <span class="fu">var</span>(desain_A);    v2 <span class="ot">&lt;-</span> <span class="fu">var</span>(desain_B)</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>se_w <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(v1 <span class="sc">/</span> n1 <span class="sc">+</span> v2 <span class="sc">/</span> n2)</span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>t_w  <span class="ot">&lt;-</span> (<span class="fu">mean</span>(desain_A) <span class="sc">-</span> <span class="fu">mean</span>(desain_B)) <span class="sc">/</span> se_w</span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>df_w <span class="ot">&lt;-</span> (v1 <span class="sc">/</span> n1 <span class="sc">+</span> v2 <span class="sc">/</span> n2)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> ((v1 <span class="sc">/</span> n1)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (n1 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">+</span> (v2 <span class="sc">/</span> n2)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (n2 <span class="sc">-</span> <span class="dv">1</span>))</span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">selisih =</span> <span class="fu">round</span>(<span class="fu">mean</span>(desain_A) <span class="sc">-</span> <span class="fu">mean</span>(desain_B), <span class="dv">3</span>), <span class="at">SE =</span> <span class="fu">round</span>(se_w, <span class="dv">3</span>),</span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">t =</span> <span class="fu">round</span>(t_w, <span class="dv">4</span>), <span class="at">df =</span> <span class="fu">round</span>(df_w, <span class="dv">2</span>), <span class="at">p_value =</span> <span class="fu">signif</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(<span class="sc">-</span><span class="fu">abs</span>(t_w), df_w), <span class="dv">4</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Uji t Welch manual untuk H0: mean A = mean B (dua arah)</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>n1 <span class="ot">&lt;-</span> <span class="fu">length</span>(desain_A); n2 <span class="ot">&lt;-</span> <span class="fu">length</span>(desain_B)  <span class="co"># banyak data tiap kelompok</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>v1 <span class="ot">&lt;-</span> <span class="fu">var</span>(desain_A);    v2 <span class="ot">&lt;-</span> <span class="fu">var</span>(desain_B)  <span class="co"># varians tiap kelompok</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>se_w <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(v1 <span class="sc">/</span> n1 <span class="sc">+</span> v2 <span class="sc">/</span> n2)  <span class="co"># standard error Welch</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>t_w  <span class="ot">&lt;-</span> (<span class="fu">mean</span>(desain_A) <span class="sc">-</span> <span class="fu">mean</span>(desain_B)) <span class="sc">/</span> se_w  <span class="co"># statistik t</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>df_w <span class="ot">&lt;-</span> (v1 <span class="sc">/</span> n1 <span class="sc">+</span> v2 <span class="sc">/</span> n2)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> ((v1 <span class="sc">/</span> n1)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (n1 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">+</span> (v2 <span class="sc">/</span> n2)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (n2 <span class="sc">-</span> <span class="dv">1</span>))  <span class="co"># derajat bebas Welch-Satterthwaite (biasanya pecahan)</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">selisih =</span> <span class="fu">round</span>(<span class="fu">mean</span>(desain_A) <span class="sc">-</span> <span class="fu">mean</span>(desain_B), <span class="dv">3</span>), <span class="at">SE =</span> <span class="fu">round</span>(se_w, <span class="dv">3</span>),  <span class="co"># hasil: selisih mean, SE, t, df, dan p-value dua arah</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">t =</span> <span class="fu">round</span>(t_w, <span class="dv">4</span>), <span class="at">df =</span> <span class="fu">round</span>(df_w, <span class="dv">2</span>), <span class="at">p_value =</span> <span class="fu">signif</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(<span class="sc">-</span><span class="fu">abs</span>(t_w), df_w), <span class="dv">4</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> selisih       SE        t       df  p_value 
  7.67100  3.42500  2.24010 45.78000  0.02999 </code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> selisih mean 7.67 detik dengan <span class="math inline">\(SE = 3.43\)</span> menghasilkan <span class="math inline">\(t = 2.24\)</span>. Nilai <span class="math inline">\(df = 45.78\)</span> berupa pecahan, ciri khas uji Welch. Karena <span class="math inline">\(p = 0.030 &lt; 0{,}05\)</span>, <span class="math inline">\(H_0\)</span> ditolak.</p>
 </section>
 <section id="dengan-t.test" class="level4">
 <h4 class="anchored" data-anchor-id="dengan-t.test">Dengan <code>t.test()</code></h4>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>hasil_ab <span class="ot">&lt;-</span> <span class="fu">t.test</span>(desain_A, desain_B)   <span class="co"># Welch (bawaan)</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>hasil_ab</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Uji t Welch dengan t.test(); hasil disimpan di hasil_ab untuk dipakai pada kesimpulan</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>hasil_ab <span class="ot">&lt;-</span> <span class="fu">t.test</span>(desain_A, desain_B)   <span class="co"># Welch (bawaan)</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>hasil_ab</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Welch Two Sample t-test
@@ -803,15 +873,21 @@ mean of x mean of y
  73.49643  65.82500 </code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> <span class="math inline">\(t\)</span>, <span class="math inline">\(df\)</span>, dan p-value sama dengan perhitungan manual. Selang kepercayaan selisih mean (0.78 sampai 14.57 detik) <strong>tidak memuat 0</strong>, sejalan dengan keputusan menolak <span class="math inline">\(H_0\)</span>.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(desain_A, desain_B, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>p.value   <span class="co"># pooled, sebagai pembanding</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># p-value uji t pooled (var.equal = TRUE) sebagai pembanding</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(desain_A, desain_B, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>p.value   <span class="co"># pooled, sebagai pembanding</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.02504345</code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> p-value pooled (0.025) tidak jauh berbeda dari Welch (0.030). Kesimpulannya sama, tetapi Welch tetap lebih aman.</p>
 </section>
 <section id="besar-efek-cohens-d" class="level4">
 <h4 class="anchored" data-anchor-id="besar-efek-cohens-d">Besar Efek: Cohen’s d</h4>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Cohen’s d</em> adalah ukuran besar efek: selisih mean dinyatakan dalam satuan simpangan baku gabungan. Ia menunjukkan <strong>seberapa besar</strong> perbedaan, bukan hanya apakah perbedaan itu signifikan.</p>
+</blockquote>
 <p><em>P-value</em> tidak menunjukkan <strong>seberapa besar</strong> perbedaannya. Cohen’s d menyatakan selisih mean dalam satuan simpangan baku gabungan:</p>
 <p><span class="math display">\[d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}\]</span></p>
 <table class="caption-top table">
@@ -837,41 +913,51 @@ mean of x mean of y
 </tbody>
 </table>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>cohen_d <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y) {</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  sp <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(((<span class="fu">length</span>(x) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">var</span>(x) <span class="sc">+</span> (<span class="fu">length</span>(y) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">var</span>(y)) <span class="sc">/</span> (<span class="fu">length</span>(x) <span class="sc">+</span> <span class="fu">length</span>(y) <span class="sc">-</span> <span class="dv">2</span>))</span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  (<span class="fu">mean</span>(x) <span class="sc">-</span> <span class="fu">mean</span>(y)) <span class="sc">/</span> sp</span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cohen_d</span>(desain_A, desain_B), <span class="dv">3</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fungsi Cohen's d: selisih mean dibagi simpangan baku gabungan (sp)</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>cohen_d <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y) {</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  sp <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(((<span class="fu">length</span>(x) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">var</span>(x) <span class="sc">+</span> (<span class="fu">length</span>(y) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">var</span>(y)) <span class="sc">/</span> (<span class="fu">length</span>(x) <span class="sc">+</span> <span class="fu">length</span>(y) <span class="sc">-</span> <span class="dv">2</span>))  <span class="co"># simpangan baku gabungan dua kelompok</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  (<span class="fu">mean</span>(x) <span class="sc">-</span> <span class="fu">mean</span>(y)) <span class="sc">/</span> sp  <span class="co"># d = selisih mean / sp</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cohen_d</span>(desain_A, desain_B), <span class="dv">3</span>)  <span class="co"># besar efek desain A vs B</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.595</code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> <span class="math inline">\(d = 0.595\)</span>, yaitu selisih mean sekitar 0,6 simpangan baku. Menurut pedoman Cohen, ini efek <strong>sedang</strong>.</p>
 <p><strong>Kesimpulan:</strong> Terdapat perbedaan yang signifikan antara kedua desain, Welch $t(<span class="math inline">\(45.8\)</span>) =$ 2.24, <span class="math inline">\(p =\)</span> 0.03. Desain baru rata-rata 7.7 detik lebih cepat (CI 95%: 0.8–14.6 detik), dengan besar efek <span class="math inline">\(d =\)</span> 0.6 (sedang).</p>
 </section>
 </section>
 <section id="mengapa-welch-lebih-aman-simulasi" class="level3" data-number="8.5.3">
 <h3 data-number="8.5.3" class="anchored" data-anchor-id="mengapa-welch-lebih-aman-simulasi"><span class="header-section-number">8.5.3</span> Mengapa Welch Lebih Aman? Simulasi</h3>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Simulasi</em> adalah membuat data acak berulang kali dengan aturan yang kita ketahui, lalu melihat seberapa sering suatu uji memberi keputusan tertentu. Di sini kita tahu <span class="math inline">\(H_0\)</span> benar, sehingga setiap penolakan adalah <strong>kesalahan Tipe I</strong> (menolak <span class="math inline">\(H_0\)</span> yang benar). Uji yang baik seharusnya salah sekitar 5% saja.</p>
+</blockquote>
 <p>Kita simulasikan situasi <span class="math inline">\(H_0\)</span> benar (mean sama) tetapi varians berbeda jauh, dengan <strong>kelompok kecil bervarians besar</strong>.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">115</span>)</span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>sim_tipe1 <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, {</span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">15</span>)   <span class="co"># kelompok kecil, SD besar</span></span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">40</span>, <span class="dv">50</span>, <span class="dv">5</span>)    <span class="co"># kelompok besar, SD kecil</span></span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">Pooled =</span> <span class="fu">t.test</span>(x, y, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>p.value <span class="sc">&lt;=</span> <span class="fl">0.05</span>,</span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">Welch  =</span> <span class="fu">t.test</span>(x, y)<span class="sc">$</span>p.value <span class="sc">&lt;=</span> <span class="fl">0.05</span>)</span>
-<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rowMeans</span>(sim_tipe1), <span class="dv">3</span>)   <span class="co"># seharusnya sekitar 0.05</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulasi 5000 kali: kedua kelompok bermean sama (H0 benar) tetapi ukuran dan SD-nya berbeda jauh</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">115</span>)  <span class="co"># agar simulasi dapat diulang</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>sim_tipe1 <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, {  <span class="co"># ulangi 5000 kali; tiap ulangan menghasilkan TRUE/FALSE untuk kedua uji</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">15</span>)   <span class="co"># kelompok kecil, SD besar</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>  y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">40</span>, <span class="dv">50</span>, <span class="dv">5</span>)    <span class="co"># kelompok besar, SD kecil</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">Pooled =</span> <span class="fu">t.test</span>(x, y, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>p.value <span class="sc">&lt;=</span> <span class="fl">0.05</span>,  <span class="co"># TRUE bila uji pooled menolak H0 (padahal H0 benar = kesalahan Tipe I)</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">Welch  =</span> <span class="fu">t.test</span>(x, y)<span class="sc">$</span>p.value <span class="sc">&lt;=</span> <span class="fl">0.05</span>)  <span class="co"># TRUE bila uji Welch menolak H0</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rowMeans</span>(sim_tipe1), <span class="dv">3</span>)   <span class="co"># seharusnya sekitar 0.05</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Pooled  Welch 
  0.255  0.052 </code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> uji pooled salah menolak <span class="math inline">\(H_0\)</span> pada 25.5% simulasi (jauh di atas 5%), sedangkan Welch hanya 5.2%.</p>
 <p>Uji pooled menolak <span class="math inline">\(H_0\)</span> yang benar <strong>jauh lebih sering</strong> dari 5%, sedangkan Welch tetap mendekati 5%.</p>
 <hr style="width: 85%; margin: 20px auto; border: 0; border-top: 1px solid #999;">
 </section>
 </section>
 <section id="uji-t-berpasangan" class="level2" data-number="8.6">
 <h2 data-number="8.6" class="anchored" data-anchor-id="uji-t-berpasangan"><span class="header-section-number">8.6</span> Uji t Berpasangan</h2>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Uji t berpasangan</em> adalah uji untuk membandingkan dua pengukuran yang saling terhubung, misalnya orang yang sama diukur dua kali. Karena terhubung, yang dianalisis adalah <strong>selisih tiap pasangan</strong>, bukan dua kelompok terpisah.</p>
+</blockquote>
 <p>Data berpasangan muncul ketika setiap nilai di satu kelompok terhubung secara alami dengan satu nilai di kelompok lain:</p>
 <ul>
 <li>Pengukuran <strong>sebelum–sesudah</strong> pada subjek yang sama.</li>
@@ -882,15 +968,17 @@ mean of x mean of y
 <p><span class="math display">\[t = \frac{\bar{d} - 0}{s_d / \sqrt{n}} \qquad\qquad df = n - 1 \text{ (banyaknya pasangan)}\]</span></p>
 <section id="contoh-skor-sebelum-dan-sesudah-pelatihan" class="level3" data-number="8.6.1">
 <h3 data-number="8.6.1" class="anchored" data-anchor-id="contoh-skor-sebelum-dan-sesudah-pelatihan"><span class="header-section-number">8.6.1</span> Contoh: Skor Sebelum dan Sesudah Pelatihan</h3>
+<p><strong>Kasus:</strong> apakah pelatihan menaikkan skor tes analisis data karyawan? Setiap karyawan diukur dua kali, sehingga datanya berpasangan.</p>
 <p>Dua belas karyawan mengikuti tes analisis data sebelum dan sesudah pelatihan tiga hari.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>pelatihan <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">karyawan =</span> <span class="fu">paste0</span>(<span class="st">"K"</span>, <span class="fu">sprintf</span>(<span class="st">"%02d"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>)),</span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">sebelum  =</span> <span class="fu">c</span>(<span class="dv">52</span>, <span class="dv">68</span>, <span class="dv">45</span>, <span class="dv">71</span>, <span class="dv">60</span>, <span class="dv">55</span>, <span class="dv">80</span>, <span class="dv">48</span>, <span class="dv">63</span>, <span class="dv">58</span>, <span class="dv">74</span>, <span class="dv">66</span>),</span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">sesudah  =</span> <span class="fu">c</span>(<span class="dv">58</span>, <span class="dv">72</span>, <span class="dv">50</span>, <span class="dv">74</span>, <span class="dv">67</span>, <span class="dv">57</span>, <span class="dv">84</span>, <span class="dv">55</span>, <span class="dv">66</span>, <span class="dv">65</span>, <span class="dv">77</span>, <span class="dv">70</span>)</span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>pelatihan<span class="sc">$</span>selisih <span class="ot">&lt;-</span> pelatihan<span class="sc">$</span>sesudah <span class="sc">-</span> pelatihan<span class="sc">$</span>sebelum</span>
-<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>pelatihan</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Data skor 12 karyawan sebelum dan sesudah pelatihan, ditambah kolom selisih (sesudah - sebelum)</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>pelatihan <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">karyawan =</span> <span class="fu">paste0</span>(<span class="st">"K"</span>, <span class="fu">sprintf</span>(<span class="st">"%02d"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>)),  <span class="co"># kode karyawan K01 sampai K12</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">sebelum  =</span> <span class="fu">c</span>(<span class="dv">52</span>, <span class="dv">68</span>, <span class="dv">45</span>, <span class="dv">71</span>, <span class="dv">60</span>, <span class="dv">55</span>, <span class="dv">80</span>, <span class="dv">48</span>, <span class="dv">63</span>, <span class="dv">58</span>, <span class="dv">74</span>, <span class="dv">66</span>),  <span class="co"># skor sebelum pelatihan</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">sesudah  =</span> <span class="fu">c</span>(<span class="dv">58</span>, <span class="dv">72</span>, <span class="dv">50</span>, <span class="dv">74</span>, <span class="dv">67</span>, <span class="dv">57</span>, <span class="dv">84</span>, <span class="dv">55</span>, <span class="dv">66</span>, <span class="dv">65</span>, <span class="dv">77</span>, <span class="dv">70</span>)  <span class="co"># skor sesudah pelatihan</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>pelatihan<span class="sc">$</span>selisih <span class="ot">&lt;-</span> pelatihan<span class="sc">$</span>sesudah <span class="sc">-</span> pelatihan<span class="sc">$</span>sebelum  <span class="co"># selisih per karyawan: nilai positif = skor naik</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>pelatihan  <span class="co"># tampilkan tabel data</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   karyawan sebelum sesudah selisih
 1       K01      52      58       6
@@ -908,21 +996,24 @@ mean of x mean of y
 </div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">Mean_selisih =</span> <span class="fu">mean</span>(pelatihan<span class="sc">$</span>selisih), <span class="at">SD_selisih =</span> <span class="fu">sd</span>(pelatihan<span class="sc">$</span>selisih)), <span class="dv">3</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mean dan SD selisih skor (dasar uji t berpasangan)</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">Mean_selisih =</span> <span class="fu">mean</span>(pelatihan<span class="sc">$</span>selisih), <span class="at">SD_selisih =</span> <span class="fu">sd</span>(pelatihan<span class="sc">$</span>selisih)), <span class="dv">3</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Mean_selisih   SD_selisih 
        4.583        1.782 </code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> rata-rata kenaikan skor 4.58 poin, dengan SD selisih 1.78 poin.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">matplot</span>(<span class="fu">t</span>(pelatihan[, <span class="fu">c</span>(<span class="st">"sebelum"</span>, <span class="st">"sesudah"</span>)]), <span class="at">type =</span> <span class="st">"b"</span>, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">lty =</span> <span class="dv">1</span>,</span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="fu">rgb</span>(<span class="fl">0.2</span>, <span class="fl">0.4</span>, <span class="fl">0.7</span>, <span class="fl">0.6</span>), <span class="at">xaxt =</span> <span class="st">"n"</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="fl">0.8</span>, <span class="fl">2.2</span>),</span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Skor tes"</span>, <span class="at">main =</span> <span class="st">"Setiap garis = satu karyawan"</span>)</span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Sebelum"</span>, <span class="st">"Sesudah"</span>))</span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(pelatihan<span class="sc">$</span>selisih, <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">8</span>, <span class="at">by =</span> <span class="dv">1</span>), <span class="at">col =</span> <span class="st">"#a1d99b"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
-<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">8</span>), <span class="at">main =</span> <span class="st">"Distribusi selisih"</span>, <span class="at">xlab =</span> <span class="st">"Sesudah - Sebelum"</span>)</span>
-<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="dv">0</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dua grafik: garis sebelum-sesudah per karyawan (kiri) dan histogram selisih (kanan)</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))  <span class="co"># 2 grafik berdampingan</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="fu">matplot</span>(<span class="fu">t</span>(pelatihan[, <span class="fu">c</span>(<span class="st">"sebelum"</span>, <span class="st">"sesudah"</span>)]), <span class="at">type =</span> <span class="st">"b"</span>, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">lty =</span> <span class="dv">1</span>,  <span class="co"># satu garis per karyawan, menghubungkan skor sebelum dan sesudah</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="fu">rgb</span>(<span class="fl">0.2</span>, <span class="fl">0.4</span>, <span class="fl">0.7</span>, <span class="fl">0.6</span>), <span class="at">xaxt =</span> <span class="st">"n"</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="fl">0.8</span>, <span class="fl">2.2</span>),</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Skor tes"</span>, <span class="at">main =</span> <span class="st">"Setiap garis = satu karyawan"</span>)</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Sebelum"</span>, <span class="st">"Sesudah"</span>))  <span class="co"># label sumbu-x</span></span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(pelatihan<span class="sc">$</span>selisih, <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">8</span>, <span class="at">by =</span> <span class="dv">1</span>), <span class="at">col =</span> <span class="st">"#a1d99b"</span>, <span class="at">border =</span> <span class="st">"white"</span>,  <span class="co"># histogram selisih skor</span></span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">8</span>), <span class="at">main =</span> <span class="st">"Distribusi selisih"</span>, <span class="at">xlab =</span> <span class="st">"Sesudah - Sebelum"</span>)</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="dv">0</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)  <span class="co"># garis acuan: selisih 0 (tidak ada perubahan)</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -930,21 +1021,24 @@ mean of x mean of y
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))  <span class="co"># kembali ke satu grafik per tampilan</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Hampir semua garis naik; seluruh selisih positif.</p>
 <p><strong>Hipotesis:</strong> <span class="math inline">\(H_0: \mu_d \leq 0\)</span> (pelatihan tidak menaikkan skor); <span class="math inline">\(H_1: \mu_d &gt; 0\)</span>; <span class="math inline">\(\alpha = 0{,}05\)</span>.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> pelatihan<span class="sc">$</span>selisih</span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>t_d <span class="ot">&lt;-</span> <span class="fu">mean</span>(d) <span class="sc">/</span> (<span class="fu">sd</span>(d) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(d)))</span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">t =</span> <span class="fu">round</span>(t_d, <span class="dv">4</span>), <span class="at">df =</span> <span class="fu">length</span>(d) <span class="sc">-</span> <span class="dv">1</span>, <span class="at">p_value =</span> <span class="fu">signif</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fu">pt</span>(t_d, <span class="fu">length</span>(d) <span class="sc">-</span> <span class="dv">1</span>), <span class="dv">4</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Uji t berpasangan manual = uji t satu sampel pada selisih dengan mu_d = 0 (H1: mu_d &gt; 0)</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> pelatihan<span class="sc">$</span>selisih  <span class="co"># selisih tiap pasangan</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>t_d <span class="ot">&lt;-</span> <span class="fu">mean</span>(d) <span class="sc">/</span> (<span class="fu">sd</span>(d) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(d)))  <span class="co"># t = rata-rata selisih / standard error</span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">t =</span> <span class="fu">round</span>(t_d, <span class="dv">4</span>), <span class="at">df =</span> <span class="fu">length</span>(d) <span class="sc">-</span> <span class="dv">1</span>, <span class="at">p_value =</span> <span class="fu">signif</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fu">pt</span>(t_d, <span class="fu">length</span>(d) <span class="sc">-</span> <span class="dv">1</span>), <span class="dv">4</span>))  <span class="co"># hasil: t, df (banyak pasangan - 1), dan p-value sisi kanan</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       t df   p_value
 1 8.9115 11 1.154e-06</code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> <span class="math inline">\(t = 8.91\)</span> dengan <span class="math inline">\(df = 11\)</span> menghasilkan <span class="math inline">\(p = 1.15 \times 10^{-6}\)</span>, jauh di bawah 0,05, sehingga <span class="math inline">\(H_0\)</span> ditolak.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(pelatihan<span class="sc">$</span>sesudah, pelatihan<span class="sc">$</span>sebelum, <span class="at">paired =</span> <span class="cn">TRUE</span>, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Hasil yang sama dengan t.test(): paired = TRUE untuk data berpasangan, alternative = "greater" untuk H1: kenaikan &gt; 0</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(pelatihan<span class="sc">$</span>sesudah, pelatihan<span class="sc">$</span>sebelum, <span class="at">paired =</span> <span class="cn">TRUE</span>, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Paired t-test
@@ -959,18 +1053,20 @@ mean difference
        4.583333 </code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> <code>paired = TRUE</code> membuat R menganalisis selisih tiap pasangan. Hasilnya sama dengan perhitungan manual, dan <code>mean difference</code> = 4.58. Selang kepercayaan satu sisi (3.66 sampai <code>Inf</code>) berarti kenaikan skor kemungkinan paling sedikit sekitar 3.7 poin.</p>
 </section>
 <section id="mengapa-pasangan-penting" class="level3" data-number="8.6.2">
 <h3 data-number="8.6.2" class="anchored" data-anchor-id="mengapa-pasangan-penting"><span class="header-section-number">8.6.2</span> Mengapa Pasangan Penting?</h3>
 <p>Apa yang terjadi jika data yang sama keliru dianalisis sebagai dua kelompok independen?</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">data.frame</span>(</span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Analisis =</span> <span class="fu">c</span>(<span class="st">"Berpasangan (benar)"</span>, <span class="st">"Independen (keliru)"</span>),</span>
-<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">t =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">t.test</span>(pelatihan<span class="sc">$</span>sesudah, pelatihan<span class="sc">$</span>sebelum, <span class="at">paired =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>statistic,</span>
-<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>              <span class="fu">t.test</span>(pelatihan<span class="sc">$</span>sesudah, pelatihan<span class="sc">$</span>sebelum)<span class="sc">$</span>statistic), <span class="dv">3</span>),</span>
-<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">p_value =</span> <span class="fu">signif</span>(<span class="fu">c</span>(<span class="fu">t.test</span>(pelatihan<span class="sc">$</span>sesudah, pelatihan<span class="sc">$</span>sebelum, <span class="at">paired =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>p.value,</span>
-<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>                     <span class="fu">t.test</span>(pelatihan<span class="sc">$</span>sesudah, pelatihan<span class="sc">$</span>sebelum)<span class="sc">$</span>p.value), <span class="dv">3</span>)</span>
-<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>), <span class="at">caption =</span> <span class="st">"Data sama, desain analisis berbeda (dua arah)"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabel perbandingan: data yang sama dianalisis sebagai berpasangan (benar) dan sebagai independen (keliru)</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">data.frame</span>(</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Analisis =</span> <span class="fu">c</span>(<span class="st">"Berpasangan (benar)"</span>, <span class="st">"Independen (keliru)"</span>),</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">t =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">t.test</span>(pelatihan<span class="sc">$</span>sesudah, pelatihan<span class="sc">$</span>sebelum, <span class="at">paired =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>statistic,  <span class="co"># nilai t kedua analisis</span></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>              <span class="fu">t.test</span>(pelatihan<span class="sc">$</span>sesudah, pelatihan<span class="sc">$</span>sebelum)<span class="sc">$</span>statistic), <span class="dv">3</span>),</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">p_value =</span> <span class="fu">signif</span>(<span class="fu">c</span>(<span class="fu">t.test</span>(pelatihan<span class="sc">$</span>sesudah, pelatihan<span class="sc">$</span>sebelum, <span class="at">paired =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>p.value,  <span class="co"># p-value kedua analisis</span></span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>                     <span class="fu">t.test</span>(pelatihan<span class="sc">$</span>sesudah, pelatihan<span class="sc">$</span>sebelum)<span class="sc">$</span>p.value), <span class="dv">3</span>)</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>), <span class="at">caption =</span> <span class="st">"Data sama, desain analisis berbeda (dua arah)"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <caption>Data sama, desain analisis berbeda (dua arah)</caption>
@@ -996,8 +1092,10 @@ mean difference
 </table>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> data yang sama menghasilkan kesimpulan berbeda. Analisis berpasangan memberi <span class="math inline">\(t = 8.91\)</span> (<span class="math inline">\(p = 2.3 \times 10^{-6}\)</span>), sedangkan analisis independen yang keliru hanya <span class="math inline">\(t = 1.09\)</span> (<span class="math inline">\(p = 0.288\)</span>).</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">SD_skor_sebelum =</span> <span class="fu">sd</span>(pelatihan<span class="sc">$</span>sebelum), <span class="at">SD_selisih =</span> <span class="fu">sd</span>(pelatihan<span class="sc">$</span>selisih)), <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Variasi antarkaryawan (SD skor sebelum) dibandingkan dengan variasi perubahan (SD selisih)</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">SD_skor_sebelum =</span> <span class="fu">sd</span>(pelatihan<span class="sc">$</span>sebelum), <span class="at">SD_selisih =</span> <span class="fu">sd</span>(pelatihan<span class="sc">$</span>selisih)), <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>SD_skor_sebelum      SD_selisih 
           10.68            1.78 </code></pre>
@@ -1012,8 +1110,10 @@ mean difference
 </section>
 <section id="menafsirkan-dan-melaporkan-hasil" class="level2" data-number="8.7">
 <h2 data-number="8.7" class="anchored" data-anchor-id="menafsirkan-dan-melaporkan-hasil"><span class="header-section-number">8.7</span> Menafsirkan dan Melaporkan Hasil</h2>
+<p>Menghitung saja belum cukup: hasil uji harus <strong>dibaca</strong> dengan benar dan <strong>dilaporkan</strong> secara lengkap agar pembaca memahami arah, besar, dan ketidakpastian perbedaan.</p>
 <section id="anatomi-output-t.test" class="level3" data-number="8.7.1">
 <h3 data-number="8.7.1" class="anchored" data-anchor-id="anatomi-output-t.test"><span class="header-section-number">8.7.1</span> Anatomi Output <code>t.test()</code></h3>
+<p>Output <code>t.test()</code> terdiri dari beberapa bagian tetap. Tabel berikut menjelaskan arti tiap bagian.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1054,24 +1154,26 @@ mean difference
 </table>
 <p>Hasil <code>t.test()</code> dapat diambil bagian per bagian:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>hasil <span class="ot">&lt;-</span> <span class="fu">t.test</span>(desain_A, desain_B)</span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">t =</span> <span class="fu">unname</span>(hasil<span class="sc">$</span>statistic), <span class="at">df =</span> <span class="fu">unname</span>(hasil<span class="sc">$</span>parameter), <span class="at">p =</span> hasil<span class="sc">$</span>p.value)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mengambil komponen hasil t.test() satu per satu</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>hasil <span class="ot">&lt;-</span> <span class="fu">t.test</span>(desain_A, desain_B)  <span class="co"># uji Welch pada data desain A dan B</span></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">t =</span> <span class="fu">unname</span>(hasil<span class="sc">$</span>statistic), <span class="at">df =</span> <span class="fu">unname</span>(hasil<span class="sc">$</span>parameter), <span class="at">p =</span> hasil<span class="sc">$</span>p.value)  <span class="co"># statistik t, derajat bebas, dan p-value (unname() membuang label bawaan)</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>          t          df           p 
  2.24005339 45.77805471  0.02998521 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>hasil<span class="sc">$</span>conf.int</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>hasil<span class="sc">$</span>conf.int  <span class="co"># selang kepercayaan 95%</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  0.7770369 14.5658202
 attr(,"conf.level")
 [1] 0.95</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>hasil<span class="sc">$</span>estimate</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>hasil<span class="sc">$</span>estimate  <span class="co"># mean sampel kedua kelompok</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>mean of x mean of y 
  73.49643  65.82500 </code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> <code>$statistic</code> adalah <span class="math inline">\(t\)</span>, <code>$parameter</code> adalah <span class="math inline">\(df\)</span>, <code>$p.value</code> adalah p-value, <code>$conf.int</code> adalah selang kepercayaan, dan <code>$estimate</code> adalah mean sampel. Mengambil hasil per bagian berguna untuk memasukkan angka ke laporan tanpa mengetik ulang.</p>
 </section>
 <section id="format-pelaporan" class="level3" data-number="8.7.2">
 <h3 data-number="8.7.2" class="anchored" data-anchor-id="format-pelaporan"><span class="header-section-number">8.7.2</span> Format Pelaporan</h3>
@@ -1084,31 +1186,38 @@ attr(,"conf.level")
 </section>
 <section id="studi-kasus-komprehensif-evaluasi-program-pelatihan-analitik" class="level2" data-number="8.8">
 <h2 data-number="8.8" class="anchored" data-anchor-id="studi-kasus-komprehensif-evaluasi-program-pelatihan-analitik"><span class="header-section-number">8.8</span> Studi Kasus Komprehensif: Evaluasi Program Pelatihan Analitik</h2>
+<p>Studi kasus ini melatih langkah terpenting dalam bab ini: <strong>memilih uji yang tepat untuk tiap pertanyaan</strong> berdasarkan desain datanya.</p>
 <p><strong>Konteks:</strong> Sebuah perusahaan menyelenggarakan pelatihan analitik data untuk karyawannya dalam dua format: <strong>luring</strong> (tatap muka) dan <strong>daring</strong>. Setiap peserta mengerjakan tes sebelum (<em>pre-test</em>) dan sesudah (<em>post-test</em>) pelatihan (skala 0–100). Manajemen mengajukan tiga pertanyaan.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>n_lur <span class="ot">&lt;-</span> <span class="dv">20</span>; n_dar <span class="ot">&lt;-</span> <span class="dv">24</span></span>
-<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>kasus <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">format =</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"Luring"</span>, n_lur), <span class="fu">rep</span>(<span class="st">"Daring"</span>, n_dar)),</span>
-<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">pre    =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">rnorm</span>(n_lur, <span class="dv">58</span>, <span class="dv">10</span>), <span class="fu">rnorm</span>(n_dar, <span class="dv">57</span>, <span class="dv">11</span>)))</span>
-<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a>kasus<span class="sc">$</span>post <span class="ot">&lt;-</span> <span class="fu">round</span>(kasus<span class="sc">$</span>pre <span class="sc">+</span> <span class="fu">ifelse</span>(kasus<span class="sc">$</span>format <span class="sc">==</span> <span class="st">"Luring"</span>,</span>
-<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a>                                       <span class="fu">rnorm</span>(n_lur, <span class="dv">14</span>, <span class="dv">5</span>), <span class="fu">rnorm</span>(n_dar, <span class="dv">10</span>, <span class="dv">6</span>)))</span>
-<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a>kasus<span class="sc">$</span>gain <span class="ot">&lt;-</span> kasus<span class="sc">$</span>post <span class="sc">-</span> kasus<span class="sc">$</span>pre</span>
-<span id="cb52-10"><a href="#cb52-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb52-11"><a href="#cb52-11" aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(<span class="fu">cbind</span>(pre, post, gain) <span class="sc">~</span> format, <span class="at">data =</span> kasus, <span class="at">FUN =</span> <span class="cf">function</span>(v) <span class="fu">round</span>(<span class="fu">mean</span>(v), <span class="dv">2</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Membuat data studi kasus: 20 peserta luring dan 24 peserta daring dengan skor pre-test dan post-test</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)  <span class="co"># agar data acak dapat diulang</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>n_lur <span class="ot">&lt;-</span> <span class="dv">20</span>; n_dar <span class="ot">&lt;-</span> <span class="dv">24</span>  <span class="co"># banyak peserta tiap format</span></span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>kasus <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">format =</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"Luring"</span>, n_lur), <span class="fu">rep</span>(<span class="st">"Daring"</span>, n_dar)),  <span class="co"># format pelatihan tiap peserta</span></span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">pre    =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">rnorm</span>(n_lur, <span class="dv">58</span>, <span class="dv">10</span>), <span class="fu">rnorm</span>(n_dar, <span class="dv">57</span>, <span class="dv">11</span>)))  <span class="co"># skor pre-test (sebelum pelatihan)</span></span>
+<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a>kasus<span class="sc">$</span>post <span class="ot">&lt;-</span> <span class="fu">round</span>(kasus<span class="sc">$</span>pre <span class="sc">+</span> <span class="fu">ifelse</span>(kasus<span class="sc">$</span>format <span class="sc">==</span> <span class="st">"Luring"</span>,  <span class="co"># post-test = pre-test + kenaikan (rata-rata kenaikan luring 14, daring 10)</span></span>
+<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a>                                       <span class="fu">rnorm</span>(n_lur, <span class="dv">14</span>, <span class="dv">5</span>), <span class="fu">rnorm</span>(n_dar, <span class="dv">10</span>, <span class="dv">6</span>)))</span>
+<span id="cb52-10"><a href="#cb52-10" aria-hidden="true" tabindex="-1"></a>kasus<span class="sc">$</span>gain <span class="ot">&lt;-</span> kasus<span class="sc">$</span>post <span class="sc">-</span> kasus<span class="sc">$</span>pre  <span class="co"># gain = kenaikan skor (post - pre)</span></span>
+<span id="cb52-11"><a href="#cb52-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-12"><a href="#cb52-12" aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(<span class="fu">cbind</span>(pre, post, gain) <span class="sc">~</span> format, <span class="at">data =</span> kasus, <span class="at">FUN =</span> <span class="cf">function</span>(v) <span class="fu">round</span>(<span class="fu">mean</span>(v), <span class="dv">2</span>))  <span class="co"># mean pre, post, dan gain per format</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  format   pre  post gain
 1 Daring 59.29 68.79  9.5
 2 Luring 54.05 67.05 13.0</code></pre>
 </div>
 </div>
+<blockquote class="blockquote">
+<p><strong>Definisi.</strong> <em>Gain</em> (<em>gain score</em>) adalah kenaikan skor, yaitu post-test dikurangi pre-test. Dipakai agar perbandingan antarkelompok tidak terpengaruh perbedaan skor awal peserta.</p>
+</blockquote>
+<p><strong>Cara membaca:</strong> tabel menunjukkan rata-rata pre-test, post-test, dan gain untuk tiap format.</p>
 <section id="pertanyaan-1-apakah-rata-rata-post-test-seluruh-peserta-mencapai-standar-kompetensi-70" class="level3" data-number="8.8.1">
 <h3 data-number="8.8.1" class="anchored" data-anchor-id="pertanyaan-1-apakah-rata-rata-post-test-seluruh-peserta-mencapai-standar-kompetensi-70"><span class="header-section-number">8.8.1</span> Pertanyaan 1: Apakah Rata-rata Post-test Seluruh Peserta Mencapai Standar Kompetensi 70?</h3>
 <p>Uji t satu sampel; <span class="math inline">\(H_0: \mu \leq 70\)</span> vs <span class="math inline">\(H_1: \mu &gt; 70\)</span>.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>q1 <span class="ot">&lt;-</span> <span class="fu">t.test</span>(kasus<span class="sc">$</span>post, <span class="at">mu =</span> <span class="dv">70</span>, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span>
-<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>q1</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Uji t satu sampel: H0 mean post-test &lt;= 70 vs H1 mean &gt; 70</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>q1 <span class="ot">&lt;-</span> <span class="fu">t.test</span>(kasus<span class="sc">$</span>post, <span class="at">mu =</span> <span class="dv">70</span>, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>q1</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     One Sample t-test
@@ -1124,20 +1233,23 @@ mean of x
 </div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">t.test</span>(kasus<span class="sc">$</span>post)<span class="sc">$</span>conf.int, <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Selang kepercayaan 95% dua sisi untuk rata-rata post-test</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">t.test</span>(kasus<span class="sc">$</span>post)<span class="sc">$</span>conf.int, <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 64.9 71.1
 attr(,"conf.level")
 [1] 0.95</code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> rata-rata post-test hanya 68 (di bawah 70), sehingga <span class="math inline">\(t = -1.30\)</span> bernilai negatif. Dengan <span class="math inline">\(p = 0.90\)</span>, <span class="math inline">\(H_0\)</span> <strong>tidak</strong> ditolak. Selang kepercayaan 95% (64.9 sampai 71.1) memuat 70, jadi standar 70 masih mungkin tercapai.</p>
 </section>
 <section id="pertanyaan-2-apakah-pelatihan-meningkatkan-skor" class="level3" data-number="8.8.2">
 <h3 data-number="8.8.2" class="anchored" data-anchor-id="pertanyaan-2-apakah-pelatihan-meningkatkan-skor"><span class="header-section-number">8.8.2</span> Pertanyaan 2: Apakah Pelatihan Meningkatkan Skor?</h3>
 <p>Uji t berpasangan pada seluruh peserta; <span class="math inline">\(H_0: \mu_d \leq 0\)</span> vs <span class="math inline">\(H_1: \mu_d &gt; 0\)</span>.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>q2 <span class="ot">&lt;-</span> <span class="fu">t.test</span>(kasus<span class="sc">$</span>post, kasus<span class="sc">$</span>pre, <span class="at">paired =</span> <span class="cn">TRUE</span>, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span>
-<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>q2</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Uji t berpasangan: post vs pre pada seluruh peserta (H1: kenaikan &gt; 0)</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>q2 <span class="ot">&lt;-</span> <span class="fu">t.test</span>(kasus<span class="sc">$</span>post, kasus<span class="sc">$</span>pre, <span class="at">paired =</span> <span class="cn">TRUE</span>, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>q2</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Paired t-test
@@ -1153,23 +1265,26 @@ mean difference
 </div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">t.test</span>(kasus<span class="sc">$</span>gain)<span class="sc">$</span>conf.int, <span class="dv">2</span>)   <span class="co"># CI dua sisi untuk rata-rata kenaikan</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Selang kepercayaan untuk rata-rata kenaikan skor (gain)</span></span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">t.test</span>(kasus<span class="sc">$</span>gain)<span class="sc">$</span>conf.int, <span class="dv">2</span>)   <span class="co"># CI dua sisi untuk rata-rata kenaikan</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  9.38 12.80
 attr(,"conf.level")
 [1] 0.95</code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> rata-rata kenaikan 11.09 poin dengan <span class="math inline">\(t = 13.09\)</span> dan <span class="math inline">\(p &lt; 2.2 \times 10^{-16}\)</span>, sehingga <span class="math inline">\(H_0\)</span> ditolak. Selang kepercayaan dua sisi (9.38 sampai 12.80) tidak memuat 0, jadi kenaikan skor itu nyata.</p>
 </section>
 <section id="pertanyaan-3-apakah-kenaikan-skor-berbeda-antara-format-luring-dan-daring" class="level3" data-number="8.8.3">
 <h3 data-number="8.8.3" class="anchored" data-anchor-id="pertanyaan-3-apakah-kenaikan-skor-berbeda-antara-format-luring-dan-daring"><span class="header-section-number">8.8.3</span> Pertanyaan 3: Apakah Kenaikan Skor Berbeda antara Format Luring dan Daring?</h3>
 <p>Uji t independen pada <strong>gain</strong> (kenaikan skor) kedua kelompok; <span class="math inline">\(H_0: \mu_{\text{luring}} = \mu_{\text{daring}}\)</span> vs <span class="math inline">\(H_1: \mu_{\text{luring}} \neq \mu_{\text{daring}}\)</span>.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>gain_lur <span class="ot">&lt;-</span> kasus<span class="sc">$</span>gain[kasus<span class="sc">$</span>format <span class="sc">==</span> <span class="st">"Luring"</span>]</span>
-<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>gain_dar <span class="ot">&lt;-</span> kasus<span class="sc">$</span>gain[kasus<span class="sc">$</span>format <span class="sc">==</span> <span class="st">"Daring"</span>]</span>
-<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(<span class="fu">list</span>(<span class="at">Luring =</span> gain_lur, <span class="at">Daring =</span> gain_dar), <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#a1d99b"</span>, <span class="st">"#9ecae1"</span>),</span>
-<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Kenaikan skor (post - pre)"</span>, <span class="at">main =</span> <span class="st">"Kenaikan Skor menurut Format Pelatihan"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Memisahkan gain tiap format, lalu membandingkannya dengan boxplot</span></span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>gain_lur <span class="ot">&lt;-</span> kasus<span class="sc">$</span>gain[kasus<span class="sc">$</span>format <span class="sc">==</span> <span class="st">"Luring"</span>]  <span class="co"># gain peserta luring</span></span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a>gain_dar <span class="ot">&lt;-</span> kasus<span class="sc">$</span>gain[kasus<span class="sc">$</span>format <span class="sc">==</span> <span class="st">"Daring"</span>]  <span class="co"># gain peserta daring</span></span>
+<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(<span class="fu">list</span>(<span class="at">Luring =</span> gain_lur, <span class="at">Daring =</span> gain_dar), <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#a1d99b"</span>, <span class="st">"#9ecae1"</span>),  <span class="co"># boxplot gain luring vs daring</span></span>
+<span id="cb62-6"><a href="#cb62-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Kenaikan skor (post - pre)"</span>, <span class="at">main =</span> <span class="st">"Kenaikan Skor menurut Format Pelatihan"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -1179,8 +1294,9 @@ attr(,"conf.level")
 </div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>q3 <span class="ot">&lt;-</span> <span class="fu">t.test</span>(gain_lur, gain_dar)</span>
-<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>q3</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Uji t independen (Welch) pada gain: luring vs daring, dua arah</span></span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>q3 <span class="ot">&lt;-</span> <span class="fu">t.test</span>(gain_lur, gain_dar)</span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>q3</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Welch Two Sample t-test
@@ -1196,11 +1312,13 @@ mean of x mean of y
 </div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cohen_d</span>(gain_lur, gain_dar), <span class="dv">3</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Besar efek (Cohen's d) selisih gain luring vs daring</span></span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cohen_d</span>(gain_lur, gain_dar), <span class="dv">3</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.648</code></pre>
 </div>
 </div>
+<p><strong>Cara membaca:</strong> rata-rata gain luring 13.0 poin dan daring 9.5 poin. Dengan <span class="math inline">\(t = 2.25\)</span>, <span class="math inline">\(df = 37.2\)</span>, dan <span class="math inline">\(p = 0.031\)</span>, <span class="math inline">\(H_0\)</span> ditolak. Selang kepercayaan selisih (0.35 sampai 6.65) tidak memuat 0, dan <span class="math inline">\(d = 0.648\)</span> tergolong sedang.</p>
 </section>
 <section id="pertanyaan-diskusi-dan-jawaban" class="level3" data-number="8.8.4">
 <h3 data-number="8.8.4" class="anchored" data-anchor-id="pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">8.8.4</span> Pertanyaan Diskusi dan Jawaban</h3>
@@ -1221,14 +1339,17 @@ mean of x mean of y
 </section>
 <section id="latihan-mandiri" class="level2" data-number="8.9">
 <h2 data-number="8.9" class="anchored" data-anchor-id="latihan-mandiri"><span class="header-section-number">8.9</span> Latihan Mandiri</h2>
+<p>Bagian ini melatih pemilihan uji dan pembacaan hasil pada dataset bawaan R: uji t berpasangan (<code>sleep</code>), uji t independen dan satu sampel (<code>ToothGrowth</code>), lalu soal konsep.</p>
 <section id="latihan-utama-a-dataset-sleep-uji-t-berpasangan" class="level3" data-number="8.9.1">
 <h3 data-number="8.9.1" class="anchored" data-anchor-id="latihan-utama-a-dataset-sleep-uji-t-berpasangan"><span class="header-section-number">8.9.1</span> Latihan Utama A: Dataset <code>sleep</code> (Uji t Berpasangan)</h3>
 <p>Dataset bawaan <code>sleep</code> mencatat tambahan jam tidur (<code>extra</code>) 10 pasien setelah diberi dua obat berbeda (<code>group</code> 1 dan 2). Setiap pasien menerima <strong>kedua</strong> obat (<code>ID</code> sama).</p>
+<p><strong>Kasus:</strong> apakah obat 2 menambah jam tidur lebih banyak daripada obat 1? Karena tiap pasien menerima kedua obat, datanya berpasangan.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>sleep_wide <span class="ot">&lt;-</span> <span class="fu">reshape</span>(sleep, <span class="at">idvar =</span> <span class="st">"ID"</span>, <span class="at">timevar =</span> <span class="st">"group"</span>, <span class="at">direction =</span> <span class="st">"wide"</span>)</span>
-<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(sleep_wide) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"ID"</span>, <span class="st">"obat1"</span>, <span class="st">"obat2"</span>)</span>
-<span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a>sleep_wide<span class="sc">$</span>selisih <span class="ot">&lt;-</span> sleep_wide<span class="sc">$</span>obat2 <span class="sc">-</span> sleep_wide<span class="sc">$</span>obat1</span>
-<span id="cb67-4"><a href="#cb67-4" aria-hidden="true" tabindex="-1"></a>sleep_wide</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mengubah data sleep ke format lebar: satu baris per pasien dengan kolom obat1 dan obat2</span></span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a>sleep_wide <span class="ot">&lt;-</span> <span class="fu">reshape</span>(sleep, <span class="at">idvar =</span> <span class="st">"ID"</span>, <span class="at">timevar =</span> <span class="st">"group"</span>, <span class="at">direction =</span> <span class="st">"wide"</span>)  <span class="co"># reshape(): satu pasien (ID) menjadi satu baris</span></span>
+<span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(sleep_wide) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"ID"</span>, <span class="st">"obat1"</span>, <span class="st">"obat2"</span>)  <span class="co"># memberi nama kolom yang jelas</span></span>
+<span id="cb67-4"><a href="#cb67-4" aria-hidden="true" tabindex="-1"></a>sleep_wide<span class="sc">$</span>selisih <span class="ot">&lt;-</span> sleep_wide<span class="sc">$</span>obat2 <span class="sc">-</span> sleep_wide<span class="sc">$</span>obat1  <span class="co"># selisih tambahan jam tidur: obat 2 - obat 1</span></span>
+<span id="cb67-5"><a href="#cb67-5" aria-hidden="true" tabindex="-1"></a>sleep_wide  <span class="co"># tampilkan tabel</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   ID obat1 obat2 selisih
 1   1   0.7   1.9     1.2
@@ -1245,12 +1366,15 @@ mean of x mean of y
 </div>
 <section id="tugas-1-tentukan-desain-dan-uji-yang-tepat" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-1-tentukan-desain-dan-uji-yang-tepat">Tugas 1: Tentukan desain dan uji yang tepat</h4>
+<p><strong>Tujuan:</strong> menentukan uji dari desain data sebelum menghitung apa pun.</p>
 <p><strong>Jawaban:</strong> desain <strong>berpasangan</strong> (setiap pasien menerima kedua obat), sehingga yang tepat adalah uji t berpasangan pada selisih obat 2 – obat 1.</p>
 </section>
 <section id="tugas-2-lakukan-uji-berpasangan-dua-arah-dan-uji-independen-keliru-lalu-bandingkan" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-2-lakukan-uji-berpasangan-dua-arah-dan-uji-independen-keliru-lalu-bandingkan">Tugas 2: Lakukan uji berpasangan dua arah dan uji independen (keliru), lalu bandingkan</h4>
+<p><strong>Tujuan:</strong> melihat dampak mengabaikan pasangan: uji yang keliru bisa menyembunyikan efek yang nyata.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(sleep_wide<span class="sc">$</span>obat2, sleep_wide<span class="sc">$</span>obat1, <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Uji berpasangan (benar) vs uji independen (keliru) pada data yang sama</span></span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(sleep_wide<span class="sc">$</span>obat2, sleep_wide<span class="sc">$</span>obat1, <span class="at">paired =</span> <span class="cn">TRUE</span>)  <span class="co"># uji berpasangan, dua arah</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Paired t-test
@@ -1264,7 +1388,7 @@ sample estimates:
 mean difference 
            1.58 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(sleep_wide<span class="sc">$</span>obat2, sleep_wide<span class="sc">$</span>obat1)<span class="sc">$</span>p.value</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(sleep_wide<span class="sc">$</span>obat2, sleep_wide<span class="sc">$</span>obat1)<span class="sc">$</span>p.value  <span class="co"># p-value bila pasangan diabaikan</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.07939414</code></pre>
 </div>
@@ -1273,9 +1397,11 @@ mean difference
 </section>
 <section id="tugas-3-periksa-asumsi-normalitas-selisih" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-3-periksa-asumsi-normalitas-selisih">Tugas 3: Periksa asumsi normalitas selisih</h4>
+<p><strong>Tujuan:</strong> memeriksa normalitas selisih, syarat uji t berpasangan yang terutama penting pada sampel kecil.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(sleep_wide<span class="sc">$</span>selisih, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>, <span class="at">main =</span> <span class="st">"QQ-plot selisih (obat2 - obat1)"</span>)</span>
-<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a><span class="fu">qqline</span>(sleep_wide<span class="sc">$</span>selisih, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="co"># QQ-plot selisih: apakah selisih kira-kira normal? (syarat uji t berpasangan)</span></span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(sleep_wide<span class="sc">$</span>selisih, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>, <span class="at">main =</span> <span class="st">"QQ-plot selisih (obat2 - obat1)"</span>)</span>
+<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a><span class="fu">qqline</span>(sleep_wide<span class="sc">$</span>selisih, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -1290,11 +1416,14 @@ mean difference
 <section id="latihan-utama-b-dataset-toothgrowth-uji-t-independen" class="level3" data-number="8.9.2">
 <h3 data-number="8.9.2" class="anchored" data-anchor-id="latihan-utama-b-dataset-toothgrowth-uji-t-independen"><span class="header-section-number">8.9.2</span> Latihan Utama B: Dataset <code>ToothGrowth</code> (Uji t Independen)</h3>
 <p><code>ToothGrowth</code> mencatat panjang odontoblas (<code>len</code>) 60 marmut yang diberi vitamin C melalui jus jeruk (<code>OJ</code>) atau asam askorbat (<code>VC</code>). Setiap marmut hanya menerima <strong>satu</strong> jenis suplemen.</p>
+<p><strong>Kasus:</strong> apakah jenis suplemen (jus jeruk atau asam askorbat) memengaruhi pertumbuhan gigi? Karena tiap marmut hanya menerima satu suplemen, kedua kelompok bersifat independen.</p>
 <section id="tugas-4-bandingkan-panjang-odontoblas-antara-oj-dan-vc-pada-dosis-05-mghari" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-4-bandingkan-panjang-odontoblas-antara-oj-dan-vc-pada-dosis-05-mghari">Tugas 4: Bandingkan panjang odontoblas antara OJ dan VC pada dosis 0,5 mg/hari</h4>
+<p><strong>Tujuan:</strong> menerapkan uji t independen (Welch) pada dua kelompok marmut yang berbeda.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>tg <span class="ot">&lt;-</span> <span class="fu">subset</span>(ToothGrowth, dose <span class="sc">==</span> <span class="fl">0.5</span>)</span>
-<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(tg<span class="sc">$</span>len, tg<span class="sc">$</span>supp, <span class="cf">function</span>(v) <span class="fu">round</span>(<span class="fu">c</span>(<span class="at">n =</span> <span class="fu">length</span>(v), <span class="at">Mean =</span> <span class="fu">mean</span>(v), <span class="at">SD =</span> <span class="fu">sd</span>(v)), <span class="dv">2</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mengambil data dosis 0,5 mg/hari, lalu meringkas panjang odontoblas per suplemen</span></span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a>tg <span class="ot">&lt;-</span> <span class="fu">subset</span>(ToothGrowth, dose <span class="sc">==</span> <span class="fl">0.5</span>)  <span class="co"># subset(): ambil baris dengan dosis 0,5</span></span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(tg<span class="sc">$</span>len, tg<span class="sc">$</span>supp, <span class="cf">function</span>(v) <span class="fu">round</span>(<span class="fu">c</span>(<span class="at">n =</span> <span class="fu">length</span>(v), <span class="at">Mean =</span> <span class="fu">mean</span>(v), <span class="at">SD =</span> <span class="fu">sd</span>(v)), <span class="dv">2</span>))  <span class="co"># tapply(): hitung n, mean, dan SD untuk tiap suplemen (OJ dan VC)</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>$OJ
     n  Mean    SD 
@@ -1306,8 +1435,9 @@ $VC
 </div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a>hasil_tg <span class="ot">&lt;-</span> <span class="fu">t.test</span>(len <span class="sc">~</span> supp, <span class="at">data =</span> tg)</span>
-<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a>hasil_tg</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Uji t Welch dengan formula len ~ supp: panjang dibandingkan antar suplemen</span></span>
+<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a>hasil_tg <span class="ot">&lt;-</span> <span class="fu">t.test</span>(len <span class="sc">~</span> supp, <span class="at">data =</span> tg)</span>
+<span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a>hasil_tg</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Welch Two Sample t-test
@@ -1323,7 +1453,8 @@ mean in group OJ mean in group VC
 </div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cohen_d</span>(tg<span class="sc">$</span>len[tg<span class="sc">$</span>supp <span class="sc">==</span> <span class="st">"OJ"</span>], tg<span class="sc">$</span>len[tg<span class="sc">$</span>supp <span class="sc">==</span> <span class="st">"VC"</span>]), <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Besar efek (Cohen's d) OJ vs VC</span></span>
+<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cohen_d</span>(tg<span class="sc">$</span>len[tg<span class="sc">$</span>supp <span class="sc">==</span> <span class="st">"OJ"</span>], tg<span class="sc">$</span>len[tg<span class="sc">$</span>supp <span class="sc">==</span> <span class="st">"VC"</span>]), <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1.42</code></pre>
 </div>
@@ -1331,14 +1462,17 @@ mean in group OJ mean in group VC
 </section>
 <section id="tugas-5-tuliskan-kesimpulan-lengkap" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-5-tuliskan-kesimpulan-lengkap">Tugas 5: Tuliskan kesimpulan lengkap</h4>
+<p><strong>Tujuan:</strong> melatih menulis kesimpulan lengkap: uji yang dipakai, statistik, p-value, selisih dengan CI, dan besar efek.</p>
 <p><strong>Jawaban:</strong> pada dosis 0,5 mg/hari, rata-rata panjang odontoblas kelompok OJ (13.23) lebih tinggi daripada VC (7.98), Welch $t(<span class="math inline">\(15\)</span>) =$ 3.17, <span class="math inline">\(p =\)</span> 0.0064, selisih CI 95%: 1.72–8.78. Besar efeknya <strong>sangat besar</strong> (<span class="math inline">\(d =\)</span> 1.42), meskipun tiap kelompok hanya berisi 10 marmut.</p>
 </section>
 <section id="tugas-6-tantangan-satu-sampel" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-6-tantangan-satu-sampel">Tugas 6 (Tantangan): Satu sampel</h4>
+<p><strong>Tujuan:</strong> menerapkan uji t satu sampel pada data nyata.</p>
 <p>Apakah rata-rata panjang odontoblas kelompok VC dosis 2 mg/hari berbeda dari 25?</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>vc2 <span class="ot">&lt;-</span> ToothGrowth<span class="sc">$</span>len[ToothGrowth<span class="sc">$</span>supp <span class="sc">==</span> <span class="st">"VC"</span> <span class="sc">&amp;</span> ToothGrowth<span class="sc">$</span>dose <span class="sc">==</span> <span class="dv">2</span>]</span>
-<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(vc2, <span class="at">mu =</span> <span class="dv">25</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Uji t satu sampel: apakah mean VC dosis 2 mg/hari berbeda dari 25?</span></span>
+<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a>vc2 <span class="ot">&lt;-</span> ToothGrowth<span class="sc">$</span>len[ToothGrowth<span class="sc">$</span>supp <span class="sc">==</span> <span class="st">"VC"</span> <span class="sc">&amp;</span> ToothGrowth<span class="sc">$</span>dose <span class="sc">==</span> <span class="dv">2</span>]  <span class="co"># data VC dosis 2 mg/hari</span></span>
+<span id="cb80-3"><a href="#cb80-3" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(vc2, <span class="at">mu =</span> <span class="dv">25</span>)  <span class="co"># mu = 25 adalah nilai yang diuji; dua arah (bawaan)</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     One Sample t-test
@@ -1371,12 +1505,15 @@ mean of x
 <p><strong>Soal B.</strong> Sampel 16 pengukuran memiliki <span class="math inline">\(\bar{x} = 103{,}2\)</span> dan <span class="math inline">\(s = 6{,}4\)</span>. Uji <span class="math inline">\(H_0: \mu = 100\)</span> vs <span class="math inline">\(H_1: \mu \neq 100\)</span> pada <span class="math inline">\(\alpha = 0{,}05\)</span> secara manual.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban:</span></span>
-<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> (<span class="fl">103.2</span> <span class="sc">-</span> <span class="dv">100</span>) <span class="sc">/</span> (<span class="fl">6.4</span> <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">16</span>))   <span class="co"># = 2.0</span></span>
-<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a><span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="dv">15</span>)                           <span class="co"># t kritis = 2.131</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Statistik t dari ringkasan sampel (n = 16, mean = 103,2, s = 6,4)</span></span>
+<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> (<span class="fl">103.2</span> <span class="sc">-</span> <span class="dv">100</span>) <span class="sc">/</span> (<span class="fl">6.4</span> <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">16</span>))   <span class="co"># = 2.0</span></span>
+<span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Nilai kritis t dua arah 5% dengan df = n - 1 = 15</span></span>
+<span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a><span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="dv">15</span>)                           <span class="co"># t kritis = 2.131</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2.13145</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(<span class="sc">-</span><span class="fu">abs</span>(t), <span class="dv">15</span>)                     <span class="co"># p = 0.064 -&gt; gagal menolak H0 pada 5%</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="co"># p-value dua arah</span></span>
+<span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(<span class="sc">-</span><span class="fu">abs</span>(t), <span class="dv">15</span>)                     <span class="co"># p = 0.064 -&gt; gagal menolak H0 pada 5%</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.06394501</code></pre>
 </div>
@@ -1385,13 +1522,17 @@ mean of x
 <p><strong>Soal C.</strong> Kelompok 1: <span class="math inline">\(n = 12\)</span>, <span class="math inline">\(\bar{x} = 45\)</span>, <span class="math inline">\(s = 5\)</span>. Kelompok 2: <span class="math inline">\(n = 15\)</span>, <span class="math inline">\(\bar{x} = 40\)</span>, <span class="math inline">\(s = 6\)</span>. Hitung statistik uji t pooled, df, dan Cohen’s d.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban:</span></span>
-<span id="cb88-2"><a href="#cb88-2" aria-hidden="true" tabindex="-1"></a>sp <span class="ot">&lt;-</span> <span class="fu">sqrt</span>((<span class="dv">11</span> <span class="sc">*</span> <span class="dv">5</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="dv">14</span> <span class="sc">*</span> <span class="dv">6</span><span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">25</span>)       <span class="co"># 5.58</span></span>
-<span id="cb88-3"><a href="#cb88-3" aria-hidden="true" tabindex="-1"></a>t  <span class="ot">&lt;-</span> (<span class="dv">45</span> <span class="sc">-</span> <span class="dv">40</span>) <span class="sc">/</span> (sp <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">12</span> <span class="sc">+</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">15</span>))   <span class="co"># 2.31 ; df = 25</span></span>
-<span id="cb88-4"><a href="#cb88-4" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(<span class="sc">-</span>t, <span class="dv">25</span>)                               <span class="co"># p = 0.029</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb88-2"><a href="#cb88-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Simpangan baku gabungan (pooled): rata-rata berbobot varians kedua kelompok</span></span>
+<span id="cb88-3"><a href="#cb88-3" aria-hidden="true" tabindex="-1"></a>sp <span class="ot">&lt;-</span> <span class="fu">sqrt</span>((<span class="dv">11</span> <span class="sc">*</span> <span class="dv">5</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="dv">14</span> <span class="sc">*</span> <span class="dv">6</span><span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">25</span>)       <span class="co"># 5.58</span></span>
+<span id="cb88-4"><a href="#cb88-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Statistik t pooled</span></span>
+<span id="cb88-5"><a href="#cb88-5" aria-hidden="true" tabindex="-1"></a>t  <span class="ot">&lt;-</span> (<span class="dv">45</span> <span class="sc">-</span> <span class="dv">40</span>) <span class="sc">/</span> (sp <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">12</span> <span class="sc">+</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">15</span>))   <span class="co"># 2.31 ; df = 25</span></span>
+<span id="cb88-6"><a href="#cb88-6" aria-hidden="true" tabindex="-1"></a><span class="co"># p-value dua arah dengan df = 12 + 15 - 2 = 25</span></span>
+<span id="cb88-7"><a href="#cb88-7" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(<span class="sc">-</span>t, <span class="dv">25</span>)                               <span class="co"># p = 0.029</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.02925423</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a>(<span class="dv">45</span> <span class="sc">-</span> <span class="dv">40</span>) <span class="sc">/</span> sp                               <span class="co"># d = 0.90 (besar)</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cohen's d</span></span>
+<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a>(<span class="dv">45</span> <span class="sc">-</span> <span class="dv">40</span>) <span class="sc">/</span> sp                               <span class="co"># d = 0.90 (besar)</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.895718</code></pre>
 </div>
@@ -1409,6 +1550,7 @@ mean of x
 </section>
 <section id="kesalahan-umum-dalam-uji-z-dan-uji-t" class="level2" data-number="8.10">
 <h2 data-number="8.10" class="anchored" data-anchor-id="kesalahan-umum-dalam-uji-z-dan-uji-t"><span class="header-section-number">8.10</span> Kesalahan Umum dalam Uji z dan Uji t</h2>
+<p>Berikut kesalahan yang sering terjadi saat memakai uji z dan uji t, beserta cara menghindarinya.</p>
 <ol type="1">
 <li><strong>Menganalisis data berpasangan sebagai independen</strong> – kehilangan kepekaan besar; efek nyata tampak tidak signifikan.</li>
 <li><strong>Menganalisis data independen sebagai berpasangan</strong> – hanya karena jumlah datanya sama, bukan karena ada hubungan alami antarpasangan.</li>
@@ -1426,6 +1568,7 @@ mean of x
 </section>
 <section id="cheat-sheet-fungsi-r-yang-digunakan" class="level2" data-number="8.11">
 <h2 data-number="8.11" class="anchored" data-anchor-id="cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">8.11</span> Cheat Sheet: Fungsi R yang Digunakan</h2>
+<p>Daftar fungsi R yang dipakai di bab ini beserta kegunaannya, sebagai contekan cepat.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1504,6 +1647,7 @@ mean of x
 </section>
 <section id="glosarium-istilah" class="level2" data-number="8.12">
 <h2 data-number="8.12" class="anchored" data-anchor-id="glosarium-istilah"><span class="header-section-number">8.12</span> Glosarium Istilah</h2>
+<p>Kumpulan istilah penting di bab ini beserta definisi singkatnya, untuk dibaca ulang bila ada istilah yang lupa.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1516,6 +1660,78 @@ mean of x
 </tr>
 </thead>
 <tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Hipotesis Nol (<span class="math inline">\(H_0\)</span>)</strong></td>
+<td style="text-align: left;">Pernyataan “tidak ada perbedaan” atau “tidak ada masalah” yang diuji; ditolak bila bukti cukup kuat</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Hipotesis Alternatif (<span class="math inline">\(H_1\)</span>)</strong></td>
+<td style="text-align: left;">Pernyataan yang ingin dibuktikan; berlawanan dengan <span class="math inline">\(H_0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Taraf Signifikansi (<span class="math inline">\(\alpha\)</span>)</strong></td>
+<td style="text-align: left;">Batas p-value untuk menolak <span class="math inline">\(H_0\)</span> (umumnya 0,05); juga peluang maksimum kesalahan Tipe I</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Statistik Uji</strong></td>
+<td style="text-align: left;">Angka (misalnya <span class="math inline">\(z\)</span> atau <span class="math inline">\(t\)</span>) yang meringkas seberapa jauh data menyimpang dari <span class="math inline">\(H_0\)</span> dalam satuan SE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>p-value</strong></td>
+<td style="text-align: left;">Peluang mendapat hasil seekstrem data kita bila <span class="math inline">\(H_0\)</span> benar; makin kecil, makin kuat bukti melawan <span class="math inline">\(H_0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Kesalahan Tipe I</strong></td>
+<td style="text-align: left;">Menolak <span class="math inline">\(H_0\)</span> padahal <span class="math inline">\(H_0\)</span> benar (<em>false positive</em>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Uji Satu Arah / Dua Arah</strong></td>
+<td style="text-align: left;">Uji satu arah menguji “lebih besar” atau “lebih kecil”; uji dua arah menguji “berbeda”</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Standard Error (SE)</strong></td>
+<td style="text-align: left;">Ukuran seberapa jauh mean sampel biasanya bergeser dari mean populasi; makin besar sampel, makin kecil SE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Selang Kepercayaan (CI)</strong></td>
+<td style="text-align: left;">Rentang nilai yang masuk akal untuk parameter populasi, misalnya mean atau selisih mean</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Distribusi Normal Baku</strong></td>
+<td style="text-align: left;">Distribusi lonceng simetris dengan mean 0 dan SD 1; dasar uji z</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Distribusi t</strong></td>
+<td style="text-align: left;">Mirip normal baku tetapi ekornya lebih tebal; dipakai bila <span class="math inline">\(\sigma\)</span> ditaksir dari sampel; bentuknya bergantung pada df</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Derajat Bebas (df)</strong></td>
+<td style="text-align: left;">Parameter distribusi t; bergantung pada ukuran sampel dan jenis uji</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Teorema Limit Pusat (CLT)</strong></td>
+<td style="text-align: left;">Mean dari sampel yang cukup besar mendekati distribusi normal, apa pun bentuk distribusi datanya</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Normalitas</strong></td>
+<td style="text-align: left;">Anggapan bahwa data (atau selisih) kira-kira berdistribusi normal</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>QQ-Plot</strong></td>
+<td style="text-align: left;">Grafik kuantil data vs kuantil normal untuk memeriksa normalitas</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Outlier</strong></td>
+<td style="text-align: left;">Nilai yang sangat jauh dari mayoritas data</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Robust</strong></td>
+<td style="text-align: left;">Tetap valid meskipun asumsi sedikit dilanggar</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Kesamaan Varians</strong></td>
+<td style="text-align: left;">Anggapan bahwa varians kedua kelompok sama; hanya dibutuhkan oleh uji pooled</td>
+</tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Uji z Satu Sampel</strong></td>
 <td style="text-align: left;">Membandingkan satu mean dengan nilai acuan bila <span class="math inline">\(\sigma\)</span> diketahui</td>
@@ -1553,28 +1769,36 @@ mean of x
 <td style="text-align: left;">Perbedaan nilai dalam satu pasangan</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>Derajat Bebas (df)</strong></td>
-<td style="text-align: left;">Parameter distribusi t; bergantung pada ukuran sampel dan jenis uji</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;"><strong>Simpangan Baku Gabungan (<span class="math inline">\(s_p\)</span>)</strong></td>
 <td style="text-align: left;">Taksiran SD bersama dua kelompok</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><strong>Cohen’s d</strong></td>
 <td style="text-align: left;">Besar efek: selisih mean dibagi SD gabungan</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>QQ-Plot</strong></td>
-<td style="text-align: left;">Grafik kuantil data vs kuantil normal untuk memeriksa normalitas</td>
-</tr>
 <tr class="even">
-<td style="text-align: left;"><strong>Robust</strong></td>
-<td style="text-align: left;">Tetap valid meskipun asumsi sedikit dilanggar</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;"><strong>Gain Score</strong></td>
 <td style="text-align: left;">Kenaikan skor: post-test dikurangi pre-test</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Simulasi</strong></td>
+<td style="text-align: left;">Membuat data acak berulang kali dengan aturan yang diketahui untuk melihat seberapa sering suatu uji memberi keputusan tertentu</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Uji A/B</strong></td>
+<td style="text-align: left;">Eksperimen yang membandingkan dua versi dengan pengguna yang diacak ke salah satu versi</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Pengacakan</strong></td>
+<td style="text-align: left;">Membagi unit ke kelompok secara acak agar kelompok sebanding</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Confounding</strong></td>
+<td style="text-align: left;">Faktor lain yang ikut memengaruhi hasil sehingga efek yang diteliti tercampur</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Kelompok Kontrol</strong></td>
+<td style="text-align: left;">Kelompok pembanding yang tidak menerima perlakuan</td>
 </tr>
 </tbody>
 </table>
@@ -1645,6 +1869,212 @@ Dokumentasi resmi R: <code>?t.test</code>, <code>?qt</code>, <code>?qqnorm</code
 </section>
 
 </main> <!-- /main -->
+<!-- ====== Tampilan v2: kartu mata kuliah di sidebar + kepala bab (penulis, profil, banner) ====== -->
+
+<script>
+
+(function () {
+
+  /* ---------- UBAH DATA DI SINI SAJA ---------- */
+
+  var DATA = {
+
+    nama: "Jesen",
+
+    prodi: "Sains Data",
+
+    kampus: "Institut Teknologi Sains Bandung",
+
+    bio: "Mahasiswa S1 Program Studi Sains Data di Institut Teknologi Sains Bandung (ITSB) yang sedang aktif mempelajari statistika, R, Python, analisis data, dan machine learning.",
+
+    mataKuliah: "Introduction to Statistics",
+
+    kode: "SDT-11012",
+
+    foto: "images/author/Jesen.png",
+
+    logo: "images/logo-itsb.png",          /* taruh file logo di sini; kalau belum ada, otomatis disembunyikan */
+
+    linkedin: "https://www.linkedin.com/in/jesenn",
+
+    email: "jesentriago08@gmail.com",
+
+    rpubs: "",                              /* isi link RPubs kalau ada, kosong = tombol disembunyikan */
+
+    github: "https://github.com/sennie17"
+
+  };
+
+  /* -------------------------------------------- */
+
+
+
+  var metaOffset = document.querySelector('meta[name="quarto:offset"]');
+
+  var root = metaOffset ? metaOffset.getAttribute("content") : "./";
+
+
+
+  var ikon = {
+
+    linkedin: '<span class="ik-teks">in</span>',
+
+    email: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+
+    rpubs: '<span class="ik-teks">R</span>',
+
+    github: '<i class="bi bi-github" aria-hidden="true"></i>'
+
+  };
+
+  var label = { linkedin: "LinkedIn", email: "Email", rpubs: "RPubs", github: "GitHub" };
+
+
+
+  function href(k) { return k === "email" ? "mailto:" + DATA.email : DATA[k]; }
+
+  function daftarLink() { return ["linkedin", "email", "rpubs", "github"].filter(function (k) { return DATA[k]; }); }
+
+
+
+  function el(tag, cls, html) {
+
+    var e = document.createElement(tag);
+
+    if (cls) e.className = cls;
+
+    if (html != null) e.innerHTML = html;
+
+    return e;
+
+  }
+
+
+
+  /* ---------- Sidebar: logo + kartu mata kuliah ---------- */
+
+  var header = document.querySelector("#quarto-sidebar .sidebar-header");
+
+  var judul = document.querySelector("#quarto-sidebar .sidebar-title > a");
+
+  if (header && judul) {
+
+    var logo = el("img", "sb-logo");
+
+    logo.alt = "Logo " + DATA.kampus;
+
+    logo.src = root + DATA.logo;
+
+    logo.onerror = function () { logo.remove(); };
+
+    header.insertBefore(logo, header.firstChild);
+
+
+
+    /* tombol PDF bawaan Quarto dipindah ke kartu ini */
+
+    var pdf = document.querySelector('#quarto-sidebar .sidebar-tools-main a[href$=".pdf"]');
+
+
+
+    var kartu = el("div", "sb-matkul");
+
+    kartu.innerHTML =
+
+      '<div class="sb-matkul-label">MATA KULIAH</div>' +
+
+      '<div class="sb-matkul-nama">' + DATA.mataKuliah + "</div>" +
+
+      '<div class="sb-matkul-kode">' + DATA.kode + "</div>" +
+
+      '<div class="sb-sosial">' +
+
+      daftarLink().map(function (k) {
+
+        return '<a href="' + href(k) + '" aria-label="' + label[k] + '" title="' + label[k] + '" target="_blank" rel="noopener">' + ikon[k] + "</a>";
+
+      }).join("") +
+
+      (pdf ? '<a href="' + pdf.getAttribute("href") + '" aria-label="Download PDF" title="Download PDF" target="_blank" rel="noopener"><i class="bi bi-file-pdf" aria-hidden="true"></i></a>' : "") +
+
+      "</div>";
+
+    judul.insertAdjacentElement("afterend", kartu);
+
+  }
+
+
+
+  /* ---------- Halaman bab: subjudul, info, profil, banner ---------- */
+
+  var h1 = document.querySelector("#title-block-header h1.title");
+
+  var judulBab = h1 && h1.querySelector(".chapter-title");
+
+  if (!judulBab) return;                      /* bukan halaman bab (mis. Kata Pengantar) */
+
+
+
+  var teks = judulBab.textContent.trim();     /* "Bab 9: Sampling Distribution dan Estimasi" */
+
+  var m = teks.match(/^Bab\s+(\d+)\s*:\s*(.+)$/i);
+
+  var noBab = m ? m[1] : "";
+
+  var topik = m ? m[2] : teks;
+
+
+
+  var bulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+  var t = new Date(document.lastModified);
+
+  var tanggal = t.getDate() + " " + bulan[t.getMonth()] + " " + t.getFullYear();
+
+
+
+  var blok = el("div", "kepala-bab");
+
+
+
+  /* judul banner: bagian setelah " dan " diberi warna emas */
+
+  var bagian = topik.split(/\s+dan\s+/i);
+
+  var judulBanner = bagian.length > 1
+
+    ? bagian[0] + ' <span>&amp; ' + bagian.slice(1).join(" dan ") + "</span>"
+
+    : topik.replace(/(\S+)$/, "<span>$1</span>");
+
+
+
+  blok.appendChild(el("section", "kb-banner",
+
+    '<svg viewBox="0 0 360 180" aria-hidden="true">' +
+
+    '<g fill="#2F5C99"><rect x="30" y="150" width="28" height="30"/><rect x="62" y="120" width="28" height="60"/><rect x="94" y="72" width="28" height="108"/><rect x="126" y="30" width="28" height="150"/><rect x="158" y="14" width="28" height="166"/><rect x="190" y="34" width="28" height="146"/><rect x="222" y="80" width="28" height="100"/><rect x="254" y="126" width="28" height="54"/><rect x="286" y="154" width="28" height="26"/></g>' +
+
+    '<path d="M10 178 C 100 176, 130 10, 172 8 S 260 176, 350 178" fill="none" stroke="#F2B84B" stroke-width="3"/></svg>' +
+
+    '<div class="kb-banner-isi">' +
+
+    '<div class="kb-banner-label"><i></i>' + (noBab ? "PRAKTIKUM " + noBab : "PRAKTIKUM") + "</div>" +
+
+    '<div class="kb-banner-judul">' + judulBanner + "</div>" +
+
+    '<div class="kb-banner-sub">' + DATA.mataKuliah + " · " + DATA.kode + "</div>" +
+
+    "</div>"));
+
+
+
+  document.getElementById("title-block-header").appendChild(blok);
+
+})();
+
+</script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

@@ -346,24 +346,21 @@ table thead tr th,
 table > thead > tr > th {
   text-align: center !important;
 }
-
-/* Kotak Definisi: latar krem + garis oranye di kiri (sama seperti bab lain) */
-blockquote {
-  background: #fff5dc;
-  border-left: 5px solid #f0b429;
-  border-radius: 8px;
+.definisi {
+  background: #FFF6E0;
+  border-left: 5px solid #F4B942;
+  border-radius: 0 8px 8px 0;
   padding: 14px 20px;
-  margin: 1em 0;
-  color: #5b6472;
-  text-align: justify;
+  margin: 18px 0;
 }
-blockquote p { margin: 0; }
+.definisi p { margin: 0; }
+.definisi, .definisi * { color: #000000 !important; }
 </style>
 <section id="masalah-uji-berganda" class="level2" data-number="9.1">
 <h2 data-number="9.1" class="anchored" data-anchor-id="masalah-uji-berganda"><span class="header-section-number">9.1</span> Masalah Uji Berganda</h2>
-<blockquote class="blockquote">
+<div class="definisi">
 <p><strong>Definisi.</strong> <em>Uji berganda</em> (<em>multiple testing</em>) adalah menjalankan banyak uji hipotesis sekaligus pada data yang sama. Setiap uji punya peluang kecil salah menolak <span class="math inline">\(H_0\)</span> yang benar (kesalahan Tipe I, sebesar <span class="math inline">\(\alpha = 0{,}05\)</span>). Peluang kecil itu <strong>menumpuk</strong> bila ujinya banyak, seperti melempar dadu berulang kali: makin sering dilempar, makin besar peluang sesekali muncul angka 6 hanya karena kebetulan.</p>
-</blockquote>
+</div>
 <p><strong>Kasus:</strong> membandingkan 6 jenis pakan ayam satu per satu membutuhkan 15 uji t, sehingga peluang menemukan “perbedaan” palsu naik jauh di atas 5%. Karena itu dibutuhkan <strong>satu uji tunggal</strong> untuk semua kelompok sekaligus, yaitu ANOVA.</p>
 <p>Jika kita membandingkan <span class="math inline">\(k\)</span> kelompok dengan uji t berpasangan-pasangan, banyaknya uji adalah <span class="math inline">\(\binom{k}{2}\)</span>, dan peluang setidaknya satu <em>false positive</em> (jika semua mean sebenarnya sama) mendekati <span class="math inline">\(1 - (1-\alpha)^{\binom{k}{2}}\)</span>.</p>
 <div class="cell" data-layout-align="center">
@@ -407,14 +404,14 @@ blockquote p { margin: 0; }
 </section>
 <section id="uji-f-membandingkan-dua-varians" class="level2" data-number="9.2">
 <h2 data-number="9.2" class="anchored" data-anchor-id="uji-f-membandingkan-dua-varians"><span class="header-section-number">9.2</span> Uji F: Membandingkan Dua Varians</h2>
-<blockquote class="blockquote">
+<div class="definisi">
 <p><strong>Definisi.</strong> <em>Uji F</em> adalah uji hipotesis yang statistik ujinya mengikuti distribusi F. Pemakaian paling sederhana adalah membandingkan <strong>dua varians</strong>. Varians mengukur seberapa menyebar data: varians kecil berarti data rapat (konsisten), varians besar berarti data menyebar. Statistik F juga menjadi dasar ANOVA di bagian berikutnya.</p>
-</blockquote>
+</div>
 <section id="distribusi-f" class="level3" data-number="9.2.1">
 <h3 data-number="9.2.1" class="anchored" data-anchor-id="distribusi-f"><span class="header-section-number">9.2.1</span> Distribusi F</h3>
-<blockquote class="blockquote">
+<div class="definisi">
 <p><strong>Definisi.</strong> <em>Distribusi F</em> adalah distribusi peluang untuk <strong>rasio (hasil bagi) dua varians</strong>. Varians tidak pernah negatif, sehingga nilai F juga tidak pernah negatif. Bentuknya ditentukan oleh dua derajat bebas: <span class="math inline">\(df_1\)</span> (dari varians pembilang) dan <span class="math inline">\(df_2\)</span> (dari varians penyebut). Jika kedua varians sama, rasionya sekitar 1; rasio yang jauh lebih besar dari 1 menjadi bukti bahwa variansnya berbeda.</p>
-</blockquote>
+</div>
 <p>Jika dua sampel independen berasal dari populasi normal dengan varians sama, maka rasio varians sampelnya mengikuti <strong>distribusi F</strong> dengan dua derajat bebas:</p>
 <p><span class="math display">\[F = \frac{s_1^2}{s_2^2} \sim F(df_1 = n_1 - 1,\; df_2 = n_2 - 1)\]</span></p>
 <p>Sifat distribusi F: nilainya selalu <strong>positif</strong>, <strong>menjulur kanan</strong>, dan berpusat di sekitar 1 (rasio varians yang sama).</p>
@@ -491,9 +488,9 @@ ratio of variances
 </section>
 <section id="logika-one-way-anova" class="level2" data-number="9.3">
 <h2 data-number="9.3" class="anchored" data-anchor-id="logika-one-way-anova"><span class="header-section-number">9.3</span> Logika One-Way ANOVA</h2>
-<blockquote class="blockquote">
+<div class="definisi">
 <p><strong>Definisi.</strong> <em>ANOVA</em> (<em>Analysis of Variance</em>) adalah uji untuk membandingkan mean <strong>tiga kelompok atau lebih</strong> sekaligus. Walaupun yang diuji adalah mean, caranya dengan membandingkan <strong>varians</strong>: apakah mean antarkelompok berbeda jauh dibandingkan sebaran data di dalam tiap kelompok? <em>One-Way</em> berarti hanya ada <strong>satu faktor</strong> (satu variabel pengelompok), misalnya metode belajar atau jenis pakan.</p>
-</blockquote>
+</div>
 <section id="hipotesis" class="level3" data-number="9.3.1">
 <h3 data-number="9.3.1" class="anchored" data-anchor-id="hipotesis"><span class="header-section-number">9.3.1</span> Hipotesis</h3>
 <p>Untuk <span class="math inline">\(k\)</span> kelompok (satu faktor dengan <span class="math inline">\(k\)</span> taraf):</p>
@@ -503,9 +500,9 @@ ratio of variances
 </section>
 <section id="antarkelompok-vs-dalam-kelompok" class="level3" data-number="9.3.2">
 <h3 data-number="9.3.2" class="anchored" data-anchor-id="antarkelompok-vs-dalam-kelompok"><span class="header-section-number">9.3.2</span> Antarkelompok vs Dalam Kelompok</h3>
-<blockquote class="blockquote">
-<p><strong>Definisi.</strong> <em>Variasi antarkelompok</em> adalah seberapa jauh mean tiap kelompok dari mean keseluruhan; ini dianggap <strong>sinyal</strong>. <em>Variasi dalam kelompok</em> adalah seberapa menyebar data di dalam kelompok yang sama; ini dianggap <strong>derau</strong>. Analogi: mendengar teman bicara (sinyal) di ruangan ramai (derau). Jika suara teman lebih keras daripada keramaian, ia terdengar jelas (<span class="math inline">\(F\)</span> besar); jika keramaian lebih keras, suaranya tenggelam (<span class="math inline">\(F\)</span> kecil).</p>
-</blockquote>
+<div class="definisi">
+<p><strong>Definisi.</strong> <strong>Variasi antarkelompok</strong> adalah seberapa jauh mean tiap kelompok dari mean keseluruhan; ini dianggap <strong>sinyal</strong>. <strong>Variasi dalam kelompok</strong> adalah seberapa menyebar data di dalam kelompok yang sama; ini dianggap <strong>derau</strong>. Analogi: mendengar teman bicara (sinyal) di ruangan ramai (derau). Jika suara teman lebih keras daripada keramaian, ia terdengar jelas (<span class="math inline">\(F\)</span> besar); jika keramaian lebih keras, suaranya tenggelam (<span class="math inline">\(F\)</span> kecil).</p>
+</div>
 <p>Perhatikan dua skenario dengan mean kelompok yang <strong>sama persis</strong>:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Membuat dua skenario data: mean kelompok sama (60, 65, 70), tetapi sebaran dalam kelompok berbeda</span></span>
@@ -562,9 +559,9 @@ Pr(&gt;F)  0          0.0152    </code></pre>
 </section>
 <section id="dekomposisi-variasi" class="level2" data-number="9.4">
 <h2 data-number="9.4" class="anchored" data-anchor-id="dekomposisi-variasi"><span class="header-section-number">9.4</span> Dekomposisi Variasi</h2>
-<blockquote class="blockquote">
+<div class="definisi">
 <p><strong>Definisi.</strong> <em>Dekomposisi variasi</em> adalah memecah variasi total data menjadi dua bagian: bagian yang dijelaskan oleh perbedaan antarkelompok (SSB) dan bagian sisa berupa sebaran di dalam kelompok (SSW). Variasi diukur dengan <strong>jumlah kuadrat</strong> (<em>Sum of Squares</em>, SS), yaitu jumlah selisih kuadrat data terhadap suatu mean. Hubungan utamanya: <span class="math inline">\(SST = SSB + SSW\)</span>.</p>
-</blockquote>
+</div>
 <section id="rumus" class="level3" data-number="9.4.1">
 <h3 data-number="9.4.1" class="anchored" data-anchor-id="rumus"><span class="header-section-number">9.4.1</span> Rumus</h3>
 <p>Notasi: <span class="math inline">\(k\)</span> kelompok, <span class="math inline">\(n_j\)</span> observasi di kelompok <span class="math inline">\(j\)</span>, <span class="math inline">\(N = \sum n_j\)</span>, <span class="math inline">\(\bar{y}_j\)</span> = mean kelompok <span class="math inline">\(j\)</span>, <span class="math inline">\(\bar{y}\)</span> = mean keseluruhan (<em>grand mean</em>).</p>
@@ -712,9 +709,9 @@ $Proyek
 </section>
 <section id="tabel-anova" class="level2" data-number="9.5">
 <h2 data-number="9.5" class="anchored" data-anchor-id="tabel-anova"><span class="header-section-number">9.5</span> Tabel ANOVA</h2>
-<blockquote class="blockquote">
+<div class="definisi">
 <p><strong>Definisi.</strong> <em>Tabel ANOVA</em> adalah tabel ringkasan standar hasil ANOVA. Isinya memuat tiga sumber variasi (antarkelompok, dalam kelompok, total) beserta SS, df, MS, F, dan p-value, sehingga seluruh perhitungan terlihat dalam satu tempat.</p>
-</blockquote>
+</div>
 <section id="menyusun-tabel" class="level3" data-number="9.5.1">
 <h3 data-number="9.5.1" class="anchored" data-anchor-id="menyusun-tabel"><span class="header-section-number">9.5.1</span> Menyusun Tabel</h3>
 <p><strong>Cara menyusun:</strong> bagi tiap SS dengan df-nya untuk mendapat <strong>Mean Square (MS)</strong>, yaitu rata-rata variasi per derajat bebas. Lalu <span class="math inline">\(F = MSB / MSW\)</span>. <em>p-value</em> adalah peluang mendapat <span class="math inline">\(F\)</span> sebesar itu atau lebih besar jika <span class="math inline">\(H_0\)</span> benar.</p>
@@ -833,7 +830,9 @@ $Proyek
 </section>
 <section id="dengan-aov" class="level3" data-number="9.5.2">
 <h3 data-number="9.5.2" class="anchored" data-anchor-id="dengan-aov"><span class="header-section-number">9.5.2</span> Dengan <code>aov()</code></h3>
-<p><code>aov()</code> adalah fungsi bawaan R yang mengerjakan seluruh langkah manual tadi sekaligus. Rumus <code>skor ~ metode</code> dibaca “skor dijelaskan oleh metode”. Pada tabel hasilnya: <code>Df</code> = derajat bebas, <code>Sum Sq</code> = SS, <code>Mean Sq</code> = MS, <code>F value</code> = <span class="math inline">\(F\)</span>, <code>Pr(&gt;F)</code> = p-value, dan tanda <code>***</code> berarti p &lt; 0,001.</p>
+<div class="definisi">
+<p><strong>Definisi.</strong> <code>aov()</code> adalah fungsi bawaan R yang mengerjakan seluruh langkah manual tadi sekaligus. Rumus <code>skor ~ metode</code> dibaca “skor dijelaskan oleh metode”. Pada tabel hasilnya: <code>Df</code> = derajat bebas, <code>Sum Sq</code> = SS, <code>Mean Sq</code> = MS, <code>F value</code> = <span class="math inline">\(F\)</span>, <code>Pr(&gt;F)</code> = p-value, dan tanda <code>***</code> berarti p &lt; 0,001.</p>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># aov() = fungsi bawaan R untuk ANOVA; summary() menampilkan tabel ANOVA</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>model_metode <span class="ot">&lt;-</span> <span class="fu">aov</span>(skor <span class="sc">~</span> metode, <span class="at">data =</span> metode)   <span class="co"># rumus: skor dipengaruhi oleh metode</span></span>
@@ -914,9 +913,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </tr>
 </tbody>
 </table>
-<blockquote class="blockquote">
-<p><strong>Definisi.</strong> <em>Residual</em> adalah selisih setiap observasi dengan mean kelompoknya: <span class="math inline">\(e_{ij} = y_{ij} - \bar{y}_j\)</span>. Residual menggambarkan bagian data yang <strong>tidak</strong> dijelaskan oleh perbedaan kelompok, sehingga dipakai untuk memeriksa asumsi normalitas dan kesamaan varians.</p>
-</blockquote>
+<p><strong>Residual</strong> adalah selisih setiap observasi dengan mean kelompoknya: <span class="math inline">\(e_{ij} = y_{ij} - \bar{y}_j\)</span>.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Memeriksa normalitas residual (QQ-plot) dan kesamaan sebaran (residual vs fitted)</span></span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">residuals</span>(model_metode)                  <span class="co"># residual = data - mean kelompoknya</span></span>
@@ -960,9 +957,9 @@ Bartlett's K-squared = 0.12404, df = 2, p-value = 0.9399</code></pre>
 <p>Titik QQ-plot mengikuti garis, sebaran residual tiap kelompok serupa, dan rasio SD di bawah 2 – asumsi terpenuhi secara wajar.</p>
 <section id="welch-anova" class="level3" data-number="9.6.1">
 <h3 data-number="9.6.1" class="anchored" data-anchor-id="welch-anova"><span class="header-section-number">9.6.1</span> Welch ANOVA</h3>
-<blockquote class="blockquote">
+<div class="definisi">
 <p><strong>Definisi.</strong> <em>Welch ANOVA</em> adalah versi ANOVA yang tidak mengharuskan varians kelompok sama, seperti uji t Welch. Dipakai sebagai alternatif aman bila rasio SD besar atau ukuran kelompok tidak seimbang.</p>
-</blockquote>
+</div>
 <p>Seperti uji t Welch, Welch ANOVA tidak mengasumsikan varians sama:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Welch ANOVA: tidak mengasumsikan varians sama (bawaan oneway.test)</span></span>
@@ -995,9 +992,9 @@ F = 17.162, num df = 2, denom df = 12, p-value = 0.0003022</code></pre>
 <p>Hasil ANOVA hanya menjawab <em>ada atau tidak</em> perbedaan. Bagian ini menjawab dua pertanyaan lanjutan: <strong>seberapa besar</strong> perbedaannya (besar efek, <span class="math inline">\(\eta^2\)</span>) dan <strong>kelompok mana</strong> yang berbeda (uji lanjut Tukey HSD).</p>
 <section id="eta-squared-eta2" class="level3" data-number="9.7.1">
 <h3 data-number="9.7.1" class="anchored" data-anchor-id="eta-squared-eta2"><span class="header-section-number">9.7.1</span> Eta Squared (<span class="math inline">\(\eta^2\)</span>)</h3>
-<blockquote class="blockquote">
+<div class="definisi">
 <p><strong>Definisi.</strong> <em>Eta squared</em> (<span class="math inline">\(\eta^2\)</span>) adalah ukuran besar efek pada ANOVA: bagian variasi total yang dapat dijelaskan oleh perbedaan kelompok. Nilainya 0 sampai 1; makin besar, makin kuat pengaruh faktor tersebut.</p>
-</blockquote>
+</div>
 <p><span class="math display">\[\eta^2 = \frac{SSB}{SST}\]</span></p>
 <p><span class="math inline">\(\eta^2\)</span> adalah proporsi variasi total yang dijelaskan oleh perbedaan kelompok. Pedoman kasar: sekitar 0,01 kecil, 0,06 sedang, 0,14 atau lebih besar.</p>
 <div class="cell" data-layout-align="center">
@@ -1011,10 +1008,8 @@ F = 17.162, num df = 2, denom df = 12, p-value = 0.0003022</code></pre>
 </section>
 <section id="tukey-hsd-honestly-significant-difference" class="level3" data-number="9.7.2">
 <h3 data-number="9.7.2" class="anchored" data-anchor-id="tukey-hsd-honestly-significant-difference"><span class="header-section-number">9.7.2</span> Tukey HSD (Honestly Significant Difference)</h3>
-<blockquote class="blockquote">
-<p><strong>Definisi.</strong> <em>Tukey HSD</em> adalah uji lanjut (<em>post-hoc</em>) yang membandingkan <strong>semua pasangan</strong> mean setelah ANOVA menolak <span class="math inline">\(H_0\)</span>, sambil menjaga peluang kesalahan Tipe I keseluruhan (<em>familywise error rate</em>) tetap di <span class="math inline">\(\alpha\)</span>. Hasilnya berupa selisih mean, selang kepercayaan simultan, dan <em>p-value</em> yang sudah disesuaikan (<em>p adj</em>).</p>
-</blockquote>
-<p><strong>Mengapa perlu Tukey?</strong> ANOVA hanya menyatakan “ada yang berbeda”, tanpa menyebut siapa. Membandingkan semua pasangan dengan uji t biasa akan mengulang masalah uji berganda. Tukey HSD membandingkan semua pasangan sekaligus dengan penyesuaian, sehingga peluang kesalahan Tipe I keseluruhan tetap terjaga di 5%.</p>
+<p><strong>Mengapa perlu Tukey?</strong> ANOVA hanya menyatakan “ada yang berbeda”, tanpa menyebut siapa. Membandingkan semua pasangan dengan uji t biasa akan mengulang masalah uji berganda. Tukey HSD membandingkan semua pasangan sekaligus dengan penyesuaian, sehingga peluang kesalahan Tipe I keseluruhan (<em>familywise error rate</em>) tetap terjaga di 5%.</p>
+<p>Setelah ANOVA menolak <span class="math inline">\(H_0\)</span>, <strong>Tukey HSD</strong> membandingkan <strong>semua pasangan</strong> mean sambil menjaga peluang kesalahan Tipe I keseluruhan (<em>familywise</em>) tetap di <span class="math inline">\(\alpha\)</span>. Hasilnya berupa selisih mean, selang kepercayaan simultan, dan <em>p-value</em> yang sudah disesuaikan.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Uji lanjut Tukey HSD pada model ANOVA</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Kolom: diff = selisih mean; lwr/upr = batas bawah/atas selang kepercayaan simultan; p adj = p-value yang disesuaikan</span></span>

@@ -19,25 +19,24 @@ table thead tr th,
 table > thead > tr > th {
   text-align: center !important;
 }
-
-/* Kotak Definisi: latar krem + garis oranye di kiri (sama seperti bab lain) */
-blockquote {
-  background: #fff5dc;
-  border-left: 5px solid #f0b429;
-  border-radius: 8px;
+.definisi {
+  background: #FFF6E0;
+  border-left: 5px solid #F4B942;
+  border-radius: 0 8px 8px 0;
   padding: 14px 20px;
-  margin: 1em 0;
-  color: #5b6472;
-  text-align: justify;
+  margin: 18px 0;
 }
-blockquote p { margin: 0; }
+.definisi p { margin: 0; }
+.definisi, .definisi * { color: #000000 !important; }
 </style>
 
 ## Memilih Uji yang Tepat
 
 **Apa yang dipilih di sini?** Semua uji pada bab ini menjawab pertanyaan yang sama: apakah mean (rata-rata) dari sampel cukup berbeda dari angka acuan atau dari mean kelompok lain, sehingga tidak mungkin sekadar kebetulan? Yang berbeda adalah **desain datanya**, dan desain itulah yang menentukan uji yang dipakai.
 
-**Uji z dan uji t** sama-sama menguji mean. Bedanya: **uji z** dipakai bila simpangan baku populasi ($\sigma$) *diketahui*, sedangkan **uji t** dipakai bila $\sigma$ *tidak diketahui* sehingga harus ditaksir dari sampel dengan simpangan baku sampel ($s$).
+::: {.definisi}
+**Definisi.** **Uji z dan uji t** sama-sama menguji mean. Bedanya: **uji z** dipakai bila simpangan baku populasi ($\sigma$) *diketahui*, sedangkan **uji t** dipakai bila $\sigma$ *tidak diketahui* sehingga harus ditaksir dari sampel dengan simpangan baku sampel ($s$).
+:::
 
 ### Pertanyaan Kunci
 
@@ -69,7 +68,9 @@ Dalam praktik, **uji t adalah pilihan bawaan**. Uji z dipakai bila $\sigma$ bena
 
 ## Uji z
 
-> **Definisi.** *Uji z* adalah uji hipotesis untuk mean yang statistik ujinya mengikuti distribusi **normal baku** ($z$). Nilai $z$ menyatakan berapa **standard error** (SE) mean sampel berjarak dari nilai hipotesis. SE adalah ukuran seberapa jauh mean sampel biasanya bergeser dari mean populasi; untuk satu sampel $SE = \sigma / \sqrt{n}$. Makin jauh $z$ dari 0, makin kecil peluang hasil itu muncul bila $H_0$ benar.
+::: {.definisi}
+**Definisi.** *Uji z* adalah uji hipotesis untuk mean yang statistik ujinya mengikuti distribusi **normal baku** ($z$). Nilai $z$ menyatakan berapa **standard error** (SE) mean sampel berjarak dari nilai hipotesis. SE adalah ukuran seberapa jauh mean sampel biasanya bergeser dari mean populasi; untuk satu sampel $SE = \sigma / \sqrt{n}$. Makin jauh $z$ dari 0, makin kecil peluang hasil itu muncul bila $H_0$ benar.
+:::
 
 ### Uji z Satu Sampel (Ringkasan)
 
@@ -95,7 +96,7 @@ round(uji_z1(berat, mu0 = 250, sigma = 6), 4)  # menjalankan uji: H0 mean = 250 
 
 ### Uji z Dua Sampel
 
-> **Definisi.** *Uji z dua sampel* menguji apakah selisih mean dua kelompok ($\bar{x}_1 - \bar{x}_2$) cukup jauh dari 0, dibandingkan variasi sampling (SE selisih), untuk dianggap perbedaan yang nyata.
+**Apa yang diuji?** Apakah selisih mean dua kelompok ($\bar{x}_1 - \bar{x}_2$) cukup jauh dari 0, dibandingkan variasi sampling (SE selisih), untuk dianggap perbedaan yang nyata.
 
 Membandingkan mean dua populasi independen bila $\sigma_1$ dan $\sigma_2$ diketahui (atau kedua sampel besar, sehingga $s_1$, $s_2$ dapat dipakai sebagai pengganti):
 
@@ -136,7 +137,9 @@ round(hasil_z2, 4)
 
 ## Distribusi t dan Asumsinya
 
-> **Definisi.** *Distribusi t* adalah distribusi peluang untuk statistik uji ketika $\sigma$ ditaksir dengan $s$. Bentuknya mirip normal baku (lonceng simetris di 0), tetapi **ekornya lebih tebal**, apalagi pada sampel kecil. Bentuknya ditentukan oleh **derajat bebas** ($df$), yaitu banyaknya informasi bebas yang tersisa untuk menaksir variasi (pada satu sampel, $df = n - 1$). Makin besar $df$, makin mirip distribusi normal baku.
+::: {.definisi}
+**Definisi.** *Distribusi t* adalah distribusi peluang untuk statistik uji ketika $\sigma$ ditaksir dengan $s$. Bentuknya mirip normal baku (lonceng simetris di 0), tetapi **ekornya lebih tebal**, apalagi pada sampel kecil. Bentuknya ditentukan oleh **derajat bebas** ($df$), yaitu banyaknya informasi bebas yang tersisa untuk menaksir variasi (pada satu sampel, $df = n - 1$). Makin besar $df$, makin mirip distribusi normal baku.
+:::
 
 Ketika $\sigma$ diganti dengan $s$, statistik $\dfrac{\bar{x} - \mu}{s/\sqrt{n}}$ tidak lagi berdistribusi normal baku, melainkan **distribusi t** dengan derajat bebas $df$. Distribusi t berekor lebih tebal untuk mengakomodasi ketidakpastian tambahan dari menaksir $\sigma$.
 
@@ -172,7 +175,7 @@ Jika kita keliru memakai 1,96 untuk sampel kecil (misalnya $df = 5$), peluang ke
 
 ### QQ-Plot: Memeriksa Normalitas Secara Visual
 
-> **Definisi.** *QQ-plot* (*quantile-quantile plot*) adalah grafik yang membandingkan kuantil data dengan kuantil distribusi normal. Jika data normal, titik-titik mengikuti garis lurus.
+QQ-plot membandingkan kuantil data dengan kuantil distribusi normal. Jika data normal, titik-titik mengikuti garis lurus.
 
 ```{r}
 #| fig-height: 4.5
@@ -199,7 +202,9 @@ Pola melengkung menandakan kemencengan; satu titik yang jauh dari garis menandak
 
 ## Uji t Satu Sampel
 
-> **Definisi.** *Uji t satu sampel* adalah uji untuk membandingkan **mean satu kelompok** dengan nilai acuan ketika $\sigma$ **tidak diketahui**. Inilah pengganti uji z yang paling sering dipakai, karena $\sigma$ hampir tidak pernah diketahui. Nilai $t$ menyatakan berapa SE mean sampel berjarak dari nilai acuan, dengan SE ditaksir dari $s/\sqrt{n}$.
+::: {.definisi}
+**Definisi.** *Uji t satu sampel* adalah uji untuk membandingkan **mean satu kelompok** dengan nilai acuan ketika $\sigma$ **tidak diketahui**. Inilah pengganti uji z yang paling sering dipakai, karena $\sigma$ hampir tidak pernah diketahui. Nilai $t$ menyatakan berapa SE mean sampel berjarak dari nilai acuan, dengan SE ditaksir dari $s/\sqrt{n}$.
+:::
 
 $$t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}} \qquad\qquad df = n - 1$$
 
@@ -247,7 +252,9 @@ c(t = round(t_hit, 4), df = df_t, t_kritis = round(qt(0.95, df_t), 4),  # hasil:
 
 ### Langkah 4: Dengan `t.test()`
 
-`t.test()` adalah fungsi bawaan R yang mengerjakan seluruh langkah manual tadi sekaligus. Argumen `mu = 24` adalah nilai acuan, dan `alternative = "greater"` berarti $H_1$: mean **lebih besar** dari 24.
+::: {.definisi}
+**Definisi.** `t.test()` adalah fungsi bawaan R yang mengerjakan seluruh langkah manual tadi sekaligus. Argumen `mu = 24` adalah nilai acuan, dan `alternative = "greater"` berarti $H_1$: mean **lebih besar** dari 24.
+:::
 
 ```{r}
 # Uji yang sama dengan t.test(): alternative = "greater" berarti H1: mean lebih besar dari mu
@@ -273,15 +280,17 @@ $t(17) =$ `r round(t_hit, 2)`, $p =$ `r round(1 - pt(t_hit, df_t), 4)`. Pada tar
 
 ## Uji t Dua Sampel Independen
 
-> **Definisi.** *Uji t dua sampel independen* adalah uji untuk membandingkan mean **dua kelompok yang berisi unit berbeda**, tanpa hubungan antara anggota kelompok yang satu dan yang lain.
+::: {.definisi}
+**Definisi.** *Uji t dua sampel independen* adalah uji untuk membandingkan mean **dua kelompok yang berisi unit berbeda**, tanpa hubungan antara anggota kelompok yang satu dan yang lain.
+:::
 
-**Kasus:** pengguna halaman checkout desain A adalah orang yang berbeda dengan pengguna desain B. Dipakai untuk membandingkan mean dua kelompok **berbeda** yang tidak saling berpasangan.
+**Kasus:** pengguna halaman checkout desain A adalah orang yang berbeda dengan pengguna desain B.
+
+Dipakai untuk membandingkan mean dua kelompok **berbeda** yang tidak saling berpasangan.
 
 ### Dua Versi: Pooled dan Welch
 
-> **Definisi.** Uji *pooled* menggabungkan varians kedua kelompok menjadi satu taksiran dengan anggapan variansnya sama, sedangkan uji *Welch* membiarkan keduanya berbeda.
-
-Karena Welch aman di kedua situasi, pakailah Welch kecuali ada alasan kuat memilih pooled.
+Uji *pooled* menggabungkan varians kedua kelompok menjadi satu taksiran dengan anggapan variansnya sama, sedangkan uji *Welch* membiarkan keduanya berbeda. Karena Welch aman di kedua situasi, pakailah Welch kecuali ada alasan kuat memilih pooled.
 
 | | **Pooled** (varians sama) | **Welch** (varians tidak harus sama) |
 |---|---|---|
@@ -300,7 +309,9 @@ Statistik uji keduanya: $t = \dfrac{(\bar{x}_1 - \bar{x}_2) - 0}{SE}$.
 
 ### Contoh: Uji A/B Waktu Checkout
 
-> **Definisi.** *Uji A/B* adalah eksperimen yang membandingkan dua versi (A dan B) dengan pengguna yang diacak ke salah satu versi, lalu hasil kedua kelompok dibandingkan.
+::: {.definisi}
+**Definisi.** *Uji A/B* adalah eksperimen yang membandingkan dua versi (A dan B) dengan pengguna yang diacak ke salah satu versi, lalu hasil kedua kelompok dibandingkan.
+:::
 
 **Kasus:** desain checkout baru (B) dibandingkan dengan yang lama (A); makin kecil waktu, makin baik.
 
@@ -365,8 +376,6 @@ t.test(desain_A, desain_B, var.equal = TRUE)$p.value   # pooled, sebagai pemband
 
 #### Besar Efek: Cohen's d
 
-> **Definisi.** *Cohen's d* adalah ukuran besar efek: selisih mean dinyatakan dalam satuan simpangan baku gabungan. Ia menunjukkan **seberapa besar** perbedaan, bukan hanya apakah perbedaan itu signifikan.
-
 *P-value* tidak menunjukkan **seberapa besar** perbedaannya. Cohen's d menyatakan selisih mean dalam satuan simpangan baku gabungan:
 
 $$d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}$$
@@ -392,7 +401,9 @@ round(cohen_d(desain_A, desain_B), 3)  # besar efek desain A vs B
 
 ### Mengapa Welch Lebih Aman? Simulasi
 
-> **Definisi.** *Simulasi* adalah membuat data acak berulang kali dengan aturan yang kita ketahui, lalu melihat seberapa sering suatu uji memberi keputusan tertentu. Di sini kita tahu $H_0$ benar, sehingga setiap penolakan adalah **kesalahan Tipe I** (menolak $H_0$ yang benar). Uji yang baik seharusnya salah sekitar 5% saja.
+::: {.definisi}
+**Definisi.** *Simulasi* adalah membuat data acak berulang kali dengan aturan yang kita ketahui, lalu melihat seberapa sering suatu uji memberi keputusan tertentu. Di sini kita tahu $H_0$ benar, sehingga setiap penolakan adalah **kesalahan Tipe I** (menolak $H_0$ yang benar). Uji yang baik seharusnya salah sekitar 5% saja.
+:::
 
 Kita simulasikan situasi $H_0$ benar (mean sama) tetapi varians berbeda jauh, dengan **kelompok kecil bervarians besar**.
 
@@ -416,7 +427,9 @@ Uji pooled menolak $H_0$ yang benar **jauh lebih sering** dari 5%, sedangkan Wel
 
 ## Uji t Berpasangan
 
-> **Definisi.** *Uji t berpasangan* adalah uji untuk membandingkan dua pengukuran yang saling terhubung, misalnya orang yang sama diukur dua kali. Karena terhubung, yang dianalisis adalah **selisih tiap pasangan**, bukan dua kelompok terpisah.
+::: {.definisi}
+**Definisi.** *Uji t berpasangan* adalah uji untuk membandingkan dua pengukuran yang saling terhubung, misalnya orang yang sama diukur dua kali. Karena terhubung, yang dianalisis adalah **selisih tiap pasangan**, bukan dua kelompok terpisah.
+:::
 
 Data berpasangan muncul ketika setiap nilai di satu kelompok terhubung secara alami dengan satu nilai di kelompok lain:
 
@@ -576,9 +589,7 @@ kasus$gain <- kasus$post - kasus$pre  # gain = kenaikan skor (post - pre)
 aggregate(cbind(pre, post, gain) ~ format, data = kasus, FUN = function(v) round(mean(v), 2))  # mean pre, post, dan gain per format
 ```
 
-> **Definisi.** *Gain* (*gain score*) adalah kenaikan skor, yaitu post-test dikurangi pre-test. Dipakai agar perbandingan antarkelompok tidak terpengaruh perbedaan skor awal peserta.
-
-**Cara membaca:** tabel menunjukkan rata-rata pre-test, post-test, dan gain untuk tiap format.
+**Cara membaca:** tabel menunjukkan rata-rata pre-test, post-test, dan gain untuk tiap format. **Gain** adalah kenaikan skor (post dikurangi pre); dipakai agar perbandingan tidak terpengaruh perbedaan skor awal peserta.
 
 ### Pertanyaan 1: Apakah Rata-rata Post-test Seluruh Peserta Mencapai Standar Kompetensi 70?
 
@@ -889,7 +900,6 @@ Kumpulan istilah penting di bab ini beserta definisi singkatnya, untuk dibaca ul
 | **Simpangan Baku Gabungan ($s_p$)** | Taksiran SD bersama dua kelompok |
 | **Cohen's d** | Besar efek: selisih mean dibagi SD gabungan |
 | **Gain Score** | Kenaikan skor: post-test dikurangi pre-test |
-| **Simulasi** | Membuat data acak berulang kali dengan aturan yang diketahui untuk melihat seberapa sering suatu uji memberi keputusan tertentu |
 | **Uji A/B** | Eksperimen yang membandingkan dua versi dengan pengguna yang diacak ke salah satu versi |
 | **Pengacakan** | Membagi unit ke kelompok secara acak agar kelompok sebanding |
 | **Confounding** | Faktor lain yang ikut memengaruhi hasil sehingga efek yang diteliti tercampur |

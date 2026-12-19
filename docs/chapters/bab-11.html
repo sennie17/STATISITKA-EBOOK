@@ -354,23 +354,22 @@ table thead tr th,
 table > thead > tr > th {
   text-align: center !important;
 }
-
-/* Kotak Definisi: latar krem + garis oranye di kiri (sama seperti bab lain) */
-blockquote {
-  background: #fff5dc;
-  border-left: 5px solid #f0b429;
-  border-radius: 8px;
+.definisi {
+  background: #FFF6E0;
+  border-left: 5px solid #F4B942;
+  border-radius: 0 8px 8px 0;
   padding: 14px 20px;
-  margin: 1em 0;
-  color: #5b6472;
-  text-align: justify;
+  margin: 18px 0;
 }
-blockquote p { margin: 0; }
+.definisi p { margin: 0; }
+.definisi, .definisi * { color: #000000 !important; }
 </style>
 <section id="memilih-uji-yang-tepat" class="level2" data-number="8.1">
 <h2 data-number="8.1" class="anchored" data-anchor-id="memilih-uji-yang-tepat"><span class="header-section-number">8.1</span> Memilih Uji yang Tepat</h2>
 <p><strong>Apa yang dipilih di sini?</strong> Semua uji pada bab ini menjawab pertanyaan yang sama: apakah mean (rata-rata) dari sampel cukup berbeda dari angka acuan atau dari mean kelompok lain, sehingga tidak mungkin sekadar kebetulan? Yang berbeda adalah <strong>desain datanya</strong>, dan desain itulah yang menentukan uji yang dipakai.</p>
-<p><strong>Uji z dan uji t</strong> sama-sama menguji mean. Bedanya: <strong>uji z</strong> dipakai bila simpangan baku populasi (<span class="math inline">\(\sigma\)</span>) <em>diketahui</em>, sedangkan <strong>uji t</strong> dipakai bila <span class="math inline">\(\sigma\)</span> <em>tidak diketahui</em> sehingga harus ditaksir dari sampel dengan simpangan baku sampel (<span class="math inline">\(s\)</span>).</p>
+<div class="definisi">
+<p><strong>Definisi.</strong> <strong>Uji z dan uji t</strong> sama-sama menguji mean. Bedanya: <strong>uji z</strong> dipakai bila simpangan baku populasi (<span class="math inline">\(\sigma\)</span>) <em>diketahui</em>, sedangkan <strong>uji t</strong> dipakai bila <span class="math inline">\(\sigma\)</span> <em>tidak diketahui</em> sehingga harus ditaksir dari sampel dengan simpangan baku sampel (<span class="math inline">\(s\)</span>).</p>
+</div>
 <section id="pertanyaan-kunci" class="level3" data-number="8.1.1">
 <h3 data-number="8.1.1" class="anchored" data-anchor-id="pertanyaan-kunci"><span class="header-section-number">8.1.1</span> Pertanyaan Kunci</h3>
 <p>Jawab tiga pertanyaan berikut secara berurutan; jawabannya langsung menunjuk ke uji yang tepat.</p>
@@ -448,9 +447,9 @@ blockquote p { margin: 0; }
 </section>
 <section id="uji-z" class="level2" data-number="8.2">
 <h2 data-number="8.2" class="anchored" data-anchor-id="uji-z"><span class="header-section-number">8.2</span> Uji z</h2>
-<blockquote class="blockquote">
+<div class="definisi">
 <p><strong>Definisi.</strong> <em>Uji z</em> adalah uji hipotesis untuk mean yang statistik ujinya mengikuti distribusi <strong>normal baku</strong> (<span class="math inline">\(z\)</span>). Nilai <span class="math inline">\(z\)</span> menyatakan berapa <strong>standard error</strong> (SE) mean sampel berjarak dari nilai hipotesis. SE adalah ukuran seberapa jauh mean sampel biasanya bergeser dari mean populasi; untuk satu sampel <span class="math inline">\(SE = \sigma / \sqrt{n}\)</span>. Makin jauh <span class="math inline">\(z\)</span> dari 0, makin kecil peluang hasil itu muncul bila <span class="math inline">\(H_0\)</span> benar.</p>
-</blockquote>
+</div>
 <section id="uji-z-satu-sampel-ringkasan" class="level3" data-number="8.2.1">
 <h3 data-number="8.2.1" class="anchored" data-anchor-id="uji-z-satu-sampel-ringkasan"><span class="header-section-number">8.2.1</span> Uji z Satu Sampel (Ringkasan)</h3>
 <p><strong>Kapan dipakai:</strong> membandingkan <strong>satu</strong> mean dengan satu nilai acuan, ketika <span class="math inline">\(\sigma\)</span> diketahui. <strong>Kasus:</strong> mesin pengisi kopi memiliki <span class="math inline">\(\sigma = 6\)</span> g (diketahui dari spesifikasi mesin). Apakah rata-rata isi kemasan berbeda dari 250 g?</p>
@@ -476,9 +475,7 @@ blockquote p { margin: 0; }
 </section>
 <section id="uji-z-dua-sampel" class="level3" data-number="8.2.2">
 <h3 data-number="8.2.2" class="anchored" data-anchor-id="uji-z-dua-sampel"><span class="header-section-number">8.2.2</span> Uji z Dua Sampel</h3>
-<blockquote class="blockquote">
-<p><strong>Definisi.</strong> <em>Uji z dua sampel</em> menguji apakah selisih mean dua kelompok (<span class="math inline">\(\bar{x}_1 - \bar{x}_2\)</span>) cukup jauh dari 0, dibandingkan variasi sampling (SE selisih), untuk dianggap perbedaan yang nyata.</p>
-</blockquote>
+<p><strong>Apa yang diuji?</strong> Apakah selisih mean dua kelompok (<span class="math inline">\(\bar{x}_1 - \bar{x}_2\)</span>) cukup jauh dari 0, dibandingkan variasi sampling (SE selisih), untuk dianggap perbedaan yang nyata.</p>
 <p>Membandingkan mean dua populasi independen bila <span class="math inline">\(\sigma_1\)</span> dan <span class="math inline">\(\sigma_2\)</span> diketahui (atau kedua sampel besar, sehingga <span class="math inline">\(s_1\)</span>, <span class="math inline">\(s_2\)</span> dapat dipakai sebagai pengganti):</p>
 <p><span class="math display">\[z = \frac{(\bar{x}_1 - \bar{x}_2) - (\mu_1 - \mu_2)_0}{\sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}}\]</span></p>
 <p>Biasanya <span class="math inline">\((\mu_1 - \mu_2)_0 = 0\)</span> (“tidak ada perbedaan”).</p>
@@ -519,9 +516,9 @@ blockquote p { margin: 0; }
 </section>
 <section id="distribusi-t-dan-asumsinya" class="level2" data-number="8.3">
 <h2 data-number="8.3" class="anchored" data-anchor-id="distribusi-t-dan-asumsinya"><span class="header-section-number">8.3</span> Distribusi t dan Asumsinya</h2>
-<blockquote class="blockquote">
+<div class="definisi">
 <p><strong>Definisi.</strong> <em>Distribusi t</em> adalah distribusi peluang untuk statistik uji ketika <span class="math inline">\(\sigma\)</span> ditaksir dengan <span class="math inline">\(s\)</span>. Bentuknya mirip normal baku (lonceng simetris di 0), tetapi <strong>ekornya lebih tebal</strong>, apalagi pada sampel kecil. Bentuknya ditentukan oleh <strong>derajat bebas</strong> (<span class="math inline">\(df\)</span>), yaitu banyaknya informasi bebas yang tersisa untuk menaksir variasi (pada satu sampel, <span class="math inline">\(df = n - 1\)</span>). Makin besar <span class="math inline">\(df\)</span>, makin mirip distribusi normal baku.</p>
-</blockquote>
+</div>
 <p>Ketika <span class="math inline">\(\sigma\)</span> diganti dengan <span class="math inline">\(s\)</span>, statistik <span class="math inline">\(\dfrac{\bar{x} - \mu}{s/\sqrt{n}}\)</span> tidak lagi berdistribusi normal baku, melainkan <strong>distribusi t</strong> dengan derajat bebas <span class="math inline">\(df\)</span>. Distribusi t berekor lebih tebal untuk mengakomodasi ketidakpastian tambahan dari menaksir <span class="math inline">\(\sigma\)</span>.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Membandingkan nilai kritis t untuk beberapa derajat bebas</span></span>
@@ -600,9 +597,7 @@ blockquote p { margin: 0; }
 </section>
 <section id="qq-plot-memeriksa-normalitas-secara-visual" class="level3" data-number="8.3.2">
 <h3 data-number="8.3.2" class="anchored" data-anchor-id="qq-plot-memeriksa-normalitas-secara-visual"><span class="header-section-number">8.3.2</span> QQ-Plot: Memeriksa Normalitas Secara Visual</h3>
-<blockquote class="blockquote">
-<p><strong>Definisi.</strong> <em>QQ-plot</em> (<em>quantile-quantile plot</em>) adalah grafik yang membandingkan kuantil data dengan kuantil distribusi normal. Jika data normal, titik-titik mengikuti garis lurus.</p>
-</blockquote>
+<p>QQ-plot membandingkan kuantil data dengan kuantil distribusi normal. Jika data normal, titik-titik mengikuti garis lurus.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Membandingkan QQ-plot tiga jenis data: normal, menjulur kanan, dan ada outlier</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">113</span>)  <span class="co"># agar data acak dapat diulang</span></span>
@@ -632,9 +627,9 @@ blockquote p { margin: 0; }
 </section>
 <section id="uji-t-satu-sampel" class="level2" data-number="8.4">
 <h2 data-number="8.4" class="anchored" data-anchor-id="uji-t-satu-sampel"><span class="header-section-number">8.4</span> Uji t Satu Sampel</h2>
-<blockquote class="blockquote">
+<div class="definisi">
 <p><strong>Definisi.</strong> <em>Uji t satu sampel</em> adalah uji untuk membandingkan <strong>mean satu kelompok</strong> dengan nilai acuan ketika <span class="math inline">\(\sigma\)</span> <strong>tidak diketahui</strong>. Inilah pengganti uji z yang paling sering dipakai, karena <span class="math inline">\(\sigma\)</span> hampir tidak pernah diketahui. Nilai <span class="math inline">\(t\)</span> menyatakan berapa SE mean sampel berjarak dari nilai acuan, dengan SE ditaksir dari <span class="math inline">\(s/\sqrt{n}\)</span>.</p>
-</blockquote>
+</div>
 <p><span class="math display">\[t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}} \qquad\qquad df = n - 1\]</span></p>
 <p><strong>Contoh:</strong> Divisi customer support menargetkan rata-rata waktu penyelesaian tiket <strong>paling lama 24 jam</strong>. Manajer mengambil sampel acak 18 tiket bulan ini. Apakah target terlampaui (rata-rata lebih dari 24 jam)?</p>
 <div class="cell" data-layout-align="center">
@@ -687,7 +682,9 @@ blockquote p { margin: 0; }
 </section>
 <section id="langkah-4-dengan-t.test" class="level3" data-number="8.4.3">
 <h3 data-number="8.4.3" class="anchored" data-anchor-id="langkah-4-dengan-t.test"><span class="header-section-number">8.4.3</span> Langkah 4: Dengan <code>t.test()</code></h3>
-<p><code>t.test()</code> adalah fungsi bawaan R yang mengerjakan seluruh langkah manual tadi sekaligus. Argumen <code>mu = 24</code> adalah nilai acuan, dan <code>alternative = "greater"</code> berarti <span class="math inline">\(H_1\)</span>: mean <strong>lebih besar</strong> dari 24.</p>
+<div class="definisi">
+<p><strong>Definisi.</strong> <code>t.test()</code> adalah fungsi bawaan R yang mengerjakan seluruh langkah manual tadi sekaligus. Argumen <code>mu = 24</code> adalah nilai acuan, dan <code>alternative = "greater"</code> berarti <span class="math inline">\(H_1\)</span>: mean <strong>lebih besar</strong> dari 24.</p>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Uji yang sama dengan t.test(): alternative = "greater" berarti H1: mean lebih besar dari mu</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(tiket, <span class="at">mu =</span> <span class="dv">24</span>, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -726,16 +723,14 @@ attr(,"conf.level")
 </section>
 <section id="uji-t-dua-sampel-independen" class="level2" data-number="8.5">
 <h2 data-number="8.5" class="anchored" data-anchor-id="uji-t-dua-sampel-independen"><span class="header-section-number">8.5</span> Uji t Dua Sampel Independen</h2>
-<blockquote class="blockquote">
+<div class="definisi">
 <p><strong>Definisi.</strong> <em>Uji t dua sampel independen</em> adalah uji untuk membandingkan mean <strong>dua kelompok yang berisi unit berbeda</strong>, tanpa hubungan antara anggota kelompok yang satu dan yang lain.</p>
-</blockquote>
-<p><strong>Kasus:</strong> pengguna halaman checkout desain A adalah orang yang berbeda dengan pengguna desain B. Dipakai untuk membandingkan mean dua kelompok <strong>berbeda</strong> yang tidak saling berpasangan.</p>
+</div>
+<p><strong>Kasus:</strong> pengguna halaman checkout desain A adalah orang yang berbeda dengan pengguna desain B.</p>
+<p>Dipakai untuk membandingkan mean dua kelompok <strong>berbeda</strong> yang tidak saling berpasangan.</p>
 <section id="dua-versi-pooled-dan-welch" class="level3" data-number="8.5.1">
 <h3 data-number="8.5.1" class="anchored" data-anchor-id="dua-versi-pooled-dan-welch"><span class="header-section-number">8.5.1</span> Dua Versi: Pooled dan Welch</h3>
-<blockquote class="blockquote">
-<p><strong>Definisi.</strong> Uji <em>pooled</em> menggabungkan varians kedua kelompok menjadi satu taksiran dengan anggapan variansnya sama, sedangkan uji <em>Welch</em> membiarkan keduanya berbeda.</p>
-</blockquote>
-<p>Karena Welch aman di kedua situasi, pakailah Welch kecuali ada alasan kuat memilih pooled.</p>
+<p>Uji <em>pooled</em> menggabungkan varians kedua kelompok menjadi satu taksiran dengan anggapan variansnya sama, sedangkan uji <em>Welch</em> membiarkan keduanya berbeda. Karena Welch aman di kedua situasi, pakailah Welch kecuali ada alasan kuat memilih pooled.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -779,9 +774,9 @@ attr(,"conf.level")
 </section>
 <section id="contoh-uji-ab-waktu-checkout" class="level3" data-number="8.5.2">
 <h3 data-number="8.5.2" class="anchored" data-anchor-id="contoh-uji-ab-waktu-checkout"><span class="header-section-number">8.5.2</span> Contoh: Uji A/B Waktu Checkout</h3>
-<blockquote class="blockquote">
+<div class="definisi">
 <p><strong>Definisi.</strong> <em>Uji A/B</em> adalah eksperimen yang membandingkan dua versi (A dan B) dengan pengguna yang diacak ke salah satu versi, lalu hasil kedua kelompok dibandingkan.</p>
-</blockquote>
+</div>
 <p><strong>Kasus:</strong> desain checkout baru (B) dibandingkan dengan yang lama (A); makin kecil waktu, makin baik.</p>
 <p>Tim produk menguji desain halaman checkout baru. Pengguna diacak ke desain lama (A) atau baru (B), lalu dicatat waktu menyelesaikan pembayaran (detik).</p>
 <div class="cell" data-layout-align="center">
@@ -891,9 +886,6 @@ mean of x mean of y
 </section>
 <section id="besar-efek-cohens-d" class="level4">
 <h4 class="anchored" data-anchor-id="besar-efek-cohens-d">Besar Efek: Cohen’s d</h4>
-<blockquote class="blockquote">
-<p><strong>Definisi.</strong> <em>Cohen’s d</em> adalah ukuran besar efek: selisih mean dinyatakan dalam satuan simpangan baku gabungan. Ia menunjukkan <strong>seberapa besar</strong> perbedaan, bukan hanya apakah perbedaan itu signifikan.</p>
-</blockquote>
 <p><em>P-value</em> tidak menunjukkan <strong>seberapa besar</strong> perbedaannya. Cohen’s d menyatakan selisih mean dalam satuan simpangan baku gabungan:</p>
 <p><span class="math display">\[d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}\]</span></p>
 <table class="caption-top table">
@@ -935,9 +927,9 @@ mean of x mean of y
 </section>
 <section id="mengapa-welch-lebih-aman-simulasi" class="level3" data-number="8.5.3">
 <h3 data-number="8.5.3" class="anchored" data-anchor-id="mengapa-welch-lebih-aman-simulasi"><span class="header-section-number">8.5.3</span> Mengapa Welch Lebih Aman? Simulasi</h3>
-<blockquote class="blockquote">
+<div class="definisi">
 <p><strong>Definisi.</strong> <em>Simulasi</em> adalah membuat data acak berulang kali dengan aturan yang kita ketahui, lalu melihat seberapa sering suatu uji memberi keputusan tertentu. Di sini kita tahu <span class="math inline">\(H_0\)</span> benar, sehingga setiap penolakan adalah <strong>kesalahan Tipe I</strong> (menolak <span class="math inline">\(H_0\)</span> yang benar). Uji yang baik seharusnya salah sekitar 5% saja.</p>
-</blockquote>
+</div>
 <p>Kita simulasikan situasi <span class="math inline">\(H_0\)</span> benar (mean sama) tetapi varians berbeda jauh, dengan <strong>kelompok kecil bervarians besar</strong>.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulasi 5000 kali: kedua kelompok bermean sama (H0 benar) tetapi ukuran dan SD-nya berbeda jauh</span></span>
@@ -961,9 +953,9 @@ mean of x mean of y
 </section>
 <section id="uji-t-berpasangan" class="level2" data-number="8.6">
 <h2 data-number="8.6" class="anchored" data-anchor-id="uji-t-berpasangan"><span class="header-section-number">8.6</span> Uji t Berpasangan</h2>
-<blockquote class="blockquote">
+<div class="definisi">
 <p><strong>Definisi.</strong> <em>Uji t berpasangan</em> adalah uji untuk membandingkan dua pengukuran yang saling terhubung, misalnya orang yang sama diukur dua kali. Karena terhubung, yang dianalisis adalah <strong>selisih tiap pasangan</strong>, bukan dua kelompok terpisah.</p>
-</blockquote>
+</div>
 <p>Data berpasangan muncul ketika setiap nilai di satu kelompok terhubung secara alami dengan satu nilai di kelompok lain:</p>
 <ul>
 <li>Pengukuran <strong>sebelum–sesudah</strong> pada subjek yang sama.</li>
@@ -1213,10 +1205,7 @@ attr(,"conf.level")
 2 Luring 54.05 67.05 13.0</code></pre>
 </div>
 </div>
-<blockquote class="blockquote">
-<p><strong>Definisi.</strong> <em>Gain</em> (<em>gain score</em>) adalah kenaikan skor, yaitu post-test dikurangi pre-test. Dipakai agar perbandingan antarkelompok tidak terpengaruh perbedaan skor awal peserta.</p>
-</blockquote>
-<p><strong>Cara membaca:</strong> tabel menunjukkan rata-rata pre-test, post-test, dan gain untuk tiap format.</p>
+<p><strong>Cara membaca:</strong> tabel menunjukkan rata-rata pre-test, post-test, dan gain untuk tiap format. <strong>Gain</strong> adalah kenaikan skor (post dikurangi pre); dipakai agar perbandingan tidak terpengaruh perbedaan skor awal peserta.</p>
 <section id="pertanyaan-1-apakah-rata-rata-post-test-seluruh-peserta-mencapai-standar-kompetensi-70" class="level3" data-number="8.8.1">
 <h3 data-number="8.8.1" class="anchored" data-anchor-id="pertanyaan-1-apakah-rata-rata-post-test-seluruh-peserta-mencapai-standar-kompetensi-70"><span class="header-section-number">8.8.1</span> Pertanyaan 1: Apakah Rata-rata Post-test Seluruh Peserta Mencapai Standar Kompetensi 70?</h3>
 <p>Uji t satu sampel; <span class="math inline">\(H_0: \mu \leq 70\)</span> vs <span class="math inline">\(H_1: \mu &gt; 70\)</span>.</p>
@@ -1787,22 +1776,18 @@ mean of x
 <td style="text-align: left;">Kenaikan skor: post-test dikurangi pre-test</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>Simulasi</strong></td>
-<td style="text-align: left;">Membuat data acak berulang kali dengan aturan yang diketahui untuk melihat seberapa sering suatu uji memberi keputusan tertentu</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;"><strong>Uji A/B</strong></td>
 <td style="text-align: left;">Eksperimen yang membandingkan dua versi dengan pengguna yang diacak ke salah satu versi</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><strong>Pengacakan</strong></td>
 <td style="text-align: left;">Membagi unit ke kelompok secara acak agar kelompok sebanding</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><strong>Confounding</strong></td>
 <td style="text-align: left;">Faktor lain yang ikut memengaruhi hasil sehingga efek yang diteliti tercampur</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><strong>Kelompok Kontrol</strong></td>
 <td style="text-align: left;">Kelompok pembanding yang tidak menerima perlakuan</td>
 </tr>

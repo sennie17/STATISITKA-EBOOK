@@ -16,22 +16,22 @@ library(knitr)
 ```
 
 <style>
-/* Kotak Definisi: latar krem + garis oranye di kiri (sama seperti bab lain) */
-blockquote {
-  background: #fff5dc;
-  border-left: 5px solid #f0b429;
-  border-radius: 8px;
+.definisi {
+  background: #FFF6E0;
+  border-left: 5px solid #F4B942;
+  border-radius: 0 8px 8px 0;
   padding: 14px 20px;
-  margin: 1em 0;
-  color: #5b6472;
-  text-align: justify;
+  margin: 18px 0;
 }
-blockquote p { margin: 0; }
+.definisi p { margin: 0; }
+.definisi, .definisi * { color: #000000 !important; }
 </style>
 
 ## Logika Uji Hipotesis
 
-> **Definisi.** *Uji hipotesis* adalah prosedur untuk memutuskan apakah data sampel memberi bukti yang cukup untuk menolak suatu anggapan (hipotesis) tentang populasi. Logikanya mirip pengadilan: terdakwa dianggap tidak bersalah sampai ada bukti kuat yang meyakinkan sebaliknya.
+::: {.definisi}
+**Definisi.** *Uji hipotesis* adalah prosedur untuk memutuskan apakah data sampel memberi bukti yang cukup untuk menolak suatu anggapan (hipotesis) tentang populasi. Logikanya mirip pengadilan: terdakwa dianggap tidak bersalah sampai ada bukti kuat yang meyakinkan sebaliknya.
+:::
 
 | Pengadilan | Uji Hipotesis |
 |:---|:---|
@@ -87,7 +87,9 @@ Jika mesin benar, rata-rata yang meleset **2,4 gram atau lebih** (ke arah mana p
 
 ## Merumuskan Hipotesis
 
-> **Definisi.** *Hipotesis* adalah pernyataan tentang **parameter populasi** (misalnya rata-rata $\mu$) yang dapat diuji dengan data. Merumuskan hipotesis berarti mengubah pertanyaan penelitian menjadi dua pernyataan yang saling berlawanan: $H_0$ dan $H_1$.
+::: {.definisi}
+**Definisi.** *Hipotesis* adalah pernyataan tentang **parameter populasi** (misalnya rata-rata $\mu$) yang dapat diuji dengan data. Merumuskan hipotesis berarti mengubah pertanyaan penelitian menjadi dua pernyataan yang saling berlawanan: $H_0$ dan $H_1$.
+:::
 
 ### Hipotesis Nol dan Alternatif
 
@@ -131,15 +133,15 @@ Setiap uji hipotesis disusun dari beberapa komponen: tingkat signifikansi ($\alp
 
 ### Tingkat Signifikansi ($\alpha$)
 
-> **Definisi.** *Tingkat signifikansi* ($\alpha$) adalah **batas peluang kesalahan Tipe I** yang bersedia kita tanggung, yaitu peluang menolak $H_0$ padahal $H_0$ benar.
-
-Nilai yang umum: 0,05; 0,01; atau 0,10. $\alpha$ **ditetapkan sebelum** data dianalisis, berdasarkan seberapa mahal akibat kesalahan Tipe I.
+$\alpha$ adalah **batas peluang kesalahan Tipe I** yang bersedia kita tanggung – peluang menolak $H_0$ padahal $H_0$ benar. Nilai yang umum: 0,05; 0,01; atau 0,10. $\alpha$ **ditetapkan sebelum** data dianalisis, berdasarkan seberapa mahal akibat kesalahan Tipe I.
 
 **Analogi:** $\alpha$ seperti standar “tanpa keraguan yang wajar” di pengadilan. Makin ketat standarnya ($\alpha$ makin kecil), makin sulit $H_0$ ditolak.
 
 ### Statistik Uji
 
-> **Definisi.** *Standard error* (SE) adalah ukuran seberapa jauh rata-rata sampel biasanya bergeser dari mean populasi karena kebetulan sampling. Untuk satu sampel, $SE = \sigma/\sqrt{n}$; makin besar $n$, makin kecil SE. *Statistik uji* adalah angka yang meringkas seberapa jauh data menyimpang dari $H_0$, diukur dalam satuan SE.
+::: {.definisi}
+**Definisi.** *Standard error* (SE) adalah ukuran seberapa jauh rata-rata sampel biasanya bergeser dari mean populasi karena kebetulan sampling. Untuk satu sampel, $SE = \sigma/\sqrt{n}$; makin besar $n$, makin kecil SE.
+:::
 
 Statistik uji mengukur **seberapa jauh** estimasi sampel dari nilai $H_0$, dalam satuan *standard error*:
 
@@ -155,7 +157,7 @@ Rata-rata sampel berada 2.4 *standard error* di bawah nilai yang diklaim.
 
 ### Nilai Kritis dan Daerah Penolakan
 
-> **Definisi.** *Nilai kritis* adalah batas yang memisahkan daerah “tidak mengejutkan” dan **daerah penolakan**, ditentukan oleh $\alpha$ dan arah uji. Bila statistik uji jatuh di daerah penolakan, $H_0$ ditolak.
+**Nilai kritis** adalah batas yang memisahkan daerah “tidak mengejutkan” dan daerah penolakan, ditentukan oleh $\alpha$ dan arah uji.
 
 ```{r}
 # alpha = taraf signifikansi (peluang kesalahan Tipe I yang kita terima)
@@ -205,7 +207,7 @@ Daerah merah adalah **daerah penolakan**, luasnya $\alpha = 0{,}05$. Pada uji du
 
 ### P-Value
 
-> **Definisi.** *P-value* adalah peluang memperoleh statistik uji **seekstrem atau lebih ekstrem** daripada yang teramati, **dengan asumsi $H_0$ benar**. Makin kecil *p-value*, makin kuat bukti melawan $H_0$.
+> ***P-value*** adalah peluang memperoleh statistik uji **seekstrem atau lebih ekstrem** daripada yang teramati, **dengan asumsi $H_0$ benar**.
 
 | Arah uji | *P-value* |
 |:---|:---|
@@ -337,7 +339,9 @@ uji_z(xbar = 50.1, mu0 = 48, sigma = 10, n = 50, arah = "kanan")
 
 ## Hubungan Uji Dua Arah dan Selang Kepercayaan
 
-> **Definisi.** *Selang kepercayaan* (*confidence interval*, CI) adalah rentang nilai yang masuk akal untuk parameter populasi (di sini $\mu$), dihitung dari sampel. CI 95% berarti bahwa bila pengambilan sampel diulang berkali-kali, sekitar 95% selang yang terbentuk akan memuat nilai $\mu$ yang sebenarnya.
+::: {.definisi}
+**Definisi.** *Selang kepercayaan* (CI) adalah rentang nilai yang masuk akal untuk parameter populasi (di sini $\mu$), dihitung dari sampel. CI 95% berarti bahwa bila pengambilan sampel diulang berkali-kali, sekitar 95% selang yang terbentuk akan memuat nilai $\mu$ yang sebenarnya.
+:::
 
 Uji dua arah dengan taraf $\alpha$ **setara** dengan memeriksa apakah $\mu_0$ berada di dalam selang kepercayaan $(1 - \alpha) \times 100\%$:
 
@@ -383,8 +387,6 @@ Karena keputusan diambil dari sampel, kita bisa keliru. Ada dua jenis kekeliruan
 
 ### Simulasi: Kesalahan Tipe I Terjadi Sekitar $\alpha$ dari Waktu
 
-> **Definisi.** *Simulasi* adalah membuat data acak berulang kali dengan aturan yang kita ketahui, lalu melihat seberapa sering suatu uji memberi keputusan tertentu. Di sini kita tahu $H_0$ benar, sehingga setiap penolakan adalah kesalahan Tipe I.
-
 Jika mesin **benar-benar** tepat ($\mu = 250$) dan kita menguji 10.000 sampel berbeda, berapa kali kita keliru menolak $H_0$?
 
 ```{r}
@@ -417,7 +419,9 @@ Ketika $H_0$ benar, *p-value* tersebar **merata** antara 0 dan 1; sekitar 5% di 
 
 ### Simulasi: Kesalahan Tipe II dan Power
 
-> **Definisi.** *Power* adalah peluang uji mendeteksi efek yang benar-benar ada, yaitu $1 - \beta$, dengan $\beta$ peluang kesalahan Tipe II. *Power* tinggi berarti uji jarang meloloskan $H_0$ yang salah.
+::: {.definisi}
+**Definisi.** *Power* adalah peluang uji mendeteksi efek yang benar-benar ada, yaitu $1 - \beta$. *Power* tinggi berarti uji jarang meloloskan $H_0$ yang salah.
+:::
 
 Sekarang anggap mesin **benar-benar** mengisi rata-rata 248 gram ($H_0$ salah). Seberapa sering uji kita mendeteksinya?
 
@@ -503,7 +507,9 @@ Menolak atau gagal menolak $H_0$ hanyalah awal. Bagian ini membahas cara membaca
 
 ### Signifikansi Statistik vs Signifikansi Praktis
 
-> **Definisi.** *Signifikansi statistik* berarti selisih tampaknya bukan kebetulan ($p \leq \alpha$). *Signifikansi praktis* berarti selisih cukup besar untuk penting di dunia nyata. Keduanya tidak selalu sejalan.
+::: {.definisi}
+**Definisi.** *Signifikansi statistik* berarti selisih tampaknya bukan kebetulan ($p \leq \alpha$). *Signifikansi praktis* berarti selisih cukup besar untuk penting di dunia nyata. Keduanya tidak selalu sejalan.
+:::
 
 Dengan sampel sangat besar, selisih yang **sangat kecil** pun menjadi “signifikan secara statistik”.
 
@@ -535,7 +541,9 @@ Tabel berikut berisi pernyataan yang sering dianggap benar tentang *p-value*. Pe
 
 ### Bahaya Uji Berganda (P-Hacking)
 
-> **Definisi.** *Uji berganda* (*multiple testing*) adalah menguji banyak hipotesis sekaligus pada data yang sama. ***P-hacking*** adalah mencoba banyak uji atau cara analisis sampai ada yang signifikan, lalu hanya melaporkan yang “berhasil” itu. Karena tiap uji punya peluang $\alpha$ untuk keliru, makin banyak uji makin besar peluang menemukan hasil palsu.
+::: {.definisi}
+**Definisi.** *Uji berganda* adalah menguji banyak hipotesis sekaligus pada data yang sama. ***P-hacking*** adalah mencoba banyak uji atau cara analisis sampai ada yang signifikan, lalu hanya melaporkan yang “berhasil” itu. Karena tiap uji punya peluang $\alpha$ untuk keliru, makin banyak uji makin besar peluang menemukan hasil palsu.
+:::
 
 Jika kita menguji **banyak** hipotesis sekaligus – atau mencoba banyak cara analisis sampai ada yang “signifikan” – peluang setidaknya satu kesalahan Tipe I melonjak.
 
@@ -587,7 +595,9 @@ p.adjust(sort(p20)[1:3], method = "bonferroni", n = 20)
 
 **Konteks:** Sebuah perusahaan membuang air olahan ke sungai dengan baku mutu TSS (misalnya) **50 mg/L** untuk rata-rata bulanan. Regulator mengambil 30 sampel acak dalam sebulan. Dari pemantauan panjang, simpangan baku pengukuran diketahui $\sigma = 12$ mg/L.
 
-> **Definisi.** *TSS* (*Total Suspended Solids*) adalah banyaknya padatan tersuspensi dalam air (mg/L); makin tinggi, makin keruh dan tercemar. *Baku mutu* adalah batas yang diizinkan oleh peraturan.
+::: {.definisi}
+**Definisi.** *TSS* (*Total Suspended Solids*) adalah banyaknya padatan tersuspensi dalam air (mg/L); makin tinggi, makin keruh dan tercemar. **Baku mutu** adalah batas yang diizinkan oleh peraturan.
+:::
 
 ```{r}
 # mengunci angka acak
@@ -602,7 +612,9 @@ round(c(n = length(tss), Mean = mean(tss), SD = sd(tss), Median = median(tss)), 
 
 ### Langkah 1: Merumuskan Hipotesis – Siapa yang Menanggung Beban Pembuktian?
 
-> **Definisi.** *Beban pembuktian* adalah pihak yang harus menyediakan bukti kuat. Pada uji hipotesis, beban ada pada $H_1$: $H_0$ dianggap benar sampai ada bukti kuat sebaliknya. Karena itu, siapa yang ditaruh di $H_0$ menentukan siapa yang diuntungkan oleh keraguan.
+::: {.definisi}
+**Definisi.** *Beban pembuktian* adalah pihak yang harus menyediakan bukti kuat. Pada uji hipotesis, beban ada pada $H_1$: $H_0$ dianggap benar sampai ada bukti kuat sebaliknya. Karena itu, siapa yang ditaruh di $H_0$ menentukan siapa yang diuntungkan oleh keraguan.
+:::
 
 Ada dua cara merumuskan hipotesis, dan pilihannya **bukan sekadar teknis**:
 
@@ -675,7 +687,7 @@ Bagian ini melatih seluruh alur uji hipotesis pada satu kasus, dari merumuskan h
 ```{r}
 # mengunci angka acak
 set.seed(3)
-# simulasi umur 40 unit baterai (rata-rata 19,3, SD 2,5)
+# simulasi umur 40 mahasiswa (rata-rata 19,3, SD 2,5)
 umur <- round(rnorm(40, mean = 19.3, sd = 2.5), 1)
 # ringkasan: n, mean, SD
 round(c(n = length(umur), Mean = mean(umur), SD = sd(umur)), 3)
@@ -818,7 +830,7 @@ Daftar fungsi R yang dipakai di bab ini beserta kegunaannya, sebagai contekan ce
 | `qnorm(1 - alpha/2)`, `qnorm(1 - alpha)`, `qnorm(alpha)` | Nilai kritis z dua arah, kanan, kiri |
 | `pnorm(z)` | $P(Z \leq z)$; dasar *p-value* |
 | `2 * (1 - pnorm(abs(z)))` | *P-value* dua arah |
-| `1 - pnorm(z)` / `pnorm(z)` | *P-value* satu arah kanan / kiri |
+| `1 - pnorm(z) / pnorm(z)` | *P-value* satu arah kanan / kiri |
 | `dnorm(x)` | Kurva normal untuk menggambar daerah penolakan |
 | `polygon()` | Mengarsir daerah di bawah kurva |
 | `match.arg()`, `switch()` | Memilih arah uji dalam fungsi buatan |

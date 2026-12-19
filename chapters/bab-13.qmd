@@ -19,11 +19,24 @@ table thead tr th,
 table > thead > tr > th {
   text-align: center !important;
 }
+.definisi {
+  background: #FFF6E0;
+  border-left: 5px solid #F4B942;
+  border-radius: 0 8px 8px 0;
+  padding: 14px 20px;
+  margin: 18px 0;
+}
+.definisi p { margin: 0; }
+.definisi, .definisi * { color: #000000 !important; }
 </style>
 
 ## Konsep Desain Faktorial
 
-**Apa itu desain faktorial?** Rancangan penelitian yang mengombinasikan setiap taraf satu faktor dengan setiap taraf faktor lain, sehingga pengaruh kedua faktor **dan interaksinya** dapat diteliti sekaligus. **Kasus:** tim pemasaran ingin tahu apakah format iklan (Video atau Gambar) dan platform (Instagram, TikTok, YouTube) memengaruhi tingkat klik (CTR), dan apakah format terbaik **bergantung** pada platformnya.
+::: {.definisi}
+**Definisi.** *Desain faktorial* adalah rancangan penelitian yang mengombinasikan setiap taraf satu faktor dengan setiap taraf faktor lain, sehingga pengaruh kedua faktor **dan interaksinya** dapat diteliti sekaligus.
+:::
+
+**Kasus:** tim pemasaran ingin tahu apakah format iklan (Video atau Gambar) dan platform (Instagram, TikTok, YouTube) memengaruhi tingkat klik (CTR), dan apakah format terbaik **bergantung** pada platformnya.
 
 | Istilah | Arti | Contoh iklan |
 |---|---|---|
@@ -67,11 +80,15 @@ table(iklan$format, iklan$platform)   # desain seimbang: 5 per sel
 
 ## Efek Utama dan Efek Interaksi
 
-**Efek utama** adalah pengaruh rata-rata satu faktor, dirata-ratakan atas faktor lain. **Efek interaksi** adalah kondisi ketika pengaruh satu faktor **bergantung** pada taraf faktor lain. Keduanya dapat dilihat dari tabel mean dan plot interaksi.
+::: {.definisi}
+**Definisi.** **Efek utama** adalah pengaruh rata-rata satu faktor, dirata-ratakan atas faktor lain. **Efek interaksi** adalah kondisi ketika pengaruh satu faktor **bergantung** pada taraf faktor lain. Keduanya dapat dilihat dari tabel mean dan plot interaksi.
+:::
 
 ### Tabel Mean Sel dan Mean Marginal
 
-**Apa itu mean sel dan mean marginal?** *Mean sel* adalah rata-rata satu kombinasi (misalnya Video–TikTok). *Mean marginal* adalah rata-rata satu taraf faktor setelah dirata-ratakan atas taraf faktor lain, yaitu rata-rata satu baris atau satu kolom.
+::: {.definisi}
+**Definisi.** *Mean sel* adalah rata-rata satu kombinasi (misalnya Video–TikTok). *Mean marginal* adalah rata-rata satu taraf faktor setelah dirata-ratakan atas taraf faktor lain, yaitu rata-rata satu baris atau satu kolom.
+:::
 
 ```{r}
 # Tabel mean sel dan mean marginal CTR
@@ -100,7 +117,9 @@ Keunggulan video jauh lebih besar di TikTok daripada di Instagram. Selisih yang 
 
 ### Plot Interaksi
 
-**Apa itu plot interaksi?** Grafik mean sel yang membantu melihat interaksi secara visual. Plot interaksi menggambar mean sel: satu garis untuk setiap taraf faktor A, di sepanjang taraf faktor B.
+::: {.definisi}
+**Definisi.** *Plot interaksi* adalah grafik mean sel yang membantu melihat interaksi secara visual. Plot interaksi menggambar mean sel: satu garis untuk setiap taraf faktor A, di sepanjang taraf faktor B.
+:::
 
 ```{r}
 # Plot interaksi: satu garis per format, sumbu-x = platform, sumbu-y = rata-rata CTR
@@ -153,7 +172,9 @@ Pada pola **bersilangan**, rata-rata marginal A1 dan A2 **sama persis** – efek
 
 ## Model dan Dekomposisi Variasi
 
-**Apa itu model Two-Way ANOVA?** Persamaan yang menyatakan setiap observasi sebagai gabungan mean keseluruhan, efek faktor A, efek faktor B, efek interaksi, dan galat acak. Model inilah yang kemudian diuji dengan statistik F.
+::: {.definisi}
+**Definisi.** *Model Two-Way ANOVA* adalah persamaan yang menyatakan setiap observasi sebagai gabungan mean keseluruhan, efek faktor A, efek faktor B, efek interaksi, dan galat acak. Model inilah yang kemudian diuji dengan statistik F.
+:::
 
 ### Model Two-Way ANOVA
 
@@ -177,7 +198,9 @@ Two-Way ANOVA menguji tiga pasang hipotesis sekaligus, masing-masing dengan stat
 
 ### Dekomposisi (Desain Seimbang)
 
-**Apa itu dekomposisi variasi?** Memecah variasi total (SST) menjadi empat bagian: SSA (faktor A), SSB (faktor B), SSAB (interaksi), dan SSE (galat), sehingga $SST = SSA + SSB + SSAB + SSE$.
+::: {.definisi}
+**Definisi.** *Dekomposisi variasi* adalah memecah variasi total (SST) menjadi empat bagian: SSA (faktor A), SSB (faktor B), SSAB (interaksi), dan SSE (galat), sehingga $SST = SSA + SSB + SSAB + SSE$.
+:::
 
 Notasi: $\bar{y}$ = grand mean; $\bar{y}_{i\cdot}$ = mean taraf $i$ faktor A; $\bar{y}_{\cdot j}$ = mean taraf $j$ faktor B; $\bar{y}_{ij}$ = mean sel.
 
@@ -195,7 +218,9 @@ Suku interaksi mengukur seberapa jauh mean sel menyimpang dari yang diprediksi o
 
 ## Tabel Two-Way ANOVA
 
-**Apa itu tabel Two-Way ANOVA?** Ringkasan SS, df, MS, F, dan p-value untuk tiga efek (A, B, dan A × B) serta galat. Setiap efek diuji dengan $F = MS_{\text{efek}} / MSE$.
+::: {.definisi}
+**Definisi.** *Tabel Two-Way ANOVA* adalah ringkasan SS, df, MS, F, dan p-value untuk tiga efek (A, B, dan A × B) serta galat. Setiap efek diuji dengan $F = MS_{\text{efek}} / MSE$.
+:::
 
 ### Perhitungan Manual
 
@@ -253,7 +278,9 @@ Hasilnya identik dengan perhitungan manual.
 
 ### Besar Efek: Partial Eta Squared
 
-**Apa itu partial eta squared?** Pada desain dengan beberapa faktor, besar efek yang umum dilaporkan adalah *partial eta squared*: proporsi variasi yang dijelaskan sebuah efek, dari variasi efek itu ditambah galat.
+::: {.definisi}
+**Definisi.** Pada desain dengan beberapa faktor, besar efek yang umum dilaporkan adalah *partial eta squared*: proporsi variasi yang dijelaskan sebuah efek, dari variasi efek itu ditambah galat.
+:::
 
 $$\eta^2_p = \frac{SS_{\text{efek}}}{SS_{\text{efek}} + SSE}$$
 
@@ -284,7 +311,9 @@ Pada contoh iklan, interaksi signifikan. Menyatakan “video lebih baik daripada
 
 ### Simple Effects: Efek Format di Setiap Platform
 
-**Apa itu simple effects?** Efek satu faktor pada **satu taraf tertentu** faktor lain (misalnya efek format hanya di TikTok). Dipakai setelah interaksi signifikan untuk menjelaskan di mana efek itu besar atau kecil.
+::: {.definisi}
+**Definisi.** *Simple effects* adalah efek satu faktor pada **satu taraf tertentu** faktor lain (misalnya efek format hanya di TikTok). Dipakai setelah interaksi signifikan untuk menjelaskan di mana efek itu besar atau kecil.
+:::
 
 Salah satu cara sederhana adalah menguji efek format di dalam setiap platform. Agar konsisten dengan model, taksiran galat memakai MSE dari model lengkap.
 
@@ -360,7 +389,9 @@ round(max(sd_sel) / min(sd_sel), 2)       # rasio di bawah 2 dianggap aman
 
 ### Data Tidak Seimbang: Urutan Faktor Berpengaruh
 
-**Apa itu SS Type I?** SS *berurutan*: tiap efek dihitung setelah efek yang ditulis lebih dulu pada formula, sehingga pada data tidak seimbang hasilnya bergantung pada urutan penulisan.
+::: {.definisi}
+**Definisi.** *SS Type I* adalah SS *berurutan*: tiap efek dihitung setelah efek yang ditulis lebih dulu pada formula, sehingga pada data tidak seimbang hasilnya bergantung pada urutan penulisan.
+:::
 
 Pada desain **seimbang**, SS setiap efek tidak bergantung pada urutan faktor dalam formula. Pada desain **tidak seimbang**, `aov()` memakai SS **berurutan** (*Type I*), sehingga hasil efek utama dapat berubah jika urutan faktor ditukar.
 

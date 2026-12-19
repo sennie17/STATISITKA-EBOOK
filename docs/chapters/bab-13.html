@@ -346,10 +346,22 @@ table thead tr th,
 table > thead > tr > th {
   text-align: center !important;
 }
+.definisi {
+  background: #FFF6E0;
+  border-left: 5px solid #F4B942;
+  border-radius: 0 8px 8px 0;
+  padding: 14px 20px;
+  margin: 18px 0;
+}
+.definisi p { margin: 0; }
+.definisi, .definisi * { color: #000000 !important; }
 </style>
 <section id="konsep-desain-faktorial" class="level2" data-number="10.1">
 <h2 data-number="10.1" class="anchored" data-anchor-id="konsep-desain-faktorial"><span class="header-section-number">10.1</span> Konsep Desain Faktorial</h2>
-<p><strong>Apa itu desain faktorial?</strong> Rancangan penelitian yang mengombinasikan setiap taraf satu faktor dengan setiap taraf faktor lain, sehingga pengaruh kedua faktor <strong>dan interaksinya</strong> dapat diteliti sekaligus. <strong>Kasus:</strong> tim pemasaran ingin tahu apakah format iklan (Video atau Gambar) dan platform (Instagram, TikTok, YouTube) memengaruhi tingkat klik (CTR), dan apakah format terbaik <strong>bergantung</strong> pada platformnya.</p>
+<div class="definisi">
+<p><strong>Definisi.</strong> <em>Desain faktorial</em> adalah rancangan penelitian yang mengombinasikan setiap taraf satu faktor dengan setiap taraf faktor lain, sehingga pengaruh kedua faktor <strong>dan interaksinya</strong> dapat diteliti sekaligus.</p>
+</div>
+<p><strong>Kasus:</strong> tim pemasaran ingin tahu apakah format iklan (Video atau Gambar) dan platform (Instagram, TikTok, YouTube) memengaruhi tingkat klik (CTR), dan apakah format terbaik <strong>bergantung</strong> pada platformnya.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -439,10 +451,14 @@ table > thead > tr > th {
 </section>
 <section id="efek-utama-dan-efek-interaksi" class="level2" data-number="10.2">
 <h2 data-number="10.2" class="anchored" data-anchor-id="efek-utama-dan-efek-interaksi"><span class="header-section-number">10.2</span> Efek Utama dan Efek Interaksi</h2>
-<p><strong>Efek utama</strong> adalah pengaruh rata-rata satu faktor, dirata-ratakan atas faktor lain. <strong>Efek interaksi</strong> adalah kondisi ketika pengaruh satu faktor <strong>bergantung</strong> pada taraf faktor lain. Keduanya dapat dilihat dari tabel mean dan plot interaksi.</p>
+<div class="definisi">
+<p><strong>Definisi.</strong> <strong>Efek utama</strong> adalah pengaruh rata-rata satu faktor, dirata-ratakan atas faktor lain. <strong>Efek interaksi</strong> adalah kondisi ketika pengaruh satu faktor <strong>bergantung</strong> pada taraf faktor lain. Keduanya dapat dilihat dari tabel mean dan plot interaksi.</p>
+</div>
 <section id="tabel-mean-sel-dan-mean-marginal" class="level3" data-number="10.2.1">
 <h3 data-number="10.2.1" class="anchored" data-anchor-id="tabel-mean-sel-dan-mean-marginal"><span class="header-section-number">10.2.1</span> Tabel Mean Sel dan Mean Marginal</h3>
-<p><strong>Apa itu mean sel dan mean marginal?</strong> <em>Mean sel</em> adalah rata-rata satu kombinasi (misalnya Video–TikTok). <em>Mean marginal</em> adalah rata-rata satu taraf faktor setelah dirata-ratakan atas taraf faktor lain, yaitu rata-rata satu baris atau satu kolom.</p>
+<div class="definisi">
+<p><strong>Definisi.</strong> <em>Mean sel</em> adalah rata-rata satu kombinasi (misalnya Video–TikTok). <em>Mean marginal</em> adalah rata-rata satu taraf faktor setelah dirata-ratakan atas taraf faktor lain, yaitu rata-rata satu baris atau satu kolom.</p>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabel mean sel dan mean marginal CTR</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># tapply(): mean CTR untuk tiap kombinasi format x platform (mean sel)</span></span>
@@ -508,7 +524,9 @@ table > thead > tr > th {
 </section>
 <section id="plot-interaksi" class="level3" data-number="10.2.2">
 <h3 data-number="10.2.2" class="anchored" data-anchor-id="plot-interaksi"><span class="header-section-number">10.2.2</span> Plot Interaksi</h3>
-<p><strong>Apa itu plot interaksi?</strong> Grafik mean sel yang membantu melihat interaksi secara visual. Plot interaksi menggambar mean sel: satu garis untuk setiap taraf faktor A, di sepanjang taraf faktor B.</p>
+<div class="definisi">
+<p><strong>Definisi.</strong> <em>Plot interaksi</em> adalah grafik mean sel yang membantu melihat interaksi secara visual. Plot interaksi menggambar mean sel: satu garis untuk setiap taraf faktor A, di sepanjang taraf faktor B.</p>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot interaksi: satu garis per format, sumbu-x = platform, sumbu-y = rata-rata CTR</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">interaction.plot</span>(<span class="at">x.factor =</span> iklan<span class="sc">$</span>platform,      <span class="co"># faktor pada sumbu-x</span></span>
@@ -567,7 +585,9 @@ table > thead > tr > th {
 </section>
 <section id="model-dan-dekomposisi-variasi" class="level2" data-number="10.3">
 <h2 data-number="10.3" class="anchored" data-anchor-id="model-dan-dekomposisi-variasi"><span class="header-section-number">10.3</span> Model dan Dekomposisi Variasi</h2>
-<p><strong>Apa itu model Two-Way ANOVA?</strong> Persamaan yang menyatakan setiap observasi sebagai gabungan mean keseluruhan, efek faktor A, efek faktor B, efek interaksi, dan galat acak. Model inilah yang kemudian diuji dengan statistik F.</p>
+<div class="definisi">
+<p><strong>Definisi.</strong> <em>Model Two-Way ANOVA</em> adalah persamaan yang menyatakan setiap observasi sebagai gabungan mean keseluruhan, efek faktor A, efek faktor B, efek interaksi, dan galat acak. Model inilah yang kemudian diuji dengan statistik F.</p>
+</div>
 <section id="model-two-way-anova" class="level3" data-number="10.3.1">
 <h3 data-number="10.3.1" class="anchored" data-anchor-id="model-two-way-anova"><span class="header-section-number">10.3.1</span> Model Two-Way ANOVA</h3>
 <p><span class="math display">\[y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \varepsilon_{ijk}\]</span></p>
@@ -612,7 +632,9 @@ table > thead > tr > th {
 </section>
 <section id="dekomposisi-desain-seimbang" class="level3" data-number="10.3.3">
 <h3 data-number="10.3.3" class="anchored" data-anchor-id="dekomposisi-desain-seimbang"><span class="header-section-number">10.3.3</span> Dekomposisi (Desain Seimbang)</h3>
-<p><strong>Apa itu dekomposisi variasi?</strong> Memecah variasi total (SST) menjadi empat bagian: SSA (faktor A), SSB (faktor B), SSAB (interaksi), dan SSE (galat), sehingga <span class="math inline">\(SST = SSA + SSB + SSAB + SSE\)</span>.</p>
+<div class="definisi">
+<p><strong>Definisi.</strong> <em>Dekomposisi variasi</em> adalah memecah variasi total (SST) menjadi empat bagian: SSA (faktor A), SSB (faktor B), SSAB (interaksi), dan SSE (galat), sehingga <span class="math inline">\(SST = SSA + SSB + SSAB + SSE\)</span>.</p>
+</div>
 <p>Notasi: <span class="math inline">\(\bar{y}\)</span> = grand mean; <span class="math inline">\(\bar{y}_{i\cdot}\)</span> = mean taraf <span class="math inline">\(i\)</span> faktor A; <span class="math inline">\(\bar{y}_{\cdot j}\)</span> = mean taraf <span class="math inline">\(j\)</span> faktor B; <span class="math inline">\(\bar{y}_{ij}\)</span> = mean sel.</p>
 <table class="caption-top table">
 <colgroup>
@@ -661,7 +683,9 @@ table > thead > tr > th {
 </section>
 <section id="tabel-two-way-anova" class="level2" data-number="10.4">
 <h2 data-number="10.4" class="anchored" data-anchor-id="tabel-two-way-anova"><span class="header-section-number">10.4</span> Tabel Two-Way ANOVA</h2>
-<p><strong>Apa itu tabel Two-Way ANOVA?</strong> Ringkasan SS, df, MS, F, dan p-value untuk tiga efek (A, B, dan A × B) serta galat. Setiap efek diuji dengan <span class="math inline">\(F = MS_{\text{efek}} / MSE\)</span>.</p>
+<div class="definisi">
+<p><strong>Definisi.</strong> <em>Tabel Two-Way ANOVA</em> adalah ringkasan SS, df, MS, F, dan p-value untuk tiga efek (A, B, dan A × B) serta galat. Setiap efek diuji dengan <span class="math inline">\(F = MS_{\text{efek}} / MSE\)</span>.</p>
+</div>
 <section id="perhitungan-manual" class="level3" data-number="10.4.1">
 <h3 data-number="10.4.1" class="anchored" data-anchor-id="perhitungan-manual"><span class="header-section-number">10.4.1</span> Perhitungan Manual</h3>
 <p><strong>Cara kerja:</strong> hitung mean (keseluruhan, tiap taraf, dan tiap sel), lalu hitung SS tiap sumber, dan periksa bahwa jumlahnya sama dengan SST.</p>
@@ -773,7 +797,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </section>
 <section id="besar-efek-partial-eta-squared" class="level3" data-number="10.4.3">
 <h3 data-number="10.4.3" class="anchored" data-anchor-id="besar-efek-partial-eta-squared"><span class="header-section-number">10.4.3</span> Besar Efek: Partial Eta Squared</h3>
-<p><strong>Apa itu partial eta squared?</strong> Pada desain dengan beberapa faktor, besar efek yang umum dilaporkan adalah <em>partial eta squared</em>: proporsi variasi yang dijelaskan sebuah efek, dari variasi efek itu ditambah galat.</p>
+<div class="definisi">
+<p><strong>Definisi.</strong> Pada desain dengan beberapa faktor, besar efek yang umum dilaporkan adalah <em>partial eta squared</em>: proporsi variasi yang dijelaskan sebuah efek, dari variasi efek itu ditambah galat.</p>
+</div>
 <p><span class="math display">\[\eta^2_p = \frac{SS_{\text{efek}}}{SS_{\text{efek}} + SSE}\]</span></p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Partial eta squared untuk format, platform, dan interaksi (SS[1:3] = tiga efek; SSE = galat)</span></span>
@@ -828,7 +854,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </section>
 <section id="simple-effects-efek-format-di-setiap-platform" class="level3" data-number="10.5.2">
 <h3 data-number="10.5.2" class="anchored" data-anchor-id="simple-effects-efek-format-di-setiap-platform"><span class="header-section-number">10.5.2</span> Simple Effects: Efek Format di Setiap Platform</h3>
-<p><strong>Apa itu simple effects?</strong> Efek satu faktor pada <strong>satu taraf tertentu</strong> faktor lain (misalnya efek format hanya di TikTok). Dipakai setelah interaksi signifikan untuk menjelaskan di mana efek itu besar atau kecil.</p>
+<div class="definisi">
+<p><strong>Definisi.</strong> <em>Simple effects</em> adalah efek satu faktor pada <strong>satu taraf tertentu</strong> faktor lain (misalnya efek format hanya di TikTok). Dipakai setelah interaksi signifikan untuk menjelaskan di mana efek itu besar atau kecil.</p>
+</div>
 <p>Salah satu cara sederhana adalah menguji efek format di dalam setiap platform. Agar konsisten dengan model, taksiran galat memakai MSE dari model lengkap.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Simple effects: uji selisih Video - Gambar di dalam setiap platform</span></span>
@@ -995,7 +1023,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </section>
 <section id="data-tidak-seimbang-urutan-faktor-berpengaruh" class="level3" data-number="10.6.2">
 <h3 data-number="10.6.2" class="anchored" data-anchor-id="data-tidak-seimbang-urutan-faktor-berpengaruh"><span class="header-section-number">10.6.2</span> Data Tidak Seimbang: Urutan Faktor Berpengaruh</h3>
-<p><strong>Apa itu SS Type I?</strong> SS <em>berurutan</em>: tiap efek dihitung setelah efek yang ditulis lebih dulu pada formula, sehingga pada data tidak seimbang hasilnya bergantung pada urutan penulisan.</p>
+<div class="definisi">
+<p><strong>Definisi.</strong> <em>SS Type I</em> adalah SS <em>berurutan</em>: tiap efek dihitung setelah efek yang ditulis lebih dulu pada formula, sehingga pada data tidak seimbang hasilnya bergantung pada urutan penulisan.</p>
+</div>
 <p>Pada desain <strong>seimbang</strong>, SS setiap efek tidak bergantung pada urutan faktor dalam formula. Pada desain <strong>tidak seimbang</strong>, <code>aov()</code> memakai SS <strong>berurutan</strong> (<em>Type I</em>), sehingga hasil efek utama dapat berubah jika urutan faktor ditukar.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Membuat data tidak seimbang dengan membuang 7 observasi acak</span></span>

@@ -348,23 +348,21 @@ window.Quarto = {
 
 
 <style>
-/* Kotak Definisi: latar krem + garis oranye di kiri (sama seperti bab lain) */
-blockquote {
-  background: #fff5dc;
-  border-left: 5px solid #f0b429;
-  border-radius: 8px;
+.definisi {
+  background: #FFF6E0;
+  border-left: 5px solid #F4B942;
+  border-radius: 0 8px 8px 0;
   padding: 14px 20px;
-  margin: 1em 0;
-  color: #5b6472;
-  text-align: justify;
+  margin: 18px 0;
 }
-blockquote p { margin: 0; }
+.definisi p { margin: 0; }
+.definisi, .definisi * { color: #000000 !important; }
 </style>
 <section id="logika-uji-hipotesis" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="logika-uji-hipotesis"><span class="header-section-number">7.1</span> Logika Uji Hipotesis</h2>
-<blockquote class="blockquote">
+<div class="definisi">
 <p><strong>Definisi.</strong> <em>Uji hipotesis</em> adalah prosedur untuk memutuskan apakah data sampel memberi bukti yang cukup untuk menolak suatu anggapan (hipotesis) tentang populasi. Logikanya mirip pengadilan: terdakwa dianggap tidak bersalah sampai ada bukti kuat yang meyakinkan sebaliknya.</p>
-</blockquote>
+</div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -458,9 +456,9 @@ blockquote p { margin: 0; }
 </section>
 <section id="merumuskan-hipotesis" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="merumuskan-hipotesis"><span class="header-section-number">7.2</span> Merumuskan Hipotesis</h2>
-<blockquote class="blockquote">
+<div class="definisi">
 <p><strong>Definisi.</strong> <em>Hipotesis</em> adalah pernyataan tentang <strong>parameter populasi</strong> (misalnya rata-rata <span class="math inline">\(\mu\)</span>) yang dapat diuji dengan data. Merumuskan hipotesis berarti mengubah pertanyaan penelitian menjadi dua pernyataan yang saling berlawanan: <span class="math inline">\(H_0\)</span> dan <span class="math inline">\(H_1\)</span>.</p>
-</blockquote>
+</div>
 <section id="hipotesis-nol-dan-alternatif" class="level3" data-number="7.2.1">
 <h3 data-number="7.2.1" class="anchored" data-anchor-id="hipotesis-nol-dan-alternatif"><span class="header-section-number">7.2.1</span> Hipotesis Nol dan Alternatif</h3>
 <p><strong>Cara memahami:</strong> <span class="math inline">\(H_0\)</span> adalah keadaan “tidak ada apa-apa” (status quo), sedangkan <span class="math inline">\(H_1\)</span> adalah hal yang ingin dibuktikan. <strong>Contoh:</strong> pada mesin kopi, <span class="math inline">\(H_0: \mu = 250\)</span> (mesin tepat) dan <span class="math inline">\(H_1: \mu \neq 250\)</span> (mesin meleset).</p>
@@ -578,17 +576,14 @@ blockquote p { margin: 0; }
 <p>Setiap uji hipotesis disusun dari beberapa komponen: tingkat signifikansi (<span class="math inline">\(\alpha\)</span>), statistik uji, nilai kritis atau daerah penolakan, dan <em>p-value</em>. Berikut arti dan cara menghitung masing-masing.</p>
 <section id="tingkat-signifikansi-alpha" class="level3" data-number="7.3.1">
 <h3 data-number="7.3.1" class="anchored" data-anchor-id="tingkat-signifikansi-alpha"><span class="header-section-number">7.3.1</span> Tingkat Signifikansi (<span class="math inline">\(\alpha\)</span>)</h3>
-<blockquote class="blockquote">
-<p><strong>Definisi.</strong> <em>Tingkat signifikansi</em> (<span class="math inline">\(\alpha\)</span>) adalah <strong>batas peluang kesalahan Tipe I</strong> yang bersedia kita tanggung, yaitu peluang menolak <span class="math inline">\(H_0\)</span> padahal <span class="math inline">\(H_0\)</span> benar.</p>
-</blockquote>
-<p>Nilai yang umum: 0,05; 0,01; atau 0,10. <span class="math inline">\(\alpha\)</span> <strong>ditetapkan sebelum</strong> data dianalisis, berdasarkan seberapa mahal akibat kesalahan Tipe I.</p>
+<p><span class="math inline">\(\alpha\)</span> adalah <strong>batas peluang kesalahan Tipe I</strong> yang bersedia kita tanggung – peluang menolak <span class="math inline">\(H_0\)</span> padahal <span class="math inline">\(H_0\)</span> benar. Nilai yang umum: 0,05; 0,01; atau 0,10. <span class="math inline">\(\alpha\)</span> <strong>ditetapkan sebelum</strong> data dianalisis, berdasarkan seberapa mahal akibat kesalahan Tipe I.</p>
 <p><strong>Analogi:</strong> <span class="math inline">\(\alpha\)</span> seperti standar “tanpa keraguan yang wajar” di pengadilan. Makin ketat standarnya (<span class="math inline">\(\alpha\)</span> makin kecil), makin sulit <span class="math inline">\(H_0\)</span> ditolak.</p>
 </section>
 <section id="statistik-uji" class="level3" data-number="7.3.2">
 <h3 data-number="7.3.2" class="anchored" data-anchor-id="statistik-uji"><span class="header-section-number">7.3.2</span> Statistik Uji</h3>
-<blockquote class="blockquote">
-<p><strong>Definisi.</strong> <em>Standard error</em> (SE) adalah ukuran seberapa jauh rata-rata sampel biasanya bergeser dari mean populasi karena kebetulan sampling. Untuk satu sampel, <span class="math inline">\(SE = \sigma/\sqrt{n}\)</span>; makin besar <span class="math inline">\(n\)</span>, makin kecil SE. <em>Statistik uji</em> adalah angka yang meringkas seberapa jauh data menyimpang dari <span class="math inline">\(H_0\)</span>, diukur dalam satuan SE.</p>
-</blockquote>
+<div class="definisi">
+<p><strong>Definisi.</strong> <em>Standard error</em> (SE) adalah ukuran seberapa jauh rata-rata sampel biasanya bergeser dari mean populasi karena kebetulan sampling. Untuk satu sampel, <span class="math inline">\(SE = \sigma/\sqrt{n}\)</span>; makin besar <span class="math inline">\(n\)</span>, makin kecil SE.</p>
+</div>
 <p>Statistik uji mengukur <strong>seberapa jauh</strong> estimasi sampel dari nilai <span class="math inline">\(H_0\)</span>, dalam satuan <em>standard error</em>:</p>
 <p><span class="math display">\[\text{statistik uji} = \frac{\text{estimasi} - \text{nilai di } H_0}{SE} \qquad\qquad z = \frac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}\]</span></p>
 <div class="cell" data-layout-align="center">
@@ -603,9 +598,7 @@ blockquote p { margin: 0; }
 </section>
 <section id="nilai-kritis-dan-daerah-penolakan" class="level3" data-number="7.3.3">
 <h3 data-number="7.3.3" class="anchored" data-anchor-id="nilai-kritis-dan-daerah-penolakan"><span class="header-section-number">7.3.3</span> Nilai Kritis dan Daerah Penolakan</h3>
-<blockquote class="blockquote">
-<p><strong>Definisi.</strong> <em>Nilai kritis</em> adalah batas yang memisahkan daerah “tidak mengejutkan” dan <strong>daerah penolakan</strong>, ditentukan oleh <span class="math inline">\(\alpha\)</span> dan arah uji. Bila statistik uji jatuh di daerah penolakan, <span class="math inline">\(H_0\)</span> ditolak.</p>
-</blockquote>
+<p><strong>Nilai kritis</strong> adalah batas yang memisahkan daerah “tidak mengejutkan” dan daerah penolakan, ditentukan oleh <span class="math inline">\(\alpha\)</span> dan arah uji.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># alpha = taraf signifikansi (peluang kesalahan Tipe I yang kita terima)</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
@@ -661,7 +654,7 @@ blockquote p { margin: 0; }
 <section id="p-value" class="level3" data-number="7.3.4">
 <h3 data-number="7.3.4" class="anchored" data-anchor-id="p-value"><span class="header-section-number">7.3.4</span> P-Value</h3>
 <blockquote class="blockquote">
-<p><strong>Definisi.</strong> <em>P-value</em> adalah peluang memperoleh statistik uji <strong>seekstrem atau lebih ekstrem</strong> daripada yang teramati, <strong>dengan asumsi <span class="math inline">\(H_0\)</span> benar</strong>. Makin kecil <em>p-value</em>, makin kuat bukti melawan <span class="math inline">\(H_0\)</span>.</p>
+<p><strong><em>P-value</em></strong> adalah peluang memperoleh statistik uji <strong>seekstrem atau lebih ekstrem</strong> daripada yang teramati, <strong>dengan asumsi <span class="math inline">\(H_0\)</span> benar</strong>.</p>
 </blockquote>
 <table class="caption-top table">
 <thead>
@@ -884,9 +877,9 @@ blockquote p { margin: 0; }
 </section>
 <section id="hubungan-uji-dua-arah-dan-selang-kepercayaan" class="level2" data-number="7.5">
 <h2 data-number="7.5" class="anchored" data-anchor-id="hubungan-uji-dua-arah-dan-selang-kepercayaan"><span class="header-section-number">7.5</span> Hubungan Uji Dua Arah dan Selang Kepercayaan</h2>
-<blockquote class="blockquote">
-<p><strong>Definisi.</strong> <em>Selang kepercayaan</em> (<em>confidence interval</em>, CI) adalah rentang nilai yang masuk akal untuk parameter populasi (di sini <span class="math inline">\(\mu\)</span>), dihitung dari sampel. CI 95% berarti bahwa bila pengambilan sampel diulang berkali-kali, sekitar 95% selang yang terbentuk akan memuat nilai <span class="math inline">\(\mu\)</span> yang sebenarnya.</p>
-</blockquote>
+<div class="definisi">
+<p><strong>Definisi.</strong> <em>Selang kepercayaan</em> (CI) adalah rentang nilai yang masuk akal untuk parameter populasi (di sini <span class="math inline">\(\mu\)</span>), dihitung dari sampel. CI 95% berarti bahwa bila pengambilan sampel diulang berkali-kali, sekitar 95% selang yang terbentuk akan memuat nilai <span class="math inline">\(\mu\)</span> yang sebenarnya.</p>
+</div>
 <p>Uji dua arah dengan taraf <span class="math inline">\(\alpha\)</span> <strong>setara</strong> dengan memeriksa apakah <span class="math inline">\(\mu_0\)</span> berada di dalam selang kepercayaan <span class="math inline">\((1 - \alpha) \times 100\%\)</span>:</p>
 <ul>
 <li><span class="math inline">\(\mu_0\)</span> <strong>di luar</strong> CI 95% <span class="math inline">\(\Longleftrightarrow\)</span> tolak <span class="math inline">\(H_0\)</span> pada <span class="math inline">\(\alpha = 0{,}05\)</span> (dua arah).</li>
@@ -982,9 +975,6 @@ blockquote p { margin: 0; }
 </section>
 <section id="simulasi-kesalahan-tipe-i-terjadi-sekitar-alpha-dari-waktu" class="level3" data-number="7.6.2">
 <h3 data-number="7.6.2" class="anchored" data-anchor-id="simulasi-kesalahan-tipe-i-terjadi-sekitar-alpha-dari-waktu"><span class="header-section-number">7.6.2</span> Simulasi: Kesalahan Tipe I Terjadi Sekitar <span class="math inline">\(\alpha\)</span> dari Waktu</h3>
-<blockquote class="blockquote">
-<p><strong>Definisi.</strong> <em>Simulasi</em> adalah membuat data acak berulang kali dengan aturan yang kita ketahui, lalu melihat seberapa sering suatu uji memberi keputusan tertentu. Di sini kita tahu <span class="math inline">\(H_0\)</span> benar, sehingga setiap penolakan adalah kesalahan Tipe I.</p>
-</blockquote>
 <p>Jika mesin <strong>benar-benar</strong> tepat (<span class="math inline">\(\mu = 250\)</span>) dan kita menguji 10.000 sampel berbeda, berapa kali kita keliru menolak <span class="math inline">\(H_0\)</span>?</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mengunci angka acak</span></span>
@@ -1023,9 +1013,9 @@ blockquote p { margin: 0; }
 </section>
 <section id="simulasi-kesalahan-tipe-ii-dan-power" class="level3" data-number="7.6.3">
 <h3 data-number="7.6.3" class="anchored" data-anchor-id="simulasi-kesalahan-tipe-ii-dan-power"><span class="header-section-number">7.6.3</span> Simulasi: Kesalahan Tipe II dan Power</h3>
-<blockquote class="blockquote">
-<p><strong>Definisi.</strong> <em>Power</em> adalah peluang uji mendeteksi efek yang benar-benar ada, yaitu <span class="math inline">\(1 - \beta\)</span>, dengan <span class="math inline">\(\beta\)</span> peluang kesalahan Tipe II. <em>Power</em> tinggi berarti uji jarang meloloskan <span class="math inline">\(H_0\)</span> yang salah.</p>
-</blockquote>
+<div class="definisi">
+<p><strong>Definisi.</strong> <em>Power</em> adalah peluang uji mendeteksi efek yang benar-benar ada, yaitu <span class="math inline">\(1 - \beta\)</span>. <em>Power</em> tinggi berarti uji jarang meloloskan <span class="math inline">\(H_0\)</span> yang salah.</p>
+</div>
 <p>Sekarang anggap mesin <strong>benar-benar</strong> mengisi rata-rata 248 gram (<span class="math inline">\(H_0\)</span> salah). Seberapa sering uji kita mendeteksinya?</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># power_sim(): power lewat simulasi = proporsi uji yang menolak H0 ketika mean sebenarnya</span></span>
@@ -1144,9 +1134,9 @@ blockquote p { margin: 0; }
 <p>Menolak atau gagal menolak <span class="math inline">\(H_0\)</span> hanyalah awal. Bagian ini membahas cara membaca hasil uji agar tidak salah tafsir.</p>
 <section id="signifikansi-statistik-vs-signifikansi-praktis" class="level3" data-number="7.7.1">
 <h3 data-number="7.7.1" class="anchored" data-anchor-id="signifikansi-statistik-vs-signifikansi-praktis"><span class="header-section-number">7.7.1</span> Signifikansi Statistik vs Signifikansi Praktis</h3>
-<blockquote class="blockquote">
+<div class="definisi">
 <p><strong>Definisi.</strong> <em>Signifikansi statistik</em> berarti selisih tampaknya bukan kebetulan (<span class="math inline">\(p \leq \alpha\)</span>). <em>Signifikansi praktis</em> berarti selisih cukup besar untuk penting di dunia nyata. Keduanya tidak selalu sejalan.</p>
-</blockquote>
+</div>
 <p>Dengan sampel sangat besar, selisih yang <strong>sangat kecil</strong> pun menjadi “signifikan secara statistik”.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># rbind() menyusun dua hasil uji_z menjadi satu tabel. Bandingkan n kecil dan n sangat</span></span>
@@ -1241,9 +1231,9 @@ blockquote p { margin: 0; }
 </section>
 <section id="bahaya-uji-berganda-p-hacking" class="level3" data-number="7.7.3">
 <h3 data-number="7.7.3" class="anchored" data-anchor-id="bahaya-uji-berganda-p-hacking"><span class="header-section-number">7.7.3</span> Bahaya Uji Berganda (P-Hacking)</h3>
-<blockquote class="blockquote">
-<p><strong>Definisi.</strong> <em>Uji berganda</em> (<em>multiple testing</em>) adalah menguji banyak hipotesis sekaligus pada data yang sama. <strong><em>P-hacking</em></strong> adalah mencoba banyak uji atau cara analisis sampai ada yang signifikan, lalu hanya melaporkan yang “berhasil” itu. Karena tiap uji punya peluang <span class="math inline">\(\alpha\)</span> untuk keliru, makin banyak uji makin besar peluang menemukan hasil palsu.</p>
-</blockquote>
+<div class="definisi">
+<p><strong>Definisi.</strong> <em>Uji berganda</em> adalah menguji banyak hipotesis sekaligus pada data yang sama. <strong><em>P-hacking</em></strong> adalah mencoba banyak uji atau cara analisis sampai ada yang signifikan, lalu hanya melaporkan yang “berhasil” itu. Karena tiap uji punya peluang <span class="math inline">\(\alpha\)</span> untuk keliru, makin banyak uji makin besar peluang menemukan hasil palsu.</p>
+</div>
 <p>Jika kita menguji <strong>banyak</strong> hipotesis sekaligus – atau mencoba banyak cara analisis sampai ada yang “signifikan” – peluang setidaknya satu kesalahan Tipe I melonjak.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># k = banyak uji yang dilakukan</span></span>
@@ -1300,9 +1290,9 @@ blockquote p { margin: 0; }
 <section id="studi-kasus-komprehensif-kepatuhan-baku-mutu-tss" class="level2" data-number="7.8">
 <h2 data-number="7.8" class="anchored" data-anchor-id="studi-kasus-komprehensif-kepatuhan-baku-mutu-tss"><span class="header-section-number">7.8</span> Studi Kasus Komprehensif: Kepatuhan Baku Mutu TSS</h2>
 <p><strong>Konteks:</strong> Sebuah perusahaan membuang air olahan ke sungai dengan baku mutu TSS (misalnya) <strong>50 mg/L</strong> untuk rata-rata bulanan. Regulator mengambil 30 sampel acak dalam sebulan. Dari pemantauan panjang, simpangan baku pengukuran diketahui <span class="math inline">\(\sigma = 12\)</span> mg/L.</p>
-<blockquote class="blockquote">
-<p><strong>Definisi.</strong> <em>TSS</em> (<em>Total Suspended Solids</em>) adalah banyaknya padatan tersuspensi dalam air (mg/L); makin tinggi, makin keruh dan tercemar. <em>Baku mutu</em> adalah batas yang diizinkan oleh peraturan.</p>
-</blockquote>
+<div class="definisi">
+<p><strong>Definisi.</strong> <em>TSS</em> (<em>Total Suspended Solids</em>) adalah banyaknya padatan tersuspensi dalam air (mg/L); makin tinggi, makin keruh dan tercemar. <strong>Baku mutu</strong> adalah batas yang diizinkan oleh peraturan.</p>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mengunci angka acak</span></span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
@@ -1318,9 +1308,9 @@ blockquote p { margin: 0; }
 <p><strong>Cara membaca:</strong> ringkasan ini (n, mean, SD, median) menjadi bahan uji: rata-rata sampel nanti dibandingkan dengan baku mutu 50 mg/L.</p>
 <section id="langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian" class="level3" data-number="7.8.1">
 <h3 data-number="7.8.1" class="anchored" data-anchor-id="langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian"><span class="header-section-number">7.8.1</span> Langkah 1: Merumuskan Hipotesis – Siapa yang Menanggung Beban Pembuktian?</h3>
-<blockquote class="blockquote">
+<div class="definisi">
 <p><strong>Definisi.</strong> <em>Beban pembuktian</em> adalah pihak yang harus menyediakan bukti kuat. Pada uji hipotesis, beban ada pada <span class="math inline">\(H_1\)</span>: <span class="math inline">\(H_0\)</span> dianggap benar sampai ada bukti kuat sebaliknya. Karena itu, siapa yang ditaruh di <span class="math inline">\(H_0\)</span> menentukan siapa yang diuntungkan oleh keraguan.</p>
-</blockquote>
+</div>
 <p>Ada dua cara merumuskan hipotesis, dan pilihannya <strong>bukan sekadar teknis</strong>:</p>
 <table class="caption-top table">
 <colgroup>
@@ -1467,7 +1457,7 @@ blockquote p { margin: 0; }
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mengunci angka acak</span></span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3</span>)</span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="co"># simulasi umur 40 unit baterai (rata-rata 19,3, SD 2,5)</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="co"># simulasi umur 40 mahasiswa (rata-rata 19,3, SD 2,5)</span></span>
 <span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>umur <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rnorm</span>(<span class="dv">40</span>, <span class="at">mean =</span> <span class="fl">19.3</span>, <span class="at">sd =</span> <span class="fl">2.5</span>), <span class="dv">1</span>)</span>
 <span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a><span class="co"># ringkasan: n, mean, SD</span></span>
 <span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">n =</span> <span class="fu">length</span>(umur), <span class="at">Mean =</span> <span class="fu">mean</span>(umur), <span class="at">SD =</span> <span class="fu">sd</span>(umur)), <span class="dv">3</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1640,7 +1630,7 @@ blockquote p { margin: 0; }
 <td style="text-align: left;"><em>P-value</em> dua arah</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>1 - pnorm(z)</code> / <code>pnorm(z)</code></td>
+<td style="text-align: left;"><code>1 - pnorm(z) / pnorm(z)</code></td>
 <td style="text-align: left;"><em>P-value</em> satu arah kanan / kiri</td>
 </tr>
 <tr class="odd">
